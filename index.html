@@ -1806,8 +1806,8 @@ button.gb-own:focus-visible{outline:2px solid var(--accent);outline-offset:2px;b
 /* poignée de porte : plaque + levier en métal doré */
 .adv-handle{position:absolute;right:3%;top:49%;width:23%;aspect-ratio:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));pointer-events:none}
 .adv-cell.open .adv-flip{transform:rotateY(180deg)}
-.adv-cell.avail:hover .adv-flip{transform:rotateY(12deg) scale(1.03)}
-.adv-cell.open.avail:hover .adv-flip{transform:rotateY(180deg)}
+@media (hover:hover){.adv-cell.avail:hover .adv-flip{transform:rotateY(12deg) scale(1.03)}
+.adv-cell.open.avail:hover .adv-flip{transform:rotateY(180deg)}}
 .adv-cell.flipping .adv-flip{animation:advLift 1s cubic-bezier(.4,.1,.2,1)}
 @keyframes advLift{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(90deg) scale(1.12)}100%{transform:rotateY(180deg) scale(1)}}
 .adv-cell.today .adv-door{animation:advPulse 2.2s ease-in-out infinite}
@@ -1944,6 +1944,68 @@ button.gb-own:focus-visible{outline:2px solid var(--accent);outline-offset:2px;b
 .adv-line .who{color:var(--text-dim)}
 .adv-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .adv-filters select,.adv-filters input{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:7px 10px;font:inherit;font-size:13px}
+
+/* ===== Mobile d'abord : la plupart des clients sont sur téléphone ===== */
+.adv *{-webkit-tap-highlight-color:transparent}
+.adv-cell,.adv-btn,.adv-code button,.adv-tabs button,.adv-x,.adv-sw{touch-action:manipulation}
+.adv-form input,.adv-form select,.adv-form textarea{font-size:16px}
+@keyframes advSlide{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:560px){
+  .adv-hero{margin-bottom:12px;gap:12px}
+  .adv-hero h1{font-size:30px}
+  .adv-hero p{font-size:14px;margin-top:8px}
+  .adv-prog{width:100%;padding:10px 14px}
+  .adv-grid{gap:9px}
+  .adv-num{font-size:clamp(26px,9vw,34px)}
+  /* fenêtre cadeau = volet qui monte du bas, pouce à portée */
+  .adv-veil{place-items:end center;padding:0;backdrop-filter:none;background:rgba(2,3,2,.88)}
+  .adv-sheet{max-width:none;max-height:94vh;max-height:94dvh;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));animation:advSlide .32s var(--ease);overscroll-behavior:contain}
+  .adv-sheet::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);margin:-8px auto 14px}
+  .adv-x{width:44px;height:44px;right:10px;top:10px;font-size:16px}
+  .adv-reward h2{font-size:25px}
+  .adv-medal{width:68px;height:68px}
+  .adv-photo{max-height:180px}
+  /* code lisible sur une seule ligne, bouton Copier pleine largeur */
+  .adv-code{flex-direction:column}
+  .adv-code code{text-align:center;font-size:clamp(20px,6.4vw,25px);letter-spacing:.06em;white-space:nowrap;overflow-wrap:normal;padding:15px 8px}
+  .adv-code button{border-left:0;border-top:1.5px dashed rgba(143,239,61,.55);min-height:52px;font-size:16px;min-width:0}
+  .adv-code.used button{border-top-color:var(--border)}
+  .adv-toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  /* widget d'accueil : porte à gauche, texte à droite, bouton pleine largeur */
+  .adv-w{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start;padding:34px 14px 14px}
+  .adv-w .mini{width:92px;grid-row:1 / span 3}
+  .adv-w .adv-num{font-size:30px}
+  .adv-w .adv-tag{font-size:7.5px;padding:2px 5px}
+  .adv-w-body{display:contents}
+  .adv-w-body .adv-chip{justify-self:start;margin-bottom:4px!important;font-size:11px}
+  .adv-w h2{font-size:22px;grid-column:2}
+  .adv-w p{font-size:13px;margin:4px 0 12px;grid-column:2}
+  .adv-pips{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:6px 0 12px}
+  .adv-pips i{width:auto;height:8px}
+  .adv-w .adv-btn{grid-column:1 / -1;width:100%;min-height:50px;font-size:16px}
+  /* bandeau cadeau de Noël */
+  .adv-super{padding:30px 16px 18px;margin-top:22px}
+  .adv-super h3{font-size:26px}
+  .adv-super-box{width:84px}
+  .adv-super-photo{width:112px;height:112px}
+  .adv-stub{width:100%}
+  /* espace équipe */
+  .adv-mhead{gap:10px}
+  .adv-deploy{width:100%;padding:12px 14px}
+  .adv-deploy small{max-width:none}
+  .adv-tabs{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 -4px 14px;padding:2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .adv-tabs::-webkit-scrollbar{display:none}
+  .adv-tabs button{flex:none;white-space:nowrap;min-height:44px;padding:8px 16px}
+  .adv-mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adv-form .row,.adv-form .row[style]{grid-template-columns:1fr!important}
+  .adv-form .adv-btn{min-height:48px;font-size:15px}
+  .adv-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .adv-line{flex-direction:column;gap:2px}
+  .adv-line time{min-width:0}
+  .adv-tbl{font-size:12.5px}
+  .adv-tbl th,.adv-tbl td{padding:8px 7px}
+  .adv-res h3{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -14113,7 +14175,7 @@ function advGiftValue(g){
 }
 function advDoorHtml(d, mini){
   const ds = advDoorState(d), s = ds.s, st = ADV.st;
-  const gold = d === 24;
+  const gold = false;
   const op = ds.op, g = op && op.gift;
   const opening = ADV.opening === d;
   const cls = ['adv-cell', (s === 'open' || opening) ? 'open' : '', opening ? 'flipping' : '', (s === 'locked' || s === 'closed' || s === 'soon') ? 'locked' : '', s === 'today' ? 'today avail' : '', s === 'missed' ? 'avail missed' : '', gold ? 'gold' : ''].join(' ');
@@ -14131,7 +14193,7 @@ function advDoorHtml(d, mini){
 function advTicketCount(){
   const st = ADV.st; if(!st) return 0;
   const ops = st.openings || [];
-  return st.draw_rule === 'tickets' ? ops.length : (ops.some(o => o.day === 24) ? 1 : 0);
+  return st.draw_rule === 'tickets' ? ops.length : (ops.length ? 1 : 0);
 }
 function advProgHtml(){
   const n = (ADV.st.openings || []).length; let avail = 0;
@@ -14167,8 +14229,8 @@ function advSuperHtml(){
   }else mid = `<div class="adv-count"><span>${esc(tx('Le tirage au sort est en cours : réponse très bientôt.', 'The draw is under way: results very soon.'))}</span></div>`;
   const left = sp.photo ? `<img class="adv-super-photo" src="${esc(sp.photo)}" alt="">` : advGiftBox();
   return `<section class="adv-super" aria-label="${esc(sp.title)}">${advGarland('adv-super-garland')}<div class="adv-super-in">${left}
-    <div><span class="adv-eyebrow">${esc(tx('Tirage au sort · case 24', 'Prize draw · door 24'))}</span><h3>${esc(sp.title)}</h3><p>${esc(sp.desc)}</p>${mid}</div>
-    <div class="adv-stub"><small>${esc(tx('Tes tickets', 'Your tickets'))}</small><b>${tick}</b><small>${esc(st.draw_rule === 'tickets' ? tx('1 par case ouverte', '1 per opened door') : tx('case 24 ouverte', 'door 24 opened'))}</small></div></div></section>`;
+    <div><span class="adv-eyebrow">${esc(tx('Cadeau de Noël · tirage au sort', 'Christmas gift · prize draw'))}</span><h3>${esc(sp.title)}</h3><p>${esc(sp.desc)}</p>${mid}</div>
+    <div class="adv-stub"><small>${esc(tx('Tes tickets', 'Your tickets'))}</small><b>${tick}</b><small>${esc(st.draw_rule === 'tickets' ? tx('1 par case ouverte', '1 per opened door') : tx('1 par participant', '1 per participant'))}</small></div></div></section>`;
 }
 function advRenderClient(){
   if(!ADV.st || !ADV.st.deployed) return `<div class="adv"><div class="adv-hero"><div><h1>${esc(tx("Calendrier de l'Avent", 'Advent calendar'))}</h1><p>${esc(tx("Le calendrier n'est pas encore disponible.", 'The calendar is not available yet.'))}</p></div></div></div>`;
@@ -14177,7 +14239,7 @@ function advRenderClient(){
   for(let d = 1; d <= 24; d++) grid += advDoorHtml(d);
   return `<div class="adv">
     <div class="adv-hero"><div><h1>${esc(tx("Calendrier de l'", "Advent "))}<em>${esc(tx('Avent', 'calendar'))}</em></h1>
-      <p>${esc(tx('Une case par jour, ouverte à 00 h 01. Tu peux récupérer tes cases jusqu\'au ' + advFmt(st.claim_until, true).replace(' à ', ' à ') + '. Ouvre-les toutes pour multiplier tes chances au tirage au sort du super cadeau.', 'One door a day, opening at 00:01. You can collect your doors until ' + advFmt(st.claim_until, true) + '. Open them all to boost your chances in the grand prize draw.'))}</p></div>
+      <p>${esc(tx('Une case par jour, ouverte à 00 h 01. Tu peux récupérer tes cases jusqu\'au ' + advFmt(st.claim_until, true).replace(' à ', ' à ') + (st.draw_rule === 'tickets' ? '. Chaque case ouverte te donne un ticket pour le tirage au sort du cadeau de Noël.' : '. Ouvre au moins une case pour participer au tirage au sort du cadeau de Noël.'), 'One door a day, opening at 00:01. You can collect your doors until ' + advFmt(st.claim_until, true) + (st.draw_rule === 'tickets' ? '. Every door you open gives you a ticket for the Christmas gift draw.' : '. Open at least one door to enter the Christmas gift draw.')))}</p></div>
       <div class="adv-prog" id="adv-prog">${advProgHtml()}</div></div>
     ${advGarland()}
     <div class="adv-grid" id="adv-grid">${grid}</div>
@@ -14197,14 +14259,14 @@ function advWidgetHtml(){
   const pre = now < Date.parse(st.days[0].opens_at);
   if(pre){ d = 1; title = tx("Ouverture le 1er décembre à 00 h 01", 'Opens December 1st at 00:01'); sub = tx('La première case t\'attend. Reviens à minuit une.', 'Door 1 is waiting for you. Come back just after midnight.'); cta = tx('Voir le calendrier', 'See the calendar'); }
   else if(d){ title = tx('Case n°' + d + ' à ouvrir !', 'Door #' + d + ' is ready!'); sub = tx('Un cadeau t\'attend : remise, jour de location offert ou accessoire.', 'A gift is waiting for you: a discount, a free rental day or an accessory.'); cta = tx('Ouvrir ma case', 'Open my door'); }
-  else if(now > Date.parse(st.claim_until)){ title = tx('Calendrier terminé', 'Calendar finished'); sub = st.draw_published && st.winner_label ? tx('Le gagnant du super cadeau : ' + st.winner_label + '.', 'The grand prize winner: ' + st.winner_label + '.') : tx('Retrouve tes coupons dans l\'onglet Calendrier.', 'Find your coupons in the Calendar tab.'); cta = tx('Voir mes coupons', 'See my coupons'); }
+  else if(now > Date.parse(st.claim_until)){ title = tx('Calendrier terminé', 'Calendar finished'); sub = st.draw_published && st.winner_label ? tx('Le gagnant du cadeau de Noël : ' + st.winner_label + '.', 'The Christmas gift winner: ' + st.winner_label + '.') : tx('Retrouve tes coupons dans l\'onglet Calendrier.', 'Find your coupons in the Calendar tab.'); cta = tx('Voir mes coupons', 'See my coupons'); }
   else { title = tx('Tu as ouvert la case du jour', 'You opened today\'s door'); sub = tx('Reviens demain pour la prochaine. Encore ' + (24 - n) + ' à ouvrir.', 'Come back tomorrow for the next one. ' + (24 - n) + ' left to open.'); cta = tx('Voir le calendrier', 'See the calendar'); }
   const dayN = Math.min(24, Math.max(1, Math.round((Date.parse(advParisYMD(now) + 'T00:00:00Z') - Date.parse(st.start_date + 'T00:00:00Z')) / 86400000) + 1)), show = d || dayN;
   const pips = Array.from({ length: 24 }, (_, i) => `<i class="${(st.openings || []).some(o => o.day === i + 1) ? 'on' : ''} ${d === i + 1 ? 'now' : ''}"></i>`).join('');
   const action = d ? `advDoor(${d})` : `goto('avent')`;
   return `<section class="adv adv-w" aria-label="${esc(tx("Calendrier de l'Avent", 'Advent calendar'))}">${advGarland()}
     <div class="mini">${advDoorHtml(show).replace(`onclick="advDoor(${show})"`, `onclick="${pre ? "goto('avent')" : action.replace(/"/g, '&quot;')}"`)}</div>
-    <div style="flex:1 1 220px;min-width:0"><span class="adv-chip warn" style="margin-bottom:8px">${esc(tx("Calendrier de l'Avent", 'Advent calendar'))}</span><h2>${esc(title)}</h2><p>${esc(sub)}</p>
+    <div class="adv-w-body" style="flex:1 1 220px;min-width:0"><span class="adv-chip warn" style="margin-bottom:8px">${esc(tx("Calendrier de l'Avent", 'Advent calendar'))}</span><h2>${esc(title)}</h2><p>${esc(sub)}</p>
     <div class="adv-pips" aria-label="${n}/24">${pips}</div><button type="button" class="adv-btn primary" onclick="goto('avent')">${esc(cta)}</button></div></section>`;
 }
 window.advOnEnterClient = () => {
@@ -14258,7 +14320,7 @@ function advReward(o, fresh, preview){
     codeBlock = `<div class="adv-code ${dead ? 'used' : ''}"><code>${esc(o.code)}</code><button type="button" ${dead ? 'disabled' : ''} onclick="advCopy(this,'${esc(o.code)}',${o.day})">${esc(tx('Copier', 'Copy'))}</button></div>
       <div style="margin-top:8px;font-size:13px;color:${dead ? 'var(--danger)' : 'var(--text-dim)'}">${dead ? esc(cs.label + tx(' : ce code ne peut plus servir.', ': this code can no longer be used.')) : esc(tx('Donne ce code sur Instagram (@owlsvision) au moment de ta commande ou de ta location. Il est lié à ton compte.', 'Send this code on Instagram (@owlsvision) when you order or rent. It is tied to your account.'))}</div>`;
   }else codeBlock = `<div class="adv-rules" style="margin-top:0">${esc(tx('Un cadeau surprise : rien d\'autre à faire.', 'A surprise gift: nothing else to do.'))}</div>`;
-  const tickets = (o.day === 24 && !preview) ? `<div class="adv-ticket">${esc(tx('Tirage au sort du super cadeau : tu as ' + advTicketCount() + ' ticket' + (advTicketCount() > 1 ? 's' : '') + ' à ton nom.', 'Grand prize draw: you have ' + advTicketCount() + ' ticket(s) in your name.'))}</div>` : '';
+  const tickets = (!preview && advTicketCount() > 0) ? `<div class="adv-ticket">${esc(tx('Cadeau de Noël : tu as ' + advTicketCount() + ' ticket' + (advTicketCount() > 1 ? 's' : '') + ' pour le tirage au sort.', 'Christmas gift: you have ' + advTicketCount() + ' ticket(s) in your name.'))}</div>` : '';
   const val = advGiftValue(g);
   return `<div class="adv-veil" id="adv-layer-box" onclick="if(event.target===this)advClose()"><div class="adv-sheet" role="dialog" aria-modal="true" aria-label="${esc(g.title)}"><button type="button" class="adv-x" aria-label="${esc(tx('Fermer', 'Close'))}" onclick="advClose()">✕</button>
     <div class="adv-reward"><div class="adv-medal">${ADV_ICONS[T.icon]}</div><div class="adv-dayb">${esc(tx('Case n°', 'Door #') + o.day)}${fresh ? esc(tx(' · tu viens de l\'ouvrir', ' · you just opened it')) : ''}${preview ? ' · aperçu équipe' : ''}</div><h2>${esc(g.title)}</h2>${val ? `<span class="adv-chip ok" style="margin:6px 0;font-size:14px">${esc(val)}</span>` : ''}<p>${esc(g.desc || '')}</p></div>
@@ -14448,7 +14510,7 @@ window.advUnuse = async (code) => {
 function advParticipants(){
   const S = ADV.m.settings || {}, masters = new Set((state.profiles || []).filter(p => p.is_master).map(p => String(p.username).toLowerCase()));
   const per = {};
-  ADV.m.openings.forEach(o => { const u = String(o.username).toLowerCase(); if(masters.has(u)) return; if(S.draw_rule === 'single' && o.day !== 24) return; per[u] = (per[u] || 0) + 1; });
+  ADV.m.openings.forEach(o => { const u = String(o.username).toLowerCase(); if(masters.has(u)) return; per[u] = (per[u] || 0) + 1; });
   return Object.entries(per).map(([u, n]) => ({ username: u, tickets: S.draw_rule === 'single' ? 1 : n })).sort((a, b) => b.tickets - a.tickets);
 }
 function advMDraw(){
@@ -14459,14 +14521,14 @@ function advMDraw(){
     res = `<div class="adv-res ${S.draw_published ? 'ok' : ''}"><h3>Gagnant : ${esc(advName(S.draw_winner))}</h3><div style="color:var(--text-dim)">${esc(S.draw_winner)} · tiré le ${advFmtFr(S.drawn_at)} · ${S.draw_published ? 'publié sur le calendrier des clients' : 'pas encore publié : les clients ne le voient pas'}</div>
       ${S.draw_published ? '' : `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="adv-btn primary" onclick="advPublish()">Publier le gagnant</button><button type="button" class="adv-btn" onclick="advDraw()">Refaire le tirage</button></div>`}</div>`;
   }
-  return `<div class="panel"><h2 style="margin:0 0 4px;font-size:24px">${esc(S.super_title || 'Super cadeau')}</h2><div style="color:var(--text-dim);font-size:13.5px;margin-bottom:12px">${esc(S.super_desc || '')}</div>
-    <div class="adv-stats"><div class="adv-stat"><small>Participants</small><b>${P.length}</b></div><div class="adv-stat"><small>Tickets en jeu</small><b>${tot}</b></div><div class="adv-stat"><small>Règle</small><b style="font-size:15px">${S.draw_rule === 'single' ? '1 ticket par compte ayant ouvert la case 24' : '1 ticket par case ouverte'}</b></div></div>
+  return `<div class="panel"><h2 style="margin:0 0 4px;font-size:24px">${esc(S.super_title || 'Cadeau de Noël')}</h2><div style="color:var(--text-dim);font-size:13.5px;margin-bottom:12px">${esc(S.super_desc || '')}</div>
+    <div class="adv-stats"><div class="adv-stat"><small>Participants</small><b>${P.length}</b></div><div class="adv-stat"><small>Tickets en jeu</small><b>${tot}</b></div><div class="adv-stat"><small>Règle</small><b style="font-size:15px">${S.draw_rule === 'single' ? '1 ticket par compte ayant ouvert au moins une case' : '1 ticket par case ouverte'}</b></div></div>
     ${closed ? '' : `<div class="adv-alert">Le tirage ne peut se faire qu'une fois les cases fermées (${advFmtFr(S.claim_until)}) : sinon des clients pourraient encore gagner des tickets. Il est prévu le ${advFmtFr(S.draw_at)}.</div>`}
     ${S.draw_winner ? '' : `<button type="button" class="adv-btn primary" ${closed && P.length ? '' : 'disabled'} onclick="advDraw()">Lancer le tirage au sort</button>`}${res}</div>
     <div class="panel" style="margin-top:16px"><h3 style="margin:0 0 8px">Participants</h3><div class="adv-tbl-wrap"><table class="adv-tbl"><thead><tr><th>Compte</th><th>Tickets</th><th>Chances</th></tr></thead><tbody>${P.slice(0, 100).map(p => `<tr><td>${esc(advName(p.username))}<br><small style="color:var(--text-faint)">${esc(p.username)}</small></td><td>${p.tickets}</td><td>${tot ? (p.tickets / tot * 100).toFixed(1) : 0} %</td></tr>`).join('') || '<tr><td colspan="3" style="color:var(--text-faint)">Personne pour le moment.</td></tr>'}</tbody></table></div></div>`;
 }
 window.advDraw = async () => {
-  if(!confirm('Lancer le tirage au sort du super cadeau ?\n\nLe gagnant n\'est visible que de toi tant que tu ne l\'as pas publié. Tu peux refaire le tirage avant de publier.')) return;
+  if(!confirm('Lancer le tirage au sort du cadeau de Noël ?\n\nLe gagnant n\'est visible que de toi tant que tu ne l\'as pas publié. Tu peux refaire le tirage avant de publier.')) return;
   try{ const { error } = await sb.rpc('advent_run_draw'); if(error) throw error; }catch(e){ advToast(advErr(e)); }
   await advLoadMaster(); render();
 };
@@ -14540,12 +14602,12 @@ function advMSettings(){
       <div class="f"><label for="adv-s-claim">Fin de récupération des coupons</label><input id="adv-s-claim" type="datetime-local" value="${esc(advToInput(S.claim_until))}"><div class="adv-help">Après cette heure (Paris), plus aucune case ne s'ouvre.</div></div></div>
     <div class="row"><div class="f"><label for="adv-s-use">Coupons à utiliser avant le</label><input id="adv-s-use" type="date" value="${esc(S.use_before || '')}"></div>
       <div class="f"><label for="adv-s-drawat">Date prévue du tirage</label><input id="adv-s-drawat" type="datetime-local" value="${esc(advToInput(S.draw_at))}"><div class="adv-help">Affichée aux clients. Le tirage n'est possible qu'après la fin de récupération.</div></div></div>
-    <div class="f"><label for="adv-s-rule">Règle du tirage</label><select id="adv-s-rule"><option value="tickets" ${S.draw_rule === 'tickets' ? 'selected' : ''}>1 ticket par case ouverte (récompense l'assiduité)</option><option value="single" ${S.draw_rule === 'single' ? 'selected' : ''}>1 ticket par compte ayant ouvert la case 24</option></select></div>
+    <div class="f"><label for="adv-s-rule">Règle du tirage</label><select id="adv-s-rule"><option value="tickets" ${S.draw_rule === 'tickets' ? 'selected' : ''}>1 ticket par case ouverte (récompense l'assiduité)</option><option value="single" ${S.draw_rule === 'single' ? 'selected' : ''}>1 ticket par compte ayant ouvert au moins une case</option></select></div>
     <div class="f"><label for="adv-s-rules">Conditions affichées sur chaque coupon</label><textarea id="adv-s-rules">${esc(S.rules || '')}</textarea></div>
-    <h3 style="margin:18px 0 8px">Super cadeau</h3>
+    <h3 style="margin:18px 0 8px">Cadeau de Noël (tirage au sort)</h3><div class="adv-help" style="margin:-4px 0 10px">Indépendant de la case 24 : la case 24 est une case comme les autres, ouvrable par tout le monde. Ce cadeau-ci est offert à un seul compte, tiré au sort.</div>
     <div class="f"><label for="adv-s-st">Titre</label><input id="adv-s-st" type="text" maxlength="90" value="${esc(S.super_title || '')}"></div>
     <div class="f"><label for="adv-s-sd">Description</label><textarea id="adv-s-sd">${esc(S.super_desc || '')}</textarea></div>
-    <div class="f"><label for="adv-s-sp">Photo du super cadeau (facultatif)</label>${S.super_photo ? `<div id="adv-s-cur"><img src="${esc(S.super_photo)}" alt="" style="max-height:130px;border-radius:12px;margin-bottom:6px"><br><button type="button" class="adv-btn sm danger" onclick="window.__advSuperRm=true;document.getElementById('adv-s-cur').remove()">Retirer la photo</button></div>` : ''}<input id="adv-s-sp" type="file" accept="image/*"></div>
+    <div class="f"><label for="adv-s-sp">Photo du cadeau de Noël (facultatif)</label>${S.super_photo ? `<div id="adv-s-cur"><img src="${esc(S.super_photo)}" alt="" style="max-height:130px;border-radius:12px;margin-bottom:6px"><br><button type="button" class="adv-btn sm danger" onclick="window.__advSuperRm=true;document.getElementById('adv-s-cur').remove()">Retirer la photo</button></div>` : ''}<input id="adv-s-sp" type="file" accept="image/*"></div>
     <div id="adv-s-err" style="color:var(--danger);font-size:13px;margin-bottom:8px"></div>
     <button type="button" class="adv-btn primary" id="adv-s-save" onclick="advSaveSettings()">Enregistrer les réglages</button></div>`;
 }
