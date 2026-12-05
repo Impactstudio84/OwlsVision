@@ -4255,12 +4255,38 @@ function buildContractDocDefinition(fields){
     ],
   };
 }
+/* Lot 60 — taux de rémunération du propriétaire éditable dans le contrat (article 6.1). */
+const FR_NUM_UNITS = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const FR_NUM_TENS = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante'];
+function frIntWords(n){
+  n = Math.round(Number(n) || 0);
+  if(n < 20) return FR_NUM_UNITS[n];
+  if(n >= 100) return 'cent';
+  const t = Math.floor(n / 10), u = n % 10;
+  if(t <= 6) return FR_NUM_TENS[t] + (u === 1 ? ' et un' : u ? '-' + FR_NUM_UNITS[u] : '');
+  if(t === 7) return 'soixante' + (u === 1 ? ' et onze' : '-' + FR_NUM_UNITS[10 + u]);
+  if(t === 8) return u ? 'quatre-vingt-' + FR_NUM_UNITS[u] : 'quatre-vingts';
+  return 'quatre-vingt-' + FR_NUM_UNITS[10 + u];
+}
+function frPctWords(p){
+  const parts = String(Math.round(Number(p) * 100) / 100).split('.');
+  let w = frIntWords(parts[0]);
+  if(parts[1]) w += ' virgule ' + parts[1].split('').map(c => FR_NUM_UNITS[Number(c)]).join(' ');
+  return w + ' pour cent';
+}
+function fmtPctFr(p){ return String(Math.round(Number(p) * 100) / 100).replace('.', ','); }
+function ownerContractPct(f){
+  const v = Number(f && f.owner_share_pct);
+  return isFinite(v) && v > 0 && v <= 100 ? Math.round(v * 100) / 100 : 40;
+}
+
 // Contrat Propriétaire — mandat de gestion entre OwlsVision et un Propriétaire tiers qui met du
 // matériel en location via la Plateforme. Système entièrement séparé du Contrat de Location
 // (voir la note en tête de renderContratClient) : jamais de dépendance croisée avec
 // buildContractDocDefinition/generateClientContract.
 function buildOwnerContractDocDefinition(fields){
   const f = fields;
+  const pctOwner = ownerContractPct(f), pctKeep = Math.round((100 - pctOwner) * 100) / 100;
   const materielRows = (f.materiel && f.materiel.length ? f.materiel : [{ designation: '—', numero_serie: '—', valeur: '—', date_acquisition: '—', etat: '—' }]).map(m => ([
     m.designation || '—', m.numero_serie || '—', m.valeur ? `${m.valeur} €` : '—', m.date_acquisition || '—', m.etat || '—',
   ]));
@@ -4324,7 +4350,7 @@ function buildOwnerContractDocDefinition(fields){
       ART(6, 'Rémunération'),
       J([
         { text: '6.1 ', bold: true },
-        "En contrepartie des locations effectivement réalisées, la Plateforme reverse au Propriétaire une somme égale à 40 % (quarante pour cent) du chiffre d'affaires locatif brut hors taxes effectivement encaissé au titre des locations du Matériel, la Plateforme conservant 60 % (soixante pour cent) à titre de commission de mise en relation et de gestion.",
+        `En contrepartie des locations effectivement réalisées, la Plateforme reverse au Propriétaire une somme égale à ${fmtPctFr(pctOwner)} % (${frPctWords(pctOwner)}) du chiffre d'affaires locatif brut hors taxes effectivement encaissé au titre des locations du Matériel, la Plateforme conservant ${fmtPctFr(pctKeep)} % (${frPctWords(pctKeep)}) à titre de commission de mise en relation et de gestion.`,
       ]),
       J([
         { text: '6.2 ', bold: true },
@@ -4632,6 +4658,7 @@ function contratProprietaireTypeFields(){
     proprietaire_nationalite: '[Nationalité]',
     proprietaire_adresse: '[Adresse]',
     proprietaire_iban: '[IBAN]',
+    owner_share_pct: finOwnerPct(),
     materiel: [{ designation: '[Désignation du matériel]', numero_serie: '[N° de série]', valeur: '[Valeur]', date_acquisition: "[Date d'acquisition]", etat: '[État]' }],
     lieu_signature: CONTRACT_OWNER.lieuSignatureDefaut,
     date_signature: '[Date de signature]',
@@ -5585,6 +5612,11 @@ window.confirmUnmarkOwner = async (username) => {
 };
 
 /* ---------- Contrat Propriétaire (master) ---------- */
+window.gocPctSync = () => {
+  const v = Number(String(document.getElementById('goc-pct').value).replace(',', '.'));
+  const k = document.getElementById('goc-pct-keep');
+  if(k) k.value = isFinite(v) && v > 0 && v <= 100 ? round2(100 - v) + ' %' : '—';
+};
 window.openGenerateOwnerContractModal = (username) => { state.modal = { type:"generateOwnerContract", username }; render(); };
 window.confirmGenerateOwnerContract = async (e, username) => {
   const errEl = document.getElementById('goc-error');
@@ -5595,6 +5627,11 @@ window.confirmGenerateOwnerContract = async (e, username) => {
   const lieuNaissance = document.getElementById('goc-lieu-naissance').value.trim();
   const nationalite = document.getElementById('goc-nationalite').value.trim();
   const adresse = document.getElementById('goc-adresse').value.trim();
+  const gocPctVal = Math.round(Number(String(document.getElementById('goc-pct').value).replace(',', '.')) * 100) / 100;
+  if(!(gocPctVal > 0 && gocPctVal <= 100)){
+    errEl.innerHTML = `<div class="msg msg-error">Part du propriétaire invalide : saisissez un pourcentage entre 1 et 100.</div>`;
+    return;
+  }
   const missing = [];
   if(!p.nom) missing.push('nom');
   if(!p.prenom) missing.push('prénom');
@@ -5617,7 +5654,7 @@ window.confirmGenerateOwnerContract = async (e, username) => {
   const confirmMsgGOC = existingOwnerContractGOC && existingOwnerContractGOC.signed_pdf_path
     ? `Régénérer le contrat Propriétaire de ${ownerLabelGOC} ? Le contrat déjà SIGNÉ sera remplacé : ${ownerLabelGOC} devra re-signer le nouveau contrat.`
     : `Générer le contrat Propriétaire pour ${ownerLabelGOC} ?`;
-  if(!confirm(confirmMsgGOC)) return;
+  if(!confirm(confirmMsgGOC + `\n\nPart du propriétaire : ${fmtPctFr(gocPctVal)} % du loyer (OwlsVision conserve ${fmtPctFr(round2(100 - gocPctVal))} %).`)) return;
   const fields = {
     proprietaire_civilite: civilite,
     proprietaire_prenom: p.prenom || '',
@@ -5627,6 +5664,7 @@ window.confirmGenerateOwnerContract = async (e, username) => {
     proprietaire_nationalite: nationalite,
     proprietaire_adresse: adresse,
     proprietaire_iban: document.getElementById('goc-iban').value.trim(),
+    owner_share_pct: gocPctVal,
     materiel: myItems.map(i => ({
       designation: i.name,
       numero_serie: i.serial || '',
@@ -5653,7 +5691,19 @@ window.confirmGenerateOwnerContract = async (e, username) => {
     await sb.from('profiles').update(profilePatch).eq('username', username);
     Object.assign(p, profilePatch);
     const ok = await generateOwnerContract(username, fields);
-    if(ok){ state.modal = null; render(); }
+    if(ok){
+      // Lot 60 : le taux du contrat devient le taux réellement appliqué aux exemplaires du propriétaire.
+      const applyBox = document.getElementById('goc-pct-apply');
+      if(applyBox && applyBox.checked){
+        for(const u of (state.itemUnits || []).filter(x => x.owner_username === username && x.active !== false && Number(x.share_pct) !== gocPctVal)){
+          const { data, error } = await sb.from('item_units').update({ share_pct: gocPctVal }).eq('id', u.id).select().single();
+          if(error){ alert("Contrat généré, mais le taux n'a pas pu être appliqué à un exemplaire : " + error.message); break; }
+          Object.assign(u, data);
+          for(const b of state.bookings.filter(x => x.unit_id === u.id)) await syncSaleShare(b);
+        }
+      }
+      state.modal = null; render();
+    }
     else { btn.textContent = oldLabel; btn.disabled = false; }
   }catch(err){
     errEl.innerHTML = `<div class="msg msg-error">Erreur lors de la génération : ${esc(err.message||String(err))}</div>`;
@@ -10006,6 +10056,7 @@ function renderGestionProprietaires(){
   const rows = owners.map(p => {
     const oc = state.owner_contracts.find(x => x.username === p.username);
     const myItems = ownerContractMateriel(p.username);
+    const ownRates = [...new Set((state.itemUnits || []).filter(x => x.owner_username === p.username && x.active !== false).map(x => unitRatePct(x)))];
     let pill = `<span class="status-pill none">Aucun contrat</span>`;
     if(oc && oc.signed_at) pill = `<span class="status-pill ok">Signé le ${fmtDate(oc.signed_at)}</span>`;
     else if(oc) pill = `<span class="status-pill pending">Signature attendue</span>`;
@@ -10015,7 +10066,7 @@ function renderGestionProprietaires(){
       <div class="list-row">
         <div>
           <div class="t-title">${esc(clientDisplayName(p))} ${isNew ? `<span class="badge-dot" style="position:static;display:inline-flex;">Nouveau</span>` : ''}</div>
-          <div class="t-desc">${pill} <span style="margin-left:6px;">${esc(ownerUnitsText(p.username) || (myItems.length ? myItems.map(i => i.name).join(', ') : 'aucun matériel'))}</span></div>
+          <div class="t-desc">${pill} <span style="margin-left:6px;">${ownRates.length ? `Part ${ownRates.map(fmtPctFr).join(' / ')} % · ` : ''}${esc(ownerUnitsText(p.username) || (myItems.length ? myItems.map(i => i.name).join(', ') : 'aucun matériel'))}</span></div>
         </div>
         <div class="btn-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           ${oc && oc.signed_pdf_path ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openOwnerContractFile('${u}','signed')">Contrat signé</button>` : ''}
@@ -11627,6 +11678,9 @@ function renderModal(){
       </div></div>`;
     }
     const myItems = ownerContractMateriel(m.username);
+    const gocUnits = (state.itemUnits || []).filter(u => u.owner_username === m.username && u.active !== false);
+    const gocRates = [...new Set(gocUnits.map(u => unitRatePct(u)))];
+    const gocPct = gocRates.length === 1 ? gocRates[0] : finOwnerPct();
     const missing = ['nom','prenom','date_naissance','adresse'].filter(f => !p[f]);
     return `
     <div class="modal-bg" onclick="closeModalBg(event)"><div class="modal" style="max-width:560px;">
@@ -11647,6 +11701,14 @@ function renderModal(){
       </div>
       <div class="field"><label>Adresse</label><input id="goc-adresse" value="${esc(p.adresse||'')}"></div>
       <div class="field"><label>IBAN (pour le reversement des loyers)</label><input id="goc-iban" value="${esc(p.iban||'')}"></div>
+      <div class="row">
+        <div class="field"><label>Part du propriétaire (% du loyer)</label><input id="goc-pct" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="${gocPct}" oninput="gocPctSync()"></div>
+        <div class="field"><label>Part conservée par OwlsVision</label><input id="goc-pct-keep" value="${round2(100 - gocPct)} %" disabled></div>
+      </div>
+      ${gocUnits.length
+        ? `<label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:0 0 12px;"><input type="checkbox" id="goc-pct-apply" checked style="margin-top:3px;"><span>Appliquer ce taux à ses ${gocUnits.length} exemplaire${gocUnits.length > 1 ? 's' : ''} : ses gains (Mon parc, compta, virements) suivent le contrat.</span></label>`
+        : `<div class="msg msg-info" style="margin-bottom:12px;">Aucun exemplaire n'est encore rattaché à ce propriétaire (Catalogue, onglet Exemplaires) : le contrat affichera ce taux, mais ses gains seront calculés au taux par défaut (${finOwnerPct()} %) tant qu'un exemplaire ne lui est pas rattaché.</div>`}
+      ${gocRates.length > 1 ? `<div class="msg msg-info" style="margin-bottom:12px;">Ses exemplaires ont aujourd'hui des taux différents (${gocRates.join(' %, ')} %). Cocher la case ci-dessus leur applique à tous le taux saisi.</div>` : ''}
       <div class="row">
         <div class="field"><label>Lieu de signature</label><input id="goc-lieu-signature" value="${esc(CONTRACT_OWNER.lieuSignatureDefaut)}"></div>
         <div class="field"><label>Date de signature</label><input id="goc-date-signature" type="date" value="${todayStr()}"></div>
