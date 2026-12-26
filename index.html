@@ -2570,6 +2570,26 @@ function profileMissingFields(p){
 function isProfileComplete(p){
   return !!p && profileMissingFields(p).length === 0;
 }
+// Lot 61 : DOSSIER DE LOCATION. Distinct de la fiche membre (qui donne accès à l'appli) : ces
+// 3 éléments ne sont exigés qu'au moment de faire une demande de location. Un document compte
+// comme fourni s'il est dans l'appli OU s'il a été validé puis archivé par l'équipe (colonnes
+// *_doc_validated_at, posées quand l'équipe le supprime après archivage — voir deleteMemberDoc).
+// Même règle revérifiée côté serveur (migration_lot61_dossier_location.sql, trigger sur bookings).
+function rentalDocProvided(p, kind){
+  if(!p) return false;
+  return kind === 'id' ? !!(p.id_doc_path || p.id_doc_validated_at) : !!(p.address_doc_path || p.address_doc_validated_at);
+}
+function rentalFileMissing(p){
+  if(!p) return [];
+  const out = [];
+  if(!String(p.numero_cni || '').trim()) out.push({ key:'cni', label: tx("Numéro de pièce d'identité", "ID document number") });
+  if(MEMBER_DOC_UPLOAD_ENABLED){
+    if(!rentalDocProvided(p, 'id')) out.push({ key:'id', label: tx("Pièce d'identité (scan, photo ou PDF)", "ID document (scan, photo or PDF)") });
+    if(!rentalDocProvided(p, 'address')) out.push({ key:'address', label: tx("Attestation d'assurance habitation", "Home insurance certificate") });
+  }
+  return out;
+}
+function isRentalFileComplete(p){ return rentalFileMissing(p).length === 0; }
 // Ancienne fiche : l'adresse tenait dans un seul champ ("12 rue X, 83480 Puget-sur-Argens"). On en
 // tire une SUGGESTION de rue / code postal / ville, affichée pré-remplie et à vérifier par le client.
 function parseAddressSuggestion(adresse){
@@ -3257,6 +3277,7 @@ async function submitBooking(itemId, start, end, extra){
   if(!item) return;
   const u = currentProfile();
   if(!isProfileComplete(u)){ state.bookingError = t('booking.err.profileIncomplete'); render(); return; }
+  if(!isRentalFileComplete(u)){ state.rentalFileError = ""; state.modal = { type:"rentalFile", itemId }; render(); return; }
   if(!start || !end || start > end){ state.bookingError = t('booking.err.invalidPeriod'); render(); return; }
   if(start < todayStr()){ state.bookingError = t('booking.err.pastStart'); render(); return; }
   if(bookingDurationDays({ start_date: start, end_date: end }) < MIN_BOOKING_DAYS){
@@ -3278,7 +3299,14 @@ async function submitBooking(itemId, start, end, extra){
     // un déclencheur côté base. Rien à faire ici : state.profiles sera mis à jour par la
     // synchronisation temps réel (subscribeRealtime) quand ce crédit aura lieu.
     const { data, error } = await sb.rpc('book_item', { p_item_id: itemId, p_start: start, p_end: end, p_operation: extra.operation || null, p_operation_other: !!extra.other, p_ship24: !!extra.ship24 });
-    if(error){ state.bookingError = t('common.error_prefix', { msg: error.message }); render(); return; }
+    if(error){
+      // Lot 61 : refus serveur "dossier incomplet" (ex. document supprimé depuis un autre appareil).
+      if(/DOSSIER_INCOMPLET/.test(error.message || '')){
+        state.rentalFileError = tx("Il manque encore : ", "Still missing: ") + String(error.message).replace(/^.*DOSSIER_INCOMPLET:\s*/, '');
+        state.modal = { type:"rentalFile", itemId }; render(); return;
+      }
+      state.bookingError = t('common.error_prefix', { msg: error.message }); render(); return;
+    }
     state.bookings.push(data.booking);
     state.bookingDraft = null;
     if(data.booking && data.booking.operation_name) setTimeout(ovRefreshChannels, 700);
@@ -5021,8 +5049,8 @@ async function masterRemoveSignature(username){
    redésactiver l'upload en un clic si besoin, sans rien réécrire. */
 const MEMBER_DOC_UPLOAD_ENABLED = true;
 const MEMBER_DOC_DEFS = {
-  id: { pathCol: 'id_doc_path', dateCol: 'id_doc_uploaded_at' },
-  address: { pathCol: 'address_doc_path', dateCol: 'address_doc_uploaded_at' },
+  id: { pathCol: 'id_doc_path', dateCol: 'id_doc_uploaded_at', validCol: 'id_doc_validated_at' },
+  address: { pathCol: 'address_doc_path', dateCol: 'address_doc_uploaded_at', validCol: 'address_doc_validated_at' },
 };
 // Fonction plutôt que propriété figée sur MEMBER_DOC_DEFS (Lot 20) : même raison que
 // missionDateTooEarlyMsg() plus haut — doit rester réévalué à chaque appel, jamais gelé au
@@ -5047,15 +5075,40 @@ async function uploadMemberDoc(kind, file, username){
 async function deleteMemberDoc(kind, username){
   const def = MEMBER_DOC_DEFS[kind];
   if(!def) return;
-  if(!confirm(t('profil.docs.delete.confirm', { label: memberDocLabel(kind) }))) return;
+  const byTeam = !!(currentProfile() && currentProfile().is_master);
+  const msg = byTeam
+    ? `Supprimer « ${memberDocLabel(kind)} » de l'appli ?\n\nÀ faire une fois le document archivé de ton côté. Il restera considéré comme fourni (validé) : le client ne sera pas bloqué pour ses prochaines locations. Bouton « Redemander » pour l'exiger à nouveau.`
+    : t('profil.docs.delete.confirm', { label: memberDocLabel(kind) });
+  if(!confirm(msg)) return;
   await sb.storage.from('documents').remove([`${username}/${kind}_doc`]);
   const payload = { [def.pathCol]: null, [def.dateCol]: null };
-  const { data, error } = await sb.from('profiles').update(payload).eq('username', username).select().single();
+  // Lot 61 : supprimé par l'équipe après archivage => le document est réputé validé.
+  if(byTeam) payload[def.validCol] = new Date().toISOString();
+  let { data, error } = await sb.from('profiles').update(payload).eq('username', username).select().single();
+  // Migration lot 61 pas encore exécutée : la colonne *_validated_at n'existe pas -> on retombe sur
+  // l'ancien comportement plutôt que de laisser la fiche pointer vers un fichier supprimé.
+  if(error && byTeam && /validated_at|column/i.test(error.message || '')){
+    delete payload[def.validCol];
+    ({ data, error } = await sb.from('profiles').update(payload).eq('username', username).select().single());
+  }
   if(error){ state.docError = t('common.error_prefix', { msg: error.message }); render(); return; }
   const p = state.profiles.find(x => x.username === username);
   if(p) Object.assign(p, data);
   render();
 }
+// Lot 61 : l'équipe retire la validation d'un document archivé (ex. attestation d'assurance expirée) ;
+// le client devra le renvoyer avant sa prochaine demande de location.
+async function resetMemberDocValidation(kind, username){
+  const def = MEMBER_DOC_DEFS[kind];
+  if(!def) return;
+  if(!confirm(`Redemander « ${memberDocLabel(kind)} » à ce client ?\n\nIl ne pourra plus faire de demande de location tant qu'il ne l'aura pas renvoyé.`)) return;
+  const { data, error } = await sb.from('profiles').update({ [def.validCol]: null }).eq('username', username).select().single();
+  if(error){ alert("Erreur : " + error.message + (/column/i.test(error.message) ? "\n\n(As-tu bien exécuté migration_lot61_dossier_location.sql ?)" : '')); return; }
+  const p = state.profiles.find(x => x.username === username);
+  if(p) Object.assign(p, data);
+  render();
+}
+window.resetMemberDocValidation = resetMemberDocValidation;
 async function saveClientRating(username, rating){
   const { data, error } = await sb.from('profiles').update({ master_rating: rating }).eq('username', username).select().single();
   if(error){ alert("Erreur : " + error.message); return; }
@@ -5083,9 +5136,10 @@ function docRowHtml(kind, p, editable, allowDelete){
     <div class="doc-row">
       <div>
         <div class="doc-title">${esc(memberDocLabel(kind))}</div>
-        <div class="doc-sub">${has ? esc(t('profil.docs.sentOn', { date: fmtDate(p[def.dateCol]) })) : esc(t('profil.docs.none'))}</div>
+        <div class="doc-sub">${has ? esc(t('profil.docs.sentOn', { date: fmtDate(p[def.dateCol]) })) : (p[def.validCol] ? esc(tx('Validé et archivé le ', 'Approved and archived on ') + fmtDate(p[def.validCol])) : esc(t('profil.docs.none')))}</div>
       </div>
       <div class="doc-actions">
+        ${!has && p[def.validCol] && currentProfile() && currentProfile().is_master ? `<button class="btn btn-ghost btn-sm" title="Le client devra renvoyer ce document avant sa prochaine demande de location (ex. attestation d'assurance expirée)" onclick="resetMemberDocValidation('${kind}','${esc(p.username)}')">Redemander</button>` : ''}
         ${has ? `<button class="btn btn-ghost btn-sm" onclick="openMemberDoc('${kind}','${esc(p.username)}')">${esc(t('profil.docs.view'))}</button>` : ''}
         ${editable ? `<span class="btn btn-primary btn-sm file-btn">${has?esc(t('profil.docs.replace')):esc(t('profil.docs.send'))}<input type="file" accept="image/*,application/pdf" onchange="handleMemberDocUpload(event,'${kind}','${esc(p.username)}')"></span>` : ''}
         ${canDelete && has ? `<button class="btn btn-danger btn-sm" onclick="deleteMemberDoc('${kind}','${esc(p.username)}')">${esc(t('profil.docs.delete'))}</button>` : ''}
@@ -5367,6 +5421,22 @@ async function submitOwnerSignature(){
 }
 window.submitOwnerSignature = submitOwnerSignature;
 
+// Lot 61 : saisie du numéro de pièce d'identité directement depuis la fenêtre "dossier de location".
+window.saveRentalCni = async () => {
+  const el = document.getElementById('rf-cni');
+  const v = el ? el.value.trim() : '';
+  const compact = v.replace(/[\s.-]/g, '');
+  if(compact.length < 6 || compact.length > 30 || !/^[A-Za-z0-9]+$/.test(compact)){
+    state.rentalFileError = tx("Numéro invalide : saisissez le numéro inscrit sur votre carte d'identité ou votre passeport (lettres et chiffres, 6 caractères minimum).", 'Invalid number: enter the number printed on your ID card or passport (letters and digits, at least 6 characters).');
+    render(); return;
+  }
+  const u = currentProfile();
+  const { data, error } = await sb.from('profiles').update({ numero_cni: v }).eq('username', u.username).select().single();
+  if(error){ state.rentalFileError = t('common.error_prefix', { msg: error.message }); render(); return; }
+  Object.assign(u, data);
+  state.rentalFileError = "";
+  render();
+};
 window.handleMemberDocUpload = (e, kind, username) => {
   const file = e.target.files[0];
   if(!file) return;
@@ -7371,6 +7441,7 @@ const USERS_FILTERS = [
   ['week', 'Connectés cette semaine'],
   ['never', 'Jamais connectés'],
   ['incomplete', 'Fiche incomplète'],
+  ['rentalfile', 'Dossier loc. incomplet'],
   ['owner', 'Propriétaires'],
   ['blocked', 'E-mail jetable'],
 ];
@@ -7380,6 +7451,7 @@ function usersFilterMatch(p, f){
   if(f === 'week') return !!p.last_login && (Date.now() - new Date(p.last_login).getTime()) < 7 * 86400000;
   if(f === 'never') return !p.last_login;
   if(f === 'incomplete') return !isProfileComplete(p);
+  if(f === 'rentalfile') return !isRentalFileComplete(p);
   if(f === 'owner') return !!p.is_owner;
   if(f === 'blocked') return isBlockedEmail(p.username);
   return true;
@@ -7413,6 +7485,7 @@ function usersRowHtml(p){
   if(p.is_master) tags.push(`<span class="ul-tag amber">Équipe</span>`);
   if(p.is_owner) tags.push(`<span class="owner-tag">${tacticalIconSvg('house',{size:11})}Propriétaire</span>`);
   if(!p.is_master && !isProfileComplete(p)) tags.push(`<span class="ul-tag warn" title="${esc(profileMissingFields(p).map(m => m.label).join(', '))}">Fiche incomplète</span>`);
+  if(!p.is_master && isProfileComplete(p) && !isRentalFileComplete(p)) tags.push(`<span class="ul-tag warn" title="${esc(rentalFileMissing(p).map(m => m.label).join(', '))}">Dossier loc. incomplet</span>`);
   if(!p.is_master && isBlockedEmail(p.username)) tags.push(`<span class="ul-tag danger">E-mail jetable</span>`);
   const place = [p.code_postal, p.ville].filter(Boolean).join(' ');
   const sub = esc(p.username);
@@ -11384,6 +11457,7 @@ function renderProfilClient(){
     ${MEMBER_DOC_UPLOAD_ENABLED ? `
     <div class="panel">
       <div class="section-title">${esc(t('profil.docs.title'))}</div>
+      ${!u.is_master && !isRentalFileComplete(u) ? `<div class="msg msg-error" style="line-height:1.5;"><b>${esc(tx('Dossier de location incomplet', 'Rental file incomplete'))}</b> — ${esc(tx('obligatoire avant toute demande de location. Il manque : ', 'required before any rental request. Missing: '))}${esc(rentalFileMissing(u).map(x => x.label).join(', '))}.</div>` : ''}
       ${state.docError ? `<div class="msg msg-error">${esc(state.docError)}</div>` : ''}
       ${docRowHtml('id', u, true)}
       ${docRowHtml('address', u, true)}
@@ -11500,6 +11574,44 @@ function renderModal(){
         ${tacticalIconSvg('mail',{size:17})}<span>${CONTACT_EMAIL}</span>${tacticalIconSvg('copy',{size:14})}
       </button>
       <div class="modal-actions"><button class="btn btn-ghost" style="width:100%;" onclick="closeModal()">${esc(t('common.close'))}</button></div>
+    </div></div>`;
+  }
+  if(m.type === "rentalFile"){
+    const u = currentProfile();
+    const item = state.items.find(i => i.id === m.itemId);
+    const missing = rentalFileMissing(u);
+    const done = missing.length === 0;
+    const cniOk = !!String(u.numero_cni || '').trim();
+    const stepIcon = ok => ok
+      ? `<span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#06120a;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</span>`
+      : `<span style="flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--text-faint);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-weight:800;">!</span>`;
+    const rowWrap = (ok, inner) => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border, rgba(255,255,255,.08));">${stepIcon(ok)}<div style="flex:1;min-width:0;">${inner}</div></div>`;
+    const docRow = (kind, title) => {
+      const ok = rentalDocProvided(u, kind);
+      const def = MEMBER_DOC_DEFS[kind];
+      const sub = u[def.pathCol] ? tx('Envoyé le ', 'Sent on ') + fmtDate(u[def.dateCol])
+        : (u[def.validCol] ? tx('Validé par OwlsVision', 'Approved by OwlsVision') : tx('Image ou PDF', 'Image or PDF'));
+      return rowWrap(ok, `<div style="font-weight:700;">${esc(title)}</div>
+        <div style="font-size:12.5px;color:var(--text-dim);margin:2px 0 8px;">${esc(sub)}</div>
+        ${ok && !u[def.pathCol] ? '' : `<span class="btn ${ok ? 'btn-ghost' : 'btn-primary'} btn-sm file-btn">${esc(ok ? tx('Remplacer', 'Replace') : tx('Envoyer le document', 'Upload document'))}<input type="file" accept="image/*,application/pdf" onchange="handleMemberDocUpload(event,'${kind}','${esc(u.username)}')"></span>`}`);
+    };
+    return `
+    <div class="modal-bg" onclick="closeModalBg(event)"><div class="modal">
+      <h3>${esc(tx('Votre dossier de location', 'Your rental file'))}</h3>
+      <p style="font-size:13.5px;color:var(--text-dim);line-height:1.55;margin:-4px 0 6px;">${esc(tx("Avant toute demande de location, nous avons besoin de ces 3 éléments. C'est à faire une seule fois : ils restent enregistrés pour vos prochaines locations.", "Before any rental request we need these 3 items. You only do this once: they stay on file for your next rentals."))}</p>
+      ${state.rentalFileError ? `<div class="msg msg-error">${esc(state.rentalFileError)}</div>` : ''}
+      ${state.docError ? `<div class="msg msg-error">${esc(state.docError)}</div>` : ''}
+      ${rowWrap(cniOk, `<div style="font-weight:700;">${esc(tx("Numéro de pièce d'identité", 'ID document number'))}</div>
+        ${cniOk ? `<div style="font-size:12.5px;color:var(--text-dim);margin-top:2px;">${esc(tx('Renseigné', 'Provided'))} · ${esc(String(u.numero_cni).trim())}</div>`
+        : `<div style="font-size:12.5px;color:var(--text-dim);margin:2px 0 8px;">${esc(tx("Carte d'identité ou passeport", 'ID card or passport'))}</div>
+           <div style="display:flex;gap:8px;"><input id="rf-cni" type="text" autocomplete="off" maxlength="40" style="flex:1;min-width:0;" placeholder="${esc(tx('Ex. : X4RTBPFW4', 'e.g. X4RTBPFW4'))}"><button class="btn btn-primary btn-sm" onclick="saveRentalCni()">${esc(tx('Enregistrer', 'Save'))}</button></div>`}`)}
+      ${MEMBER_DOC_UPLOAD_ENABLED ? docRow('id', tx("Pièce d'identité (recto-verso)", 'ID document (front and back)')) : ''}
+      ${MEMBER_DOC_UPLOAD_ENABLED ? docRow('address', tx("Attestation d'assurance habitation", 'Home insurance certificate')) : ''}
+      <div style="font-size:12px;color:var(--text-faint);line-height:1.5;margin-top:10px;">${esc(tx("Vos documents sont stockés de façon privée : seuls vous et l'équipe OwlsVision y avez accès.", 'Your documents are stored privately: only you and the OwlsVision team can access them.'))}</div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">${esc(tx('Plus tard', 'Later'))}</button>
+        <button class="btn btn-primary" ${done ? '' : 'disabled style="opacity:.45;cursor:not-allowed;"'} onclick="${done ? `openBookModal('${item ? item.id : ''}')` : ''}">${esc(done ? tx('Continuer ma demande', 'Continue my request') : tx('Il manque ', 'Missing: ') + missing.length + (effectiveLang() === 'fr' ? (missing.length > 1 ? ' éléments' : ' élément') : ''))}</button>
+      </div>
     </div></div>`;
   }
   if(m.type === "book"){
@@ -13770,6 +13882,12 @@ window.openBookModal = (itemId) => {
   if(!isProfileComplete(currentProfile())){
     state.profileNotice = "Merci de compléter votre fiche membre (numéro de CNI facultatif) avant de faire une demande de location.";
     state.view = "profil"; state.sidebarOpen = false; render();
+    return;
+  }
+  // Lot 61 : dossier de location obligatoire (CNI + pièce d'identité + attestation d'assurance).
+  // Le client complète tout dans la fenêtre, sans quitter le catalogue, puis enchaîne sur sa demande.
+  if(!isRentalFileComplete(currentProfile())){
+    state.rentalFileError = ""; state.docError = ""; state.modal = { type:"rentalFile", itemId }; render();
     return;
   }
   state.bookingError = ""; state.bookingDraft = null; state.modal = { type:"book", itemId }; render(); updateAvailabilityPreview(itemId);
