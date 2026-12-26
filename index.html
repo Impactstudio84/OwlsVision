@@ -957,6 +957,26 @@
   .fin-tooltip .ctt-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
   .fin-tooltip .ctt-label{flex:1;color:var(--text-dim);}
   .fin-tooltip .ctt-val{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  /* Lot 62 : guidage dossier de location (flèches animées, progression, mise en avant) */
+  @keyframes rfBounceY{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  @keyframes rfBounceUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes rfPulse{0%{box-shadow:0 0 0 0 rgba(123,240,58,.55)}70%{box-shadow:0 0 0 18px rgba(123,240,58,0)}100%{box-shadow:0 0 0 0 rgba(123,240,58,0)}}
+  @keyframes rfShine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  .rf-coach{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 12px;color:var(--accent);font-weight:800;font-size:14.5px;text-align:center;letter-spacing:.2px}
+  .rf-coach svg{animation:rfBounceY 1.05s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(123,240,58,.6))}
+  .rf-here{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--accent);font-weight:800;font-size:13px}
+  .rf-here svg{animation:rfBounceUp 1s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(123,240,58,.6))}
+  .rf-spot{animation:rfPulse 1.6s ease-out infinite;outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
+  .rf-prog{height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 6px}
+  .rf-prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#4fc21f,#7bf03a,#c9ff9e,#7bf03a);background-size:200% 100%;animation:rfShine 2.4s linear infinite;transition:width .5s ease}
+  .rf-card{border:1.5px solid rgba(123,240,58,.45);background:linear-gradient(180deg,rgba(123,240,58,.08),rgba(123,240,58,.02));border-radius:16px;padding:16px 18px;margin-bottom:16px}
+  .rf-step{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+  .rf-step:first-of-type{border-top:none}
+  .rf-dot{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .rf-dot.ok{background:var(--accent);color:#06120a}
+  .rf-dot.todo{border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.6)}
+  @media (prefers-reduced-motion: reduce){.rf-coach svg,.rf-here svg,.rf-spot,.rf-prog-fill{animation:none}}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -2590,6 +2610,29 @@ function rentalFileMissing(p){
   return out;
 }
 function isRentalFileComplete(p){ return rentalFileMissing(p).length === 0; }
+// Lot 62 : progression du dossier (0 / 33 / 67 / 100 %) et flèches animées de guidage.
+function rentalFilePct(p){
+  const total = MEMBER_DOC_UPLOAD_ENABLED ? 3 : 1;
+  return Math.round((total - rentalFileMissing(p).length) / total * 100);
+}
+const RF_ARROW_DOWN = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v15"/><path d="M5.5 11.5L12 18l6.5-6.5"/></svg>`;
+const RF_ARROW_UP = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V6"/><path d="M5.5 12.5L12 6l6.5 6.5"/></svg>`;
+function rfSpotActive(target){ return !!(state.rentalSpot && state.rentalSpot.target === target && state.rentalSpot.until > Date.now()); }
+// Emmène le client sur sa fiche, fait défiler jusqu'à l'élément à compléter et le met en avant.
+window.goToRentalFile = (target) => {
+  const u = currentProfile();
+  const miss = rentalFileMissing(u);
+  if(!target) target = miss.length && miss[0].key === 'cni' ? 'cni' : 'docs';
+  state.rentalSpot = { target, until: Date.now() + 20000 };
+  state.modal = null; state.view = 'profil'; state.sidebarOpen = false; state.profileNotice = "";
+  render();
+  setTimeout(() => {
+    const el = document.getElementById(target === 'cni' ? 'pf-cni' : 'rf-docs-panel');
+    if(!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(target === 'cni') setTimeout(() => { try{ el.focus({ preventScroll: true }); }catch(e){} }, 450);
+  }, 80);
+};
 // Ancienne fiche : l'adresse tenait dans un seul champ ("12 rue X, 83480 Puget-sur-Argens"). On en
 // tire une SUGGESTION de rue / code postal / ville, affichée pré-remplie et à vérifier par le client.
 function parseAddressSuggestion(adresse){
@@ -3302,7 +3345,7 @@ async function submitBooking(itemId, start, end, extra){
     if(error){
       // Lot 61 : refus serveur "dossier incomplet" (ex. document supprimé depuis un autre appareil).
       if(/DOSSIER_INCOMPLET/.test(error.message || '')){
-        state.rentalFileError = tx("Il manque encore : ", "Still missing: ") + String(error.message).replace(/^.*DOSSIER_INCOMPLET:\s*/, '');
+        state.rentalFileError = tx("Presque ! Il nous manque encore : ", "Almost there! We still need: ") + String(error.message).replace(/^.*DOSSIER_INCOMPLET:\s*/, '') + tx(". Complétez-le ci-dessous et c'est parti.", ". Add it below and you're good to go.");
         state.modal = { type:"rentalFile", itemId }; render(); return;
       }
       state.bookingError = t('common.error_prefix', { msg: error.message }); render(); return;
@@ -11323,7 +11366,9 @@ function notificationsPanelHtml(){
 }
 function pfInputHtml(o){
   const err = (state.profileFieldErrors || {})[o.key];
-  const tag = o.req === false
+  const tag = o.reqLabel
+    ? ` <span class="pfx-opt" style="color:var(--accent);">${esc(o.reqLabel)}</span>`
+    : o.req === false
     ? ` <span class="pfx-opt">${esc(tx('facultatif', 'optional'))}</span>`
     : ` <span class="pfx-req">*</span>`;
   return `<div class="field${err ? ' pfx-field-err' : ''}${o.cls ? ' ' + o.cls : ''}">
@@ -11416,7 +11461,7 @@ function profileFormHtml(u, gate){
     <section class="pfx-section">
       <h3>${esc(tx("Pièce d'identité", 'ID document'))}</h3>
       <div class="pfx-grid">
-        ${pfInputHtml({ id:'pf-cni', key:'numero_cni', label:t('profil.field.cni'), value:d.numero_cni, req:false, cls:'full' })}
+        ${pfInputHtml({ id:'pf-cni', key:'numero_cni', label:t('profil.field.cni'), value:d.numero_cni, req:false, reqLabel: tx('requis pour louer', 'required to rent'), cls:'full' + (!u.is_master && rfSpotActive('cni') && !String(u.numero_cni || '').trim() ? ' rf-spot' : ''), hint: !u.is_master && rfSpotActive('cni') && !String(u.numero_cni || '').trim() ? tx("Tapez votre numéro ici, puis enregistrez votre fiche avec le bouton en bas.", 'Type your number here, then save your profile with the button below.') : '' })}
         ${u.is_owner ? pfInputHtml({ id:'pf-iban', key:'iban', label:t('profil.field.iban'), value:d.iban, req:false, cls:'full' }) : ''}
       </div>
     </section>`}
@@ -11446,18 +11491,37 @@ function renderProfileGate(u){
     </div>
   </div>`;
 }
+// Lot 62 : carte de progression du dossier de location en haut de la fiche client.
+function rentalFileCardHtml(u){
+  if(!u || u.is_master || isRentalFileComplete(u)) return '';
+  const pct = rentalFilePct(u);
+  const cniOk = !!String(u.numero_cni || '').trim();
+  const step = (ok, label, btnLabel, target) => `<div class="rf-step"><span class="rf-dot ${ok ? 'ok' : 'todo'}">${ok ? '✓' : ''}</span><span style="flex:1;font-weight:600;${ok ? 'color:var(--text-dim);' : ''}">${esc(label)}</span>${ok ? `<span style="font-size:12px;color:var(--accent);font-weight:700;">${esc(tx('OK', 'Done'))}</span>` : `<button class="btn btn-primary btn-sm" onclick="goToRentalFile('${target}')">${esc(btnLabel)}</button>`}</div>`;
+  return `<div class="rf-card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">
+      <div style="font-weight:800;font-size:16px;">${esc(tx('Votre dossier de location', 'Your rental file'))}</div>
+      <div style="font-weight:800;color:var(--accent);">${pct} %</div>
+    </div>
+    <div class="rf-prog"><div class="rf-prog-fill" style="width:${Math.max(pct, 4)}%"></div></div>
+    <div style="font-size:12.5px;color:var(--text-dim);margin-bottom:6px;">${esc(tx('Obligatoire pour faire une demande de location. À compléter une seule fois.', 'Required to request a rental. You only do this once.'))}</div>
+    ${step(cniOk, tx("Numéro de pièce d'identité", 'ID document number'), tx('Renseigner', 'Fill in'), 'cni')}
+    ${MEMBER_DOC_UPLOAD_ENABLED ? step(rentalDocProvided(u, 'id'), tx("Pièce d'identité", 'ID document'), tx('Joindre', 'Attach'), 'docs') : ''}
+    ${MEMBER_DOC_UPLOAD_ENABLED ? step(rentalDocProvided(u, 'address'), tx("Attestation d'assurance habitation", 'Home insurance certificate'), tx('Joindre', 'Attach'), 'docs') : ''}
+  </div>`;
+}
 function renderProfilClient(){
   const u = currentProfile();
   const complete = isProfileComplete(u);
   return `
     <div class="topbar"><div><h1>${esc(t('profil.title'))}</h1><div class="desc">${esc(t('profil.desc'))}</div></div>${xpBarHtml(u)}</div>
     ${state.profileNotice ? `<div class="profile-warning" style="display:flex;align-items:flex-start;gap:8px;">${tacticalIconSvg('warning',{size:16,style:'margin-top:2px;'})}<span>${esc(state.profileNotice)}</span></div>` : ''}
+    ${rentalFileCardHtml(u)}
     <div class="pfx-wrap">${profileFormHtml(u, false)}</div>
     ${notificationsPanelHtml()}
     ${MEMBER_DOC_UPLOAD_ENABLED ? `
-    <div class="panel">
+    <div class="panel${!u.is_master && rfSpotActive('docs') ? ' rf-spot' : ''}" id="rf-docs-panel">
       <div class="section-title">${esc(t('profil.docs.title'))}</div>
-      ${!u.is_master && !isRentalFileComplete(u) ? `<div class="msg msg-error" style="line-height:1.5;"><b>${esc(tx('Dossier de location incomplet', 'Rental file incomplete'))}</b> — ${esc(tx('obligatoire avant toute demande de location. Il manque : ', 'required before any rental request. Missing: '))}${esc(rentalFileMissing(u).map(x => x.label).join(', '))}.</div>` : ''}
+      ${!u.is_master && (!rentalDocProvided(u,'id') || !rentalDocProvided(u,'address')) ? `<div class="rf-coach"><span>${esc(tx('Joignez vos documents ici', 'Attach your documents here'))}</span>${RF_ARROW_DOWN}</div>` : ''}
       ${state.docError ? `<div class="msg msg-error">${esc(state.docError)}</div>` : ''}
       ${docRowHtml('id', u, true)}
       ${docRowHtml('address', u, true)}
@@ -11581,36 +11645,45 @@ function renderModal(){
     const item = state.items.find(i => i.id === m.itemId);
     const missing = rentalFileMissing(u);
     const done = missing.length === 0;
+    const pct = rentalFilePct(u);
+    const firstKey = missing.length ? missing[0].key : null;
     const cniOk = !!String(u.numero_cni || '').trim();
-    const stepIcon = ok => ok
-      ? `<span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#06120a;display:flex;align-items:center;justify-content:center;font-weight:800;">✓</span>`
-      : `<span style="flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--text-faint);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-weight:800;">!</span>`;
-    const rowWrap = (ok, inner) => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border, rgba(255,255,255,.08));">${stepIcon(ok)}<div style="flex:1;min-width:0;">${inner}</div></div>`;
+    const here = (txt) => `<div class="rf-here">${RF_ARROW_UP}<span>${esc(txt)}</span></div>`;
+    const stepIcon = ok => `<span class="rf-dot ${ok ? 'ok' : 'todo'}" style="width:30px;height:30px;">${ok ? '✓' : ''}</span>`;
+    const rowWrap = (ok, inner) => `<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);">${stepIcon(ok)}<div style="flex:1;min-width:0;">${inner}</div></div>`;
     const docRow = (kind, title) => {
       const ok = rentalDocProvided(u, kind);
       const def = MEMBER_DOC_DEFS[kind];
       const sub = u[def.pathCol] ? tx('Envoyé le ', 'Sent on ') + fmtDate(u[def.dateCol])
-        : (u[def.validCol] ? tx('Validé par OwlsVision', 'Approved by OwlsVision') : tx('Image ou PDF', 'Image or PDF'));
+        : (u[def.validCol] ? tx('Validé par OwlsVision', 'Approved by OwlsVision') : tx('Photo ou PDF, depuis votre téléphone ou votre ordinateur', 'Photo or PDF, from your phone or computer'));
       return rowWrap(ok, `<div style="font-weight:700;">${esc(title)}</div>
         <div style="font-size:12.5px;color:var(--text-dim);margin:2px 0 8px;">${esc(sub)}</div>
-        ${ok && !u[def.pathCol] ? '' : `<span class="btn ${ok ? 'btn-ghost' : 'btn-primary'} btn-sm file-btn">${esc(ok ? tx('Remplacer', 'Replace') : tx('Envoyer le document', 'Upload document'))}<input type="file" accept="image/*,application/pdf" onchange="handleMemberDocUpload(event,'${kind}','${esc(u.username)}')"></span>`}`);
+        ${ok && !u[def.pathCol] ? '' : `<span class="btn ${ok ? 'btn-ghost' : 'btn-primary'} btn-sm file-btn">${esc(ok ? tx('Remplacer', 'Replace') : tx('Joindre le document', 'Attach document'))}<input type="file" accept="image/*,application/pdf" onchange="handleMemberDocUpload(event,'${kind}','${esc(u.username)}')"></span>`}
+        ${!ok && firstKey === kind ? here(tx('Cliquez ici pour joindre votre document', 'Click here to attach your document')) : ''}`);
     };
     return `
     <div class="modal-bg" onclick="closeModalBg(event)"><div class="modal">
-      <h3>${esc(tx('Votre dossier de location', 'Your rental file'))}</h3>
-      <p style="font-size:13.5px;color:var(--text-dim);line-height:1.55;margin:-4px 0 6px;">${esc(tx("Avant toute demande de location, nous avons besoin de ces 3 éléments. C'est à faire une seule fois : ils restent enregistrés pour vos prochaines locations.", "Before any rental request we need these 3 items. You only do this once: they stay on file for your next rentals."))}</p>
-      ${state.rentalFileError ? `<div class="msg msg-error">${esc(state.rentalFileError)}</div>` : ''}
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <div style="flex:none;width:46px;height:46px;border-radius:50%;background:rgba(123,240,58,.12);border:1.5px solid rgba(123,240,58,.5);display:flex;align-items:center;justify-content:center;color:var(--accent);">${tacticalIconSvg('id-badge',{size:22})}</div>
+        <div><h3 style="margin:0;">${esc(done ? tx('Dossier complet, bravo !', 'File complete, well done!') : tx("Plus qu'une étape avant de louer", 'One last step before renting'))}</h3>
+        <div style="font-size:13px;color:var(--text-dim);margin-top:2px;">${esc(done ? tx('Vous pouvez envoyer votre demande.', 'You can send your request.') : tx('Complétez votre dossier à 100 % : à faire une seule fois.', 'Complete your file to 100%: you only do this once.'))}</div></div>
+      </div>
+      <div class="rf-prog"><div class="rf-prog-fill" style="width:${Math.max(pct, 4)}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px;"><span style="color:var(--text-dim);">${esc(tx('Dossier de location', 'Rental file'))}</span><span style="color:var(--accent);">${esc(tx('Complété à ', 'Completed: '))}${pct} %</span></div>
+      ${state.rentalFileError ? `<div class="profile-warning" style="display:flex;gap:8px;align-items:flex-start;">${tacticalIconSvg('warning',{size:16,style:'margin-top:2px;'})}<span>${esc(state.rentalFileError)}</span></div>` : ''}
       ${state.docError ? `<div class="msg msg-error">${esc(state.docError)}</div>` : ''}
       ${rowWrap(cniOk, `<div style="font-weight:700;">${esc(tx("Numéro de pièce d'identité", 'ID document number'))}</div>
         ${cniOk ? `<div style="font-size:12.5px;color:var(--text-dim);margin-top:2px;">${esc(tx('Renseigné', 'Provided'))} · ${esc(String(u.numero_cni).trim())}</div>`
-        : `<div style="font-size:12.5px;color:var(--text-dim);margin:2px 0 8px;">${esc(tx("Carte d'identité ou passeport", 'ID card or passport'))}</div>
-           <div style="display:flex;gap:8px;"><input id="rf-cni" type="text" autocomplete="off" maxlength="40" style="flex:1;min-width:0;" placeholder="${esc(tx('Ex. : X4RTBPFW4', 'e.g. X4RTBPFW4'))}"><button class="btn btn-primary btn-sm" onclick="saveRentalCni()">${esc(tx('Enregistrer', 'Save'))}</button></div>`}`)}
+        : `<div style="font-size:12.5px;color:var(--text-dim);margin:2px 0 8px;">${esc(tx("Le numéro inscrit sur votre carte d'identité ou votre passeport", 'The number printed on your ID card or passport'))}</div>
+           <div class="field" style="display:flex;gap:8px;align-items:stretch;margin:0;"><input id="rf-cni" type="text" autocomplete="off" maxlength="40" style="flex:1 1 150px;min-width:120px;width:auto;margin:0;" placeholder="${esc(tx('Ex. : X4RTBPFW4', 'e.g. X4RTBPFW4'))}" onkeydown="if(event.key==='Enter')saveRentalCni()"><button class="btn btn-primary btn-sm" style="flex:none;width:auto;" onclick="saveRentalCni()">${esc(tx('Enregistrer', 'Save'))}</button></div>
+           ${firstKey === 'cni' ? here(tx('Commencez ici : tapez votre numéro puis Enregistrer', 'Start here: type your number, then Save')) : ''}`}`)}
       ${MEMBER_DOC_UPLOAD_ENABLED ? docRow('id', tx("Pièce d'identité (recto-verso)", 'ID document (front and back)')) : ''}
       ${MEMBER_DOC_UPLOAD_ENABLED ? docRow('address', tx("Attestation d'assurance habitation", 'Home insurance certificate')) : ''}
       <div style="font-size:12px;color:var(--text-faint);line-height:1.5;margin-top:10px;">${esc(tx("Vos documents sont stockés de façon privée : seuls vous et l'équipe OwlsVision y avez accès.", 'Your documents are stored privately: only you and the OwlsVision team can access them.'))}</div>
       <div class="modal-actions">
-        <button class="btn btn-ghost" onclick="closeModal()">${esc(tx('Plus tard', 'Later'))}</button>
-        <button class="btn btn-primary" ${done ? '' : 'disabled style="opacity:.45;cursor:not-allowed;"'} onclick="${done ? `openBookModal('${item ? item.id : ''}')` : ''}">${esc(done ? tx('Continuer ma demande', 'Continue my request') : tx('Il manque ', 'Missing: ') + missing.length + (effectiveLang() === 'fr' ? (missing.length > 1 ? ' éléments' : ' élément') : ''))}</button>
+        ${done
+          ? `<button class="btn btn-ghost" onclick="closeModal()">${esc(tx('Plus tard', 'Later'))}</button><button class="btn btn-primary" onclick="openBookModal('${item ? item.id : ''}')">${esc(tx('Continuer ma demande', 'Continue my request'))}</button>`
+          : `<button class="btn btn-ghost" onclick="closeModal()">${esc(tx('Plus tard', 'Later'))}</button><button class="btn btn-primary" onclick="goToRentalFile()">${esc(tx('Compléter sur mon profil', 'Complete on my profile'))} →</button>`}
       </div>
     </div></div>`;
   }
