@@ -978,9 +978,15 @@
   .rf-dot.todo{border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.6)}
   @media (prefers-reduced-motion: reduce){.rf-coach svg,.rf-here svg,.rf-spot,.rf-prog-fill{animation:none}}
 
+
+
+
+
+
+
   /* ---------- Lot 63 : Calendrier (façon Outlook / Exchange, thème de l'appli) ---------- */
   .ovcal-slot{height:calc(100dvh - 44px);min-height:560px;margin:-4px 0 0}
-  @media(max-width:900px){.ovcal-slot{height:calc(100dvh - 150px);min-height:480px}}
+  @media(max-width:899.98px){.ovcal-slot{height:calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px;margin:-8px -16px 0}}
   #ov-cal{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;color:var(--text);font-size:14px}
   #ov-cal *{box-sizing:border-box;min-width:0}
   #ov-cal button{font:inherit;color:inherit;cursor:pointer}
@@ -1031,39 +1037,40 @@
   #ov-cal .oc-addres{margin-top:4px;border-radius:10px;overflow:hidden;border:1px solid transparent}
   #ov-cal .oc-addres:not(:empty){border-color:var(--border);background:#0d110d}
   #ov-cal .oc-hint{margin-top:16px;font-size:12px;color:var(--text-faint);line-height:1.55;border-top:1px solid var(--border-soft);padding-top:12px}
-  #ov-cal .oc-cal{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;position:relative;overflow:hidden}
-  #ov-cal .oc-cal.m{grid-template-rows:auto minmax(0,1fr)}
+  #ov-cal .oc-cal{display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden}
   #ov-cal .oc-setup{padding:40px 24px;color:var(--text-dim);line-height:1.6;max-width:520px}
-  #ov-cal .oc-days{display:grid;border-bottom:1px solid var(--border)}
+  #ov-cal .oc-days{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);border-bottom:1px solid var(--border);flex:none}
+  #ov-cal .oc-vp{overflow:hidden;min-width:0;position:relative}
+  #ov-cal .oc-track{display:grid;height:100%;will-change:transform}
   #ov-cal .oc-dayh{padding:6px 8px;border-left:1px solid var(--border-soft);cursor:pointer}
   #ov-cal .oc-dayh .dn{font-size:12px;color:var(--text-faint);font-weight:600}
   #ov-cal .oc-dayh .dd{font-family:var(--font-disp);font-size:24px;font-weight:500;line-height:1.05}
   #ov-cal .oc-dayh.today .dd{color:var(--accent);font-weight:700}
   #ov-cal .oc-dayh.today{box-shadow:inset 0 3px 0 var(--accent)}
-  #ov-cal .oc-allday{display:grid;border-bottom:1px solid var(--border);min-height:28px}
+  #ov-cal .oc-allday{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);border-bottom:1px solid var(--border);min-height:28px;flex:none}
   #ov-cal .oc-allday .lab{font-size:10.5px;color:var(--text-faint);padding:7px 4px;text-align:right}
   #ov-cal .oc-adcell{border-left:1px solid var(--border-soft);padding:2px;display:flex;flex-direction:column;gap:2px}
-  #ov-cal .oc-scroller{overflow-y:auto;overflow-x:hidden;min-height:0;position:relative}
-  #ov-cal .oc-grid{display:grid;position:relative}
+  #ov-cal .oc-scroller{overflow-y:auto;overflow-x:hidden;min-height:0;position:relative;flex:1;overscroll-behavior:contain;touch-action:pan-y}
+  #ov-cal .oc-grid{display:grid;grid-template-columns:var(--gut) minmax(0,1fr);position:relative}
   #ov-cal .oc-gutter{position:relative}
   #ov-cal .oc-gutter div{position:absolute;right:6px;font-size:11px;color:var(--text-faint);transform:translateY(-7px)}
-  #ov-cal .oc-col{position:relative;border-left:1px solid var(--border-soft);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(var(--border-soft) 1px,transparent 1px);touch-action:none}
+  #ov-cal .oc-col{position:relative;border-left:1px solid var(--border-soft);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(var(--border-soft) 1px,transparent 1px);touch-action:pan-y}
   #ov-cal .oc-col.wk{background-color:rgba(255,255,255,.018)}
-  #ov-cal .oc-ev{position:absolute;border-radius:6px;padding:3px 6px;font-size:12px;overflow:hidden;cursor:grab;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 24%,#0a0d0a);color:var(--text);box-shadow:0 0 0 1px rgba(0,0,0,.6);user-select:none;touch-action:none}
+  #ov-cal .oc-ev{position:absolute;border-radius:6px;padding:3px 6px;font-size:12px;overflow:hidden;cursor:grab;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 24%,#0a0d0a);color:var(--text);box-shadow:0 0 0 1px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none;touch-action:pan-y}
   #ov-cal .oc-ev:hover{background:color-mix(in srgb,var(--c) 36%,#0a0d0a)}
   #ov-cal .oc-ev b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #ov-cal .oc-ev span{display:block;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #ov-cal .oc-ev .who{color:var(--c);font-weight:700;opacity:1}
-  #ov-cal .oc-ev .rz{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize}
+  #ov-cal .oc-ev .rz{position:absolute;left:0;right:0;bottom:0;height:8px;cursor:ns-resize;touch-action:none}
   #ov-cal .oc-ev.drag{opacity:.9;box-shadow:var(--shadow-2);z-index:5;cursor:grabbing}
   #ov-cal .oc-chip{border-radius:5px;padding:2px 6px;font-size:12px;background:var(--c);color:#0a0d0a;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;text-align:left;width:100%}
   #ov-cal .oc-ghost{position:absolute;left:2px;right:2px;background:var(--accent-soft-2);border:1px solid var(--accent);border-radius:6px;pointer-events:none;font-size:12px;padding:3px 6px;color:var(--accent);font-weight:700}
   #ov-cal .oc-now{position:absolute;left:0;right:0;height:2px;background:var(--danger);pointer-events:none;z-index:4}
   #ov-cal .oc-now::before{content:"";position:absolute;left:-6px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--danger)}
   #ov-cal .oc-empty{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#0d110d;border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--text-dim);pointer-events:none;z-index:3;text-align:center;max-width:300px}
-  #ov-cal .oc-mwh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  #ov-cal .oc-mwh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:none}
   #ov-cal .oc-mwh div{padding:6px 8px;font-size:12px;color:var(--text-faint);font-weight:600;border-left:1px solid var(--border-soft)}
-  #ov-cal .oc-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);border-top:1px solid var(--border);min-height:0}
+  #ov-cal .oc-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);border-top:1px solid var(--border);min-height:0;flex:1}
   #ov-cal .oc-mcell{border-left:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
   #ov-cal .oc-mcell.out{background:rgba(255,255,255,.015);color:var(--text-faint)}
   #ov-cal .oc-mcell .num{font-size:12px;border:0;background:none;padding:2px 7px;border-radius:12px;align-self:flex-start;font-weight:600}
@@ -1090,7 +1097,7 @@
   #ov-cal .oc-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--text);color:#0a0d0a;padding:10px 14px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:60;font-size:13px;font-weight:600;max-width:calc(100% - 32px)}
   #ov-cal .oc-toast.show{display:flex}
   #ov-cal .oc-toast button{border:0;background:none;color:#2e7d0f;font-weight:800}
-  @media(max-width:900px){
+  @media(max-width:899.98px){
     #ov-cal .oc-body{grid-template-columns:minmax(0,1fr)}
     #ov-cal .oc-side{position:absolute;left:0;top:0;bottom:0;width:270px;z-index:40;transform:translateX(-105%);transition:transform .2s;background:#0b0e0b;box-shadow:var(--shadow-2)}
     #ov-cal .oc-side.open{transform:none}
@@ -1129,6 +1136,141 @@
   #ov-cal .oc-notif{margin-top:14px;border:1px solid rgba(143,239,61,.35);background:var(--accent-soft);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13px}
   #ov-cal .oc-notif small{color:var(--text-dim);line-height:1.45}
   #ov-cal .oc-notif.ok{display:block;border-color:var(--border);background:transparent;color:var(--text-dim);font-size:12px}
+
+  /* ---------- Lot 66 : calendrier tactile (téléphone) ---------- */
+  #ov-cal:not(.mob) .m-only{display:none!important}
+  #ov-cal.mob .d-only{display:none!important}
+  #ov-cal button{-webkit-tap-highlight-color:transparent}
+  #ov-cal .oc-range{border:0;background:none;padding:0;text-align:left}
+  #ov-cal .oc-range i,#ov-cal .oc-vbtn i{font-style:normal;color:var(--accent);font-size:.7em;margin-left:2px}
+  #ov-cal .oc-vmenu,#ov-cal .oc-pick{display:none}
+  #ov-cal .oc-scrim{display:none}
+  #ov-cal .oc-ev.drag{overflow:visible}
+  #ov-cal .oc-ev.drag[data-when]::before{content:attr(data-when);position:absolute;top:-22px;left:-2px;background:var(--c);color:#0a0d0a;font-weight:800;font-size:11px;padding:2px 7px;border-radius:6px;white-space:nowrap}
+  #ov-cal .oc-ev.lift{box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 0 2px var(--c);z-index:7;opacity:.95}
+  #ov-cal .oc-ev.sel{box-shadow:0 0 0 2px var(--c),0 8px 20px rgba(0,0,0,.5);z-index:6;overflow:visible}
+  #ov-cal .oc-scroller.oc-fade{animation:ocFade .22s ease-out}
+  #ov-cal .in-r{animation:ocInR .24s cubic-bezier(.2,.8,.2,1)}
+  #ov-cal .in-l{animation:ocInL .24s cubic-bezier(.2,.8,.2,1)}
+  @keyframes ocInR{from{transform:translateX(28%);opacity:0}}
+  @keyframes ocInL{from{transform:translateX(-28%);opacity:0}}
+  @keyframes ocFade{from{opacity:.35}}
+  @keyframes ocUp{from{transform:translateY(100%)}}
+  @keyframes ocPop{from{transform:scale(.92);opacity:0}}
+  /* Planning (téléphone et ordinateur) */
+  #ov-cal .oc-plan{flex:1;overflow:auto;overscroll-behavior:contain;padding-bottom:96px;position:relative}
+  #ov-cal .oc-pmonth{position:sticky;top:0;z-index:2;background:#0b0e0b;padding:12px 14px 7px;font-family:var(--font-disp);font-size:16px;font-weight:700;border-bottom:1px solid var(--border-soft)}
+  #ov-cal .oc-pday{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px;padding:8px 12px 8px 4px;border-bottom:1px solid var(--border-soft)}
+  #ov-cal .oc-pdate{border:0;background:none;display:flex;flex-direction:column;align-items:center;align-self:start;padding:2px 0;gap:1px}
+  #ov-cal .oc-pdate span{font-size:11px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  #ov-cal .oc-pdate b{font-family:var(--font-disp);font-size:21px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600}
+  #ov-cal .oc-pday.today .oc-pdate b{background:var(--accent);color:var(--accent-ink);font-weight:800}
+  #ov-cal .oc-pday.today .oc-pdate span{color:var(--accent)}
+  #ov-cal .oc-plist{display:grid;gap:6px;align-content:start}
+  #ov-cal .oc-pitem{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;text-align:left;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 15%,#0a0d0a);border-radius:10px;padding:9px 10px;min-height:52px;align-items:center;width:100%}
+  #ov-cal .oc-pitem:active{background:color-mix(in srgb,var(--c) 26%,#0a0d0a)}
+  #ov-cal .oc-pitem .t b{display:block;font-size:13px;font-weight:700}
+  #ov-cal .oc-pitem .x b{display:block;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #ov-cal .oc-pitem .x small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  #ov-cal .oc-pitem.inv.pending{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,#0a0d0a) 0 7px,#0a0d0a 7px 14px);outline:1.5px dashed var(--c);outline-offset:-1.5px}
+  #ov-cal .oc-pnone{border:1px dashed var(--border);background:none;border-radius:10px;padding:13px 12px;text-align:left;color:var(--text-faint);font-size:13.5px;width:100%}
+  #ov-cal .oc-pnone u{color:var(--accent);text-decoration:none;font-weight:700}
+  #ov-cal .oc-pmore{margin:18px auto 0;display:flex}
+  #ov-cal:not(.mob) .oc-plan{padding:0 max(16px,calc((100% - 760px)/2)) 40px}
+  /* Mise en page téléphone */
+  #ov-cal.mob{border-radius:0;border-left:0;border-right:0;border-bottom:0;background:transparent;font-size:15px}
+  #ov-cal.mob .oc-top{flex-wrap:nowrap;gap:4px;padding:6px 8px;position:relative}
+  #ov-cal.mob .oc-menu{order:1}
+  #ov-cal.mob .oc-range{order:2;flex:1;font-size:19px;margin:0 2px 0 4px;min-height:40px;overflow:hidden;text-overflow:ellipsis}
+  #ov-cal.mob #oc-sbtn{order:3;border:0;background:none;font-size:22px}
+  #ov-cal.mob .oc-today{order:4;width:40px;padding:0;justify-content:center;border:0;background:none}
+  #ov-cal.mob .oc-tdi{width:24px;height:24px;border:2px solid var(--text-dim);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;line-height:1;border-top-width:5px}
+  #ov-cal.mob .oc-vbtn{order:5;padding:0 10px;font-size:13.5px;min-height:38px}
+  #ov-cal.mob .oc-menu,#ov-cal.mob .oc-btn{min-height:40px}
+  #ov-cal.mob .oc-search{display:none;order:6}
+  #ov-cal.mob .oc-top.searching>*:not(.oc-search){display:none!important}
+  #ov-cal.mob .oc-top.searching .oc-search{display:flex;gap:8px;flex:1;align-items:center}
+  #ov-cal.mob .oc-search input{flex:1;width:auto;font-size:16px;min-height:40px}
+  #ov-cal.mob .oc-results{left:0;right:0;width:auto;top:46px;max-height:60vh}
+  #ov-cal.mob .oc-results button{padding:12px 14px}
+  #ov-cal.mob .oc-vmenu{position:absolute;top:52px;right:8px;z-index:46;min-width:180px;background:#0d110d;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-2);padding:6px;animation:ocPop .14s ease-out}
+  #ov-cal.mob .oc-vmenu.show{display:block}
+  #ov-cal.mob .oc-vmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;font-size:15px;font-weight:600;border-radius:10px}
+  #ov-cal.mob .oc-vmenu button[aria-checked=true]{color:var(--accent);background:var(--accent-soft)}
+  #ov-cal.mob .oc-pick{position:absolute;top:52px;left:8px;right:8px;max-width:380px;z-index:46;background:#0d110d;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-2);padding:10px 10px 12px;animation:ocPop .14s ease-out}
+  #ov-cal.mob .oc-pick.show{display:block}
+  #ov-cal.mob .oc-pick .oc-mhead{font-size:15px}
+  #ov-cal.mob .oc-pick .oc-mhead button{width:40px;height:40px;font-size:20px}
+  #ov-cal.mob .oc-pick .oc-mini button{height:40px;font-size:14.5px}
+  #ov-cal.mob .oc-scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:35}
+  #ov-cal.mob .oc-scrim.show{display:block}
+  #ov-cal.mob .oc-side{width:min(300px,86%);padding-bottom:90px}
+  #ov-cal.mob .oc-calrow label{padding:10px 4px}
+  #ov-cal.mob .oc-add input{font-size:16px}
+  #ov-cal.mob .oc-cal{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  /* bandeau de la semaine */
+  #ov-cal .oc-strip{flex:none;overflow:hidden;border-bottom:1px solid var(--border);padding:2px 4px 6px;touch-action:pan-y}
+  #ov-cal .oc-strack{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;will-change:transform}
+  #ov-cal .oc-sday{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 0 0;border-radius:12px}
+  #ov-cal .oc-sday .dn{font-size:11px;color:var(--text-faint);font-weight:700}
+  #ov-cal .oc-sday .dd{font-size:16.5px;font-weight:600;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  #ov-cal .oc-sday.today .dd{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  #ov-cal .oc-sday.sel .dd{background:var(--accent);color:var(--accent-ink);box-shadow:none;font-weight:800}
+  #ov-cal .v-3day .oc-sday.sel .dd{background:var(--accent-soft-2);color:var(--accent)}
+  #ov-cal .v-3day .oc-sday.sel.today .dd{background:var(--accent);color:var(--accent-ink)}
+  #ov-cal .oc-sday .dots,#ov-cal .oc-mc2 .dots{display:flex;gap:3px;height:5px;align-items:center}
+  #ov-cal .oc-sday .dots i,#ov-cal .oc-mc2 .dots i{width:5px;height:5px;border-radius:50%;display:block}
+  #ov-cal .oc-mc2 .dots em{font-style:normal;font-size:10px;color:var(--text-faint);line-height:5px}
+  /* grille sur téléphone */
+  #ov-cal.mob .oc-days.hide{display:none}
+  #ov-cal.mob .oc-allday.slim{display:none}
+  #ov-cal.mob .oc-dayh{text-align:center;padding:4px 2px}
+  #ov-cal.mob .oc-dayh .dn{font-size:11px}
+  #ov-cal.mob .oc-dayh .dd{font-size:19px}
+  #ov-cal.mob .oc-dayh.today{box-shadow:none}
+  #ov-cal.mob .oc-gutter div{font-size:10.5px;right:5px}
+  #ov-cal.mob .oc-ev{font-size:12.5px;padding:4px 6px;border-radius:7px}
+  #ov-cal.mob .oc-ev .rz{display:none}
+  #ov-cal.mob .oc-ev.sel .rz{display:block;height:26px;bottom:-12px}
+  #ov-cal.mob .oc-ev.sel .rz::after{content:"";position:absolute;left:50%;top:7px;width:14px;height:14px;border-radius:50%;background:#0a0d0a;border:2.5px solid var(--c);transform:translateX(-50%)}
+  #ov-cal .oc-tapg{position:absolute;left:2px;right:2px;border-radius:7px;background:var(--accent-soft-2);border:1.5px solid var(--accent);color:var(--accent);text-align:left;padding:4px 7px;font-size:12px;z-index:5;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;animation:ocPop .14s ease-out;touch-action:pan-y}
+  #ov-cal .oc-tapg b{font-weight:800;white-space:nowrap}
+  #ov-cal .oc-tapg span{opacity:.85}
+  /* mois sur téléphone */
+  #ov-cal .oc-mm{flex:none;padding:2px 6px 6px;border-bottom:1px solid var(--border);touch-action:pan-y;will-change:transform}
+  #ov-cal .oc-mwh2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:11px;color:var(--text-faint);font-weight:700;padding:4px 0}
+  #ov-cal .oc-mgrid2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  #ov-cal .oc-mc2{border:0;background:none;height:46px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0 0}
+  #ov-cal .oc-mc2 .n{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:15px;font-weight:600}
+  #ov-cal .oc-mc2.out .n{color:var(--text-faint);opacity:.6}
+  #ov-cal .oc-mc2.today .n{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  #ov-cal .oc-mc2.sel .n{background:var(--accent);color:var(--accent-ink);box-shadow:none;font-weight:800}
+  #ov-cal .oc-mlist{flex:1;overflow:auto;padding:10px 10px 96px;display:grid;align-content:start;gap:6px;overscroll-behavior:contain}
+  #ov-cal .oc-mlh{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;padding:2px 2px 4px}
+  #ov-cal .oc-mlh button{border:0;background:none;color:var(--accent);font-weight:700;font-size:13.5px;padding:6px 0}
+  /* bouton + flottant, messages */
+  #ov-cal .oc-fab{position:absolute;right:14px;bottom:14px;width:58px;height:58px;border-radius:18px;background:var(--accent);color:var(--accent-ink);border:0;font-size:32px;font-weight:400;line-height:1;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 26px -6px var(--accent);z-index:30;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+  #ov-cal .oc-fab:active{transform:scale(.93)}
+  #ov-cal .oc-toast{pointer-events:none}
+  #ov-cal .oc-toast button{pointer-events:auto}
+  #ov-cal.mob .oc-toast{bottom:84px;left:12px;right:12px;transform:none;max-width:none;justify-content:space-between}
+  /* éditeur en fiche plein écran qui monte du bas */
+  #ov-cal.mob .oc-dlg{position:fixed;z-index:1000;align-items:flex-end;padding:0;background:rgba(0,0,0,.6)}
+  #ov-cal.mob .oc-box{width:100%;max-height:calc(100dvh - 24px - env(safe-area-inset-top));border-radius:20px 20px 0 0;border-bottom:0;animation:ocUp .26s cubic-bezier(.2,.8,.2,1);transition:transform .2s;overscroll-behavior:contain}
+  #ov-cal .oc-grab{display:flex;justify-content:center;padding:8px 0 0;touch-action:none;position:sticky;top:0;background:#0d110d;z-index:2}
+  #ov-cal .oc-grab i{width:40px;height:5px;border-radius:3px;background:var(--border)}
+  #ov-cal.mob .oc-boxh{padding:2px 6px 8px;font-size:16px;touch-action:none;position:sticky;top:13px;background:#0d110d;z-index:2}
+  #ov-cal.mob #oc-dlgt{flex:1;text-align:center}
+  #ov-cal .oc-hbtn{border:0;background:none;color:var(--text-dim);font-weight:600;padding:8px 10px;min-height:42px;font-size:15px;font-family:var(--font-body,inherit)}
+  #ov-cal .oc-hsave{color:var(--accent);font-weight:800}
+  #ov-cal.mob .oc-form{padding:12px 16px}
+  #ov-cal.mob .oc-form input,#ov-cal.mob .oc-form select,#ov-cal.mob .oc-form textarea,#ov-cal.mob .oc-attadd input{font-size:16px;min-height:46px}
+  #ov-cal.mob .oc-form .oc-title{font-size:21px}
+  #ov-cal .oc-form .oc-title:focus{outline:none;border-bottom-color:var(--accent)}
+  #ov-cal.mob .oc-form .oc-check input{min-height:auto}
+  #ov-cal.mob .oc-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+  #ov-cal.mob .oc-foot .oc-del{flex:1;justify-content:center;min-height:46px}
+  @media(prefers-reduced-motion:reduce){#ov-cal .in-r,#ov-cal .in-l,#ov-cal .oc-box,#ov-cal .oc-tapg,#ov-cal .oc-scroller.oc-fade{animation:none!important}}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -13776,7 +13918,7 @@ window.ovCal = (function(){
   const DN = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
   const DNL = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const MN = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  const HOUR = 48, PXM = HOUR / 60, SNAP = 15;
+  const SNAP = 15, LP_MS = 420, TOL = 8;
   const pad = n => String(n).padStart(2, '0');
   const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
@@ -13791,15 +13933,27 @@ window.ovCal = (function(){
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  // Lot 66 : mise en page tactile sous 900 px ; hauteur d'une heure réglable au pincement.
+  const mob = () => innerWidth < 900;
+  let hourPx = +lsGet('ovcal-hour', 0) || 0;
+  const H = () => hourPx || (mob() ? 56 : 48);
+  const PX = () => H() / 60;
 
   let root = null, loaded = false, loading = false, setupError = '', chan = null;
   let cals = [], events = new Map(), invites = new Map(), invitesReady = true;
-  let view = lsGet('ovcal-view', innerWidth < 900 ? 'day' : 'week');
-  if(innerWidth < 900 && view !== 'day' && view !== 'month') view = 'day';
+  // Vues : préférence séparée ordinateur / téléphone.
+  const VIEWS_D = [['planning', 'Planning'], ['day', 'Jour'], ['workweek', 'Sem. de travail'], ['week', 'Semaine'], ['month', 'Mois']];
+  const VIEWS_M = [['planning', 'Planning'], ['day', 'Jour'], ['3day', '3 jours'], ['month', 'Mois']];
+  let viewD = lsGet('ovcal-view', 'week'), viewM = lsGet('ovcal-view-m', 'day');
+  if(!VIEWS_D.some(v => v[0] === viewD)) viewD = 'week';
+  if(!VIEWS_M.some(v => v[0] === viewM)) viewM = 'day';
+  const cv = () => mob() ? viewM : viewD;
   let cursor = dayStart(new Date());
   let miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
   let hidden = new Set(lsGet('ovcal-hidden', []));
   let hist = [], editing = null, drag = null, keepScroll = null, toastT = null, sideOpen = false, lastScroll = null;
+  let selEv = null, tapSlot = null, pickOpen = false, vmenuOpen = false, searchOpen = false, enterDir = 0, planEnd = 120, pinch = null, lastMob = mob();
+  const ptrs = new Map();
 
   const me = () => currentProfile();
   const isMaster = () => !!(me() && me().is_master);
@@ -13849,7 +14003,7 @@ window.ovCal = (function(){
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendar_events' }, p => {
           if(p.eventType === 'DELETE'){ if(p.old && p.old.id) events.delete(p.old.id); }
           else if(p.new && p.new.id) events.set(p.new.id, rowToEv(p.new));
-          if(!drag) draw();
+          if(!drag && !pinch) draw();
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendars' }, () => { reloadCals(); })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendar_invites' }, p => {
@@ -13857,16 +14011,16 @@ window.ovCal = (function(){
           else if(p.new && p.new.id){
             invites.set(p.new.id, p.new);
             // invitation reçue pour un événement pas encore chargé : on recharge pour l'obtenir
-            if(!events.has(p.new.event_id)) sb.from('calendar_events').select('*').eq('id', p.new.event_id).maybeSingle().then(r => { if(r && r.data){ events.set(r.data.id, rowToEv(r.data)); if(!drag) draw(); } });
+            if(!events.has(p.new.event_id)) sb.from('calendar_events').select('*').eq('id', p.new.event_id).maybeSingle().then(r => { if(r && r.data){ events.set(r.data.id, rowToEv(r.data)); if(!drag && !pinch) draw(); } });
           }
-          syncInviteState(); if(!drag) draw();
+          syncInviteState(); if(!drag && !pinch) draw();
         })
         .subscribe();
     }
   }
   async function reloadCals(){
     const { data, error } = await sb.from('calendars').select('*').order('sort', { ascending: true }).order('created_at', { ascending: true });
-    if(!error){ cals = data || []; state.calendars = cals.map(x => ({ ...x })); if(!drag) draw(); }
+    if(!error){ cals = data || []; state.calendars = cals.map(x => ({ ...x })); if(!drag && !pinch) draw(); }
   }
 
   /* ---------- écritures (optimistes, puis base) ---------- */
@@ -13967,16 +14121,23 @@ window.ovCal = (function(){
     root = document.createElement('div');
     root.id = 'ov-cal';
     root.innerHTML = `
-      <div class="oc-top">
+      <div class="oc-top" id="oc-top">
         <button class="oc-btn oc-ico oc-menu" id="oc-menu" aria-label="Calendriers">☰</button>
-        <button class="oc-btn oc-pri" id="oc-new">+ Nouvel événement</button>
-        <button class="oc-btn" id="oc-today">Aujourd'hui</button>
-        <button class="oc-btn oc-ico" id="oc-prev" aria-label="Précédent">‹</button>
-        <button class="oc-btn oc-ico" id="oc-next" aria-label="Suivant">›</button>
-        <div class="oc-range" id="oc-range"></div>
-        <button class="oc-btn oc-ico" id="oc-undo" title="Annuler la dernière action (Ctrl+Z)" aria-label="Annuler">↶</button>
-        <div class="oc-views" id="oc-views"><button data-v="day">Jour</button><button data-v="workweek" title="Semaine de travail (lun.–ven.)">Sem. de travail</button><button data-v="week">Semaine</button><button data-v="month">Mois</button></div>
-        <div class="oc-search"><input id="oc-q" type="search" placeholder="Rechercher un événement" autocomplete="off"><div class="oc-results" id="oc-results"></div></div>
+        <button class="oc-btn oc-pri d-only" id="oc-new">+ Nouvel événement</button>
+        <button class="oc-btn oc-today" id="oc-today" aria-label="Aujourd'hui"><span class="d-only">Aujourd'hui</span><span class="oc-tdi m-only" id="oc-tdi"></span></button>
+        <button class="oc-btn oc-ico d-only" id="oc-prev" aria-label="Précédent">‹</button>
+        <button class="oc-btn oc-ico d-only" id="oc-next" aria-label="Suivant">›</button>
+        <button class="oc-range" id="oc-range" type="button"></button>
+        <button class="oc-btn oc-ico d-only" id="oc-undo" title="Annuler la dernière action (Ctrl+Z)" aria-label="Annuler">↶</button>
+        <div class="oc-views d-only" id="oc-views"></div>
+        <button class="oc-btn oc-ico m-only" id="oc-sbtn" aria-label="Rechercher">⌕</button>
+        <button class="oc-btn oc-vbtn m-only" id="oc-vbtn" aria-haspopup="menu"></button>
+        <div class="oc-search" id="oc-searchbox"><input id="oc-q" type="search" placeholder="Rechercher un événement" autocomplete="off" enterkeyhint="search"><button class="oc-btn m-only oc-sclose" id="oc-sclose" type="button">Fermer</button><div class="oc-results" id="oc-results"></div></div>
+      </div>
+      <div class="oc-vmenu" id="oc-vmenu" role="menu"></div>
+      <div class="oc-pick" id="oc-pick">
+        <div class="oc-mhead"><button id="oc-pprev" aria-label="Mois précédent">‹</button><span id="oc-ptitle"></span><button id="oc-pnext" aria-label="Mois suivant">›</button></div>
+        <div class="oc-mini" id="oc-pgrid"></div>
       </div>
       <div class="oc-body">
         <aside class="oc-side" id="oc-side">
@@ -13991,15 +14152,19 @@ window.ovCal = (function(){
             <div class="oc-addres" id="oc-addres"></div>
           </div>
           <div id="oc-notif"></div>
-          <div class="oc-hint">Glissez sur la grille pour créer un événement, ou double-cliquez sur un créneau. Faites glisser un événement pour le déplacer, tirez son bord bas pour l'allonger.</div>
+          <div class="oc-hint d-only">Glissez sur la grille pour créer un événement, ou double-cliquez sur un créneau. Faites glisser un événement pour le déplacer, tirez son bord bas pour l'allonger.</div>
+          <div class="oc-hint m-only">Touchez un créneau libre pour créer un événement. Appui long sur un créneau puis glissez pour choisir la durée. Appui long sur un événement pour le déplacer, tirez sa poignée pour l'allonger. Glissez vers la gauche ou la droite pour changer de jour, pincez pour zoomer.</div>
         </aside>
         <section class="oc-cal" id="oc-cal"></section>
       </div>
+      <div class="oc-scrim" id="oc-scrim"></div>
+      <button class="oc-fab m-only" id="oc-fab" type="button" aria-label="Nouvel événement">+</button>
       <div class="oc-dlg" id="oc-dlg" role="dialog" aria-modal="true">
-        <div class="oc-box">
-          <div class="oc-boxh"><span id="oc-dlgt">Nouvel événement</span><button class="oc-x" id="oc-dx" aria-label="Fermer">×</button></div>
+        <div class="oc-box" id="oc-box">
+          <div class="oc-grab m-only" id="oc-grab"><i></i></div>
+          <div class="oc-boxh" id="oc-boxh"><button class="oc-hbtn m-only" id="oc-dcancel" type="button">Annuler</button><span id="oc-dlgt">Nouvel événement</span><button class="oc-x d-only" id="oc-dx" aria-label="Fermer">×</button><button class="oc-hbtn oc-hsave m-only" id="oc-dsave" type="button">Enregistrer</button></div>
           <form class="oc-form" id="oc-form">
-            <input class="oc-title" id="oc-f-title" placeholder="Ajouter un titre" maxlength="200">
+            <input class="oc-title" id="oc-f-title" placeholder="Ajouter un titre" maxlength="200" enterkeyhint="done">
             <label class="oc-check"><input type="checkbox" id="oc-f-allday">Journée entière</label>
             <div class="oc-row2"><label>Début<input type="date" id="oc-f-sd"></label><label id="oc-l-st">Heure<input type="time" id="oc-f-st" step="900"></label></div>
             <div class="oc-row2"><label>Fin<input type="date" id="oc-f-ed"></label><label id="oc-l-et">Heure<input type="time" id="oc-f-et" step="900"></label></div>
@@ -14019,11 +14184,11 @@ window.ovCal = (function(){
             <div id="oc-org" class="oc-org"></div>
             <div id="oc-f-recnote" class="oc-note">Événement récurrent : les modifications s'appliquent à toute la série. « Supprimer cette occurrence » ne retire que ce jour-là.</div>
           </form>
-          <div class="oc-foot">
+          <div class="oc-foot" id="oc-foot">
             <button class="oc-btn oc-del" id="oc-fdel" type="button">Supprimer</button>
             <button class="oc-btn oc-del" id="oc-fdelocc" type="button">Supprimer cette occurrence</button>
-            <button class="oc-btn" id="oc-fcancel" type="button">Annuler</button>
-            <button class="oc-btn oc-pri" id="oc-fsave" type="button">Enregistrer</button>
+            <button class="oc-btn d-only" id="oc-fcancel" type="button">Annuler</button>
+            <button class="oc-btn oc-pri d-only" id="oc-fsave" type="button">Enregistrer</button>
           </div>
         </div>
       </div>
@@ -14031,71 +14196,126 @@ window.ovCal = (function(){
     bind();
   }
 
-  /* ---------- rendu ---------- */
+  /* ---------- périodes ---------- */
+  const pageLen = v => ({ day: 1, '3day': 3, workweek: 5, week: 7 })[v] || 1;
+  const pageStep = v => (v === 'week' || v === 'workweek') ? 7 : pageLen(v);
+  const pageStartOf = (d, v) => (v === 'week' || v === 'workweek') ? weekStart(d) : dayStart(d);
+  const daysFrom = (start, n) => Array.from({ length: n }, (_, i) => addDays(start, i));
+  const isGrid = v => v === 'day' || v === '3day' || v === 'week' || v === 'workweek';
+  const paged = () => mob() && (cv() === 'day' || cv() === '3day');
   function visibleDays(){
-    if(view === 'day') return [cursor];
-    const ws = weekStart(cursor);
-    return Array.from({ length: view === 'workweek' ? 5 : 7 }, (_, i) => addDays(ws, i));
+    const v = cv();
+    if(!isGrid(v)) return [cursor];
+    return daysFrom(pageStartOf(cursor, v), pageLen(v));
   }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   function rangeLabel(days){
-    if(view === 'month') return MN[cursor.getMonth()] + ' ' + cursor.getFullYear();
-    if(view === 'day') return DNL[cursor.getDay()] + ' ' + cursor.getDate() + ' ' + MN[cursor.getMonth()] + ' ' + cursor.getFullYear();
+    const v = cv();
+    if(mob()){
+      // téléphone : l'année n'apparaît que si ce n'est pas l'année en cours (place limitée)
+      const yr = d => d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear();
+      if(v === '3day' && days[0].getMonth() !== days[2].getMonth()) return cap(MN[days[0].getMonth()].slice(0, 4)) + '. – ' + MN[days[2].getMonth()].slice(0, 4) + '.' + yr(days[2]);
+      return cap(MN[cursor.getMonth()]) + yr(cursor);
+    }
+    if(v === 'month' || v === 'planning') return MN[cursor.getMonth()] + ' ' + cursor.getFullYear();
+    if(v === 'day') return DNL[cursor.getDay()] + ' ' + cursor.getDate() + ' ' + MN[cursor.getMonth()] + ' ' + cursor.getFullYear();
     const a = days[0], b = days[days.length - 1];
     return a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${MN[b.getMonth()]} ${b.getFullYear()}` : `${a.getDate()} ${MN[a.getMonth()].slice(0, 4)}. – ${b.getDate()} ${MN[b.getMonth()].slice(0, 4)}. ${b.getFullYear()}`;
   }
+
+  /* ---------- rendu ---------- */
   function draw(){
     if(!root) return;
-    root.querySelectorAll('#oc-views button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    const v = cv(), m = mob();
+    root.classList.toggle('mob', m);
+    const VL = m ? VIEWS_M : VIEWS_D;
+    E('views').innerHTML = VIEWS_D.map(([k, l]) => `<button data-v="${k}" class="${k === v ? 'on' : ''}">${l}</button>`).join('');
+    E('vbtn').innerHTML = esc((VL.find(x => x[0] === v) || VL[0])[1]) + ' <i>▾</i>';
+    E('vmenu').innerHTML = VL.map(([k, l]) => `<button role="menuitemradio" aria-checked="${k === v}" data-v="${k}">${k === v ? '✓ ' : ''}${l}</button>`).join('');
+    E('vmenu').classList.toggle('show', vmenuOpen && m);
+    E('pick').classList.toggle('show', pickOpen && m);
+    E('top').classList.toggle('searching', searchOpen && m);
+    E('scrim').classList.toggle('show', m && (sideOpen || pickOpen || vmenuOpen));
+    E('tdi').textContent = new Date().getDate();
     E('undo').disabled = !hist.length;
     E('side').classList.toggle('open', sideOpen);
     E('addwrap').style.display = isMaster() ? '' : 'none';
     const days = visibleDays();
-    E('range').textContent = rangeLabel(days);
-    drawMini(days); drawCals(); drawInvites(); drawNotif();
+    E('range').innerHTML = esc(rangeLabel(days)) + (m ? ' <i>▾</i>' : '');
+    drawMini(days); drawPick(days); drawCals(); drawInvites(); drawNotif();
     const cal = E('cal');
-    cal.classList.toggle('m', view === 'month');
+    cal.className = 'oc-cal v-' + v + (m ? ' mob' : '');
+    E('fab').style.display = loaded && !setupError && myCals().length ? '' : 'none';
     if(setupError){ cal.innerHTML = `<div class="oc-setup">${esc(setupError)}</div>`; return; }
     if(!loaded){ cal.innerHTML = `<div class="oc-setup">Chargement du calendrier…</div>`; return; }
-    if(!myCals().length){ cal.innerHTML = `<div class="oc-setup">${isMaster() ? 'Aucun calendrier. Ajoutez-en un avec la recherche « Ajouter un calendrier » à gauche.' : "Aucun calendrier n'est encore associé à votre compte."}</div>`; return; }
-    if(view === 'month') drawMonth(); else drawWeek(days);
+    if(!myCals().length){ cal.innerHTML = `<div class="oc-setup">${isMaster() ? 'Aucun calendrier. Ajoutez-en un avec la recherche « Ajouter un calendrier » dans le menu ☰.' : "Aucun calendrier n'est encore associé à votre compte."}</div>`; return; }
+    if(v === 'month') (m ? drawMonthM() : drawMonth());
+    else if(v === 'planning') drawPlanning();
+    else drawWeek(days);
+    enterDir = 0;
   }
+
+  // Bandeau de la semaine (téléphone, vues Jour et 3 jours) : 7 pastilles, un point par calendrier occupé.
+  function stripHtml(days){
+    const ws = weekStart(cursor), wk = daysFrom(ws, 7), today = new Date(), sel = new Set(days.map(ymd));
+    const occ = occurrences(ws, addDays(ws, 7));
+    return `<div class="oc-strip"><div class="oc-strack${enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : ''}">` + wk.map(d => {
+      const ds = dayStart(d), de = addDays(ds, 1);
+      const colors = [...new Set(occ.filter(o => o.s < de && o.e > ds).map(o => calOf(o.cal).color))].slice(0, 3);
+      return `<button type="button" class="oc-sday${sel.has(ymd(d)) ? ' sel' : ''}${sameDay(d, today) ? ' today' : ''}" data-sday="${ymd(d)}"><span class="dn">${DN[d.getDay()].slice(0, 1).toUpperCase()}</span><span class="dd">${d.getDate()}</span><span class="dots">${colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span></button>`;
+    }).join('') + `</div></div>`;
+  }
+
+  // Grille horaire. Sur téléphone, la piste contient 3 pages (précédente, affichée, suivante) :
+  // le doigt fait glisser la piste et l'on voit arriver les jours voisins, comme Google Agenda.
   function drawWeek(days){
-    const cal = E('cal');
-    const cols = `52px repeat(${days.length},minmax(0,1fr))`;
-    const from = dayStart(days[0]), to = addDays(dayStart(days[days.length - 1]), 1);
+    const cal = E('cal'), v = cv(), m = mob(), pg = paged(), n = days.length;
+    const all = pg ? daysFrom(addDays(days[0], -n), n * 3) : days;
+    const N = all.length, trackW = pg ? 300 : 100, base = pg ? -100 / 3 : 0;
+    const gut = m ? 44 : 52;
+    const from = dayStart(all[0]), to = addDays(dayStart(all[N - 1]), 1);
     const occ = occurrences(from, to), today = new Date();
     const allday = occ.filter(o => o.ev.allDay), timed = occ.filter(o => !o.ev.allDay);
-    let h = `<div class="oc-days" style="grid-template-columns:${cols}"><div></div>` +
-      days.map(d => `<div class="oc-dayh${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div></div>`).join('') + `</div>`;
-    h += `<div class="oc-allday" style="grid-template-columns:${cols}"><div class="lab">Journée</div>` + days.map(d => {
+    const trk = (inner, extra = '') => `<div class="oc-vp"><div class="oc-track${extra}" style="width:${trackW}%;grid-template-columns:repeat(${N},minmax(0,1fr));transform:translateX(${base}%)">${inner}</div></div>`;
+    const anim = enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : '';
+    let h = m && v !== 'planning' ? stripHtml(days) : '';
+    h += `<div class="oc-days${m && v === 'day' ? ' hide' : ''}" style="--gut:${gut}px"><div></div>` + trk(all.map(d => `<div class="oc-dayh${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div></div>`).join('')) + `</div>`;
+    const anyAllDay = allday.length > 0;
+    h += `<div class="oc-allday${m && !anyAllDay ? ' slim' : ''}" style="--gut:${gut}px"><div class="lab">Journée</div>` + trk(all.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
       return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}</button>`).join('')}</div>`;
-    }).join('') + `</div>`;
-    h += `<div class="oc-scroller"><div class="oc-grid" style="grid-template-columns:${cols};height:${24 * HOUR}px"><div class="oc-gutter">` +
-      Array.from({ length: 23 }, (_, i) => `<div style="top:${(i + 1) * HOUR}px">${i + 1}:00</div>`).join('') + `</div>`;
+    }).join('')) + `</div>`;
+    const HH = H(), P = PX();
+    h += `<div class="oc-scroller${anim ? ' oc-fade' : ''}"><div class="oc-grid" style="--gut:${gut}px;height:${24 * HH}px"><div class="oc-gutter">` +
+      Array.from({ length: 23 }, (_, i) => `<div data-h="${i + 1}" style="top:${(i + 1) * HH}px">${i + 1}:00</div>`).join('') + `</div>`;
     const multi = myCals().filter(c => !hidden.has(c.id)).length > 1;
-    h += days.map(d => {
+    h += trk(all.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
       const segs = timed.filter(o => o.s < de && o.e > ds).map(o => ({ o, a: Math.max(0, (o.s - ds) / 60000), b: Math.min(1440, (o.e - ds) / 60000) }));
       layout(segs);
-      let c = `<div class="oc-col${d.getDay() === 0 || d.getDay() === 6 ? ' wk' : ''}" data-day="${ymd(d)}" style="background-size:100% ${HOUR}px,100% ${HOUR / 2}px">`;
+      let c = `<div class="oc-col${d.getDay() === 0 || d.getDay() === 6 ? ' wk' : ''}" data-day="${ymd(d)}" style="background-size:100% ${HH}px,100% ${HH / 2}px">`;
       c += segs.map(sg => {
         const o = sg.o, cal = calOf(o.cal), att = o.inv ? [] : attendeesOf(o.ev.id);
-        const top = sg.a * PXM, ht = Math.max(18, (sg.b - sg.a) * PXM - 2), w = 100 / sg.n, left = sg.i * w;
-        const ro = o.inv || !canEditEv(o.ev);
-        return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
-          <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}<div class="rz"></div></div>`;
+        const top = sg.a * P, ht = Math.max(20, (sg.b - sg.a) * P - 2), w = 100 / sg.n, left = sg.i * w;
+        const ro = o.inv || !canEditEv(o.ev), isSel = !ro && selEv && selEv.id === o.ev.id && selEv.occ === (o.occ || '');
+        return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}${isSel ? ' sel' : ''}" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-a="${sg.a}" data-b="${sg.b}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
+          <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}${ro ? '' : '<div class="rz"></div>'}</div>`;
       }).join('');
-      if(sameDay(d, today)) c += `<div class="oc-now" style="top:${(today.getHours() * 60 + today.getMinutes()) * PXM}px"></div>`;
+      if(tapSlot && tapSlot.day === ymd(d)) c += tapGhostHtml(d);
+      if(sameDay(d, today)) c += `<div class="oc-now" style="top:${(today.getHours() * 60 + today.getMinutes()) * P}px"></div>`;
       return c + `</div>`;
-    }).join('');
-    h += `</div></div>`;
-    if(!occ.length) h += `<div class="oc-empty">Aucun événement sur cette période.<br>Glissez sur la grille pour en créer un.</div>`;
+    }).join('')) + `</div></div>`;
+    const shown = occ.filter(o => days.some(d => o.s < addDays(dayStart(d), 1) && o.e > dayStart(d)));
+    if(!shown.length && !m) h += `<div class="oc-empty">Aucun événement sur cette période.<br>Glissez sur la grille pour en créer un.</div>`;
     cal.innerHTML = h;
     const scEl = cal.querySelector('.oc-scroller');
-    scEl.scrollTop = keepScroll ?? lastScroll ?? 7 * HOUR;
+    scEl.scrollTop = keepScroll ?? lastScroll ?? 7 * HH;
     lastScroll = scEl.scrollTop; keepScroll = null;
     scEl.addEventListener('scroll', () => { lastScroll = scEl.scrollTop; }, { passive: true });
+  }
+  function tapGhostHtml(d){
+    const a = tapSlot.m, b = Math.min(1440, a + 60), P = PX();
+    return `<button type="button" class="oc-tapg" data-a="${a}" data-b="${b}" style="top:${a * P}px;height:${(b - a) * P - 2}px"><b>+ Nouvel événement</b><span>${fmtH(addMin(d, a))} – ${fmtH(addMin(d, b))}</span></button>`;
   }
   function layout(segs){
     segs.sort((x, y) => x.a - y.a || y.b - x.b);
@@ -14109,6 +14329,17 @@ window.ovCal = (function(){
     }
     if(cluster.length) flush();
   }
+  // Pendant un pincement : on repositionne sans reconstruire la grille (les doigts restent « accrochés »).
+  function applyScale(){
+    const cal = E('cal'), HH = H(), P = PX();
+    const g = cal.querySelector('.oc-grid'); if(!g) return;
+    g.style.height = 24 * HH + 'px';
+    cal.querySelectorAll('.oc-gutter div').forEach(d => d.style.top = (+d.dataset.h) * HH + 'px');
+    cal.querySelectorAll('.oc-col').forEach(c => c.style.backgroundSize = `100% ${HH}px,100% ${HH / 2}px`);
+    cal.querySelectorAll('.oc-ev,.oc-tapg').forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.style.top = a * P + 'px'; el.style.height = Math.max(20, (b - a) * P - 2) + 'px'; });
+    const n = cal.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes()) * P + 'px'; }
+  }
+
   function drawMonth(){
     const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1), start = weekStart(first);
     const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
@@ -14123,17 +14354,73 @@ window.ovCal = (function(){
     }).join('') + `</div>`;
     E('cal').innerHTML = h;
   }
-  function drawMini(days){
-    const m = miniMonth;
-    E('mtitle').textContent = MN[m.getMonth()] + ' ' + m.getFullYear();
-    const start = weekStart(m), today = new Date(), sel = new Set(view === 'month' ? [] : days.map(ymd));
+
+  // Ligne d'agenda (vue Planning et liste du jour en vue Mois sur téléphone).
+  function itemHtml(o, day){
+    const cal = calOf(o.cal), ds = dayStart(day), multiDay = o.s < ds || o.e > addDays(ds, 1);
+    const t = o.ev.allDay ? '<b>Journée</b>' : multiDay ? `<b>${o.s < ds ? '…' : fmtH(o.s)}</b><small>${o.e > addDays(ds, 1) ? '…' : fmtH(o.e)}</small>` : `<b>${fmtH(o.s)}</b><small>${fmtH(o.e)}</small>`;
+    const sub = [o.ev.loc, myCals().length > 1 ? cal.name : '', o.inv ? 'invitation de ' + calOf(o.ev.calendar_id).name + ' · ' + ST_LABEL[o.inv.status] : ''].filter(Boolean).map(esc).join(' · ');
+    return `<button type="button" class="oc-pitem${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(cal.color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}"><span class="t">${t}</span><span class="x"><b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  }
+  // Vue Planning : liste continue par jour (façon « Planning » de Google Agenda).
+  function drawPlanning(){
+    const cal = E('cal'), today = dayStart(new Date());
+    const from = addDays(dayStart(cursor), -30), to = addDays(dayStart(cursor), planEnd);
+    const occ = occurrences(from, to);
+    let h = `<div class="oc-plan">`, lastMonth = -1;
+    for(let d = new Date(from); d < to; d = addDays(d, 1)){
+      const ds = dayStart(d), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
+      const isToday = sameDay(d, today), isCur = sameDay(d, cursor);
+      if(!items.length && !isToday && !isCur) continue;
+      if(d.getMonth() !== lastMonth){ lastMonth = d.getMonth(); h += `<div class="oc-pmonth" data-pm="${ymd(d)}">${cap(MN[d.getMonth()])} ${d.getFullYear()}</div>`; }
+      h += `<div class="oc-pday${isToday ? ' today' : ''}" data-pday="${ymd(d)}"><button type="button" class="oc-pdate" data-goto="${ymd(d)}"><span>${DN[d.getDay()]}</span><b>${d.getDate()}</b></button><div class="oc-plist">` +
+        (items.length ? items.map(o => itemHtml(o, d)).join('') : `<button type="button" class="oc-pnone" data-newday="${ymd(d)}">Rien de prévu${isToday ? " aujourd'hui" : ''} · <u>Ajouter</u></button>`) + `</div></div>`;
+    }
+    h += `<button type="button" class="oc-btn oc-pmore" id="oc-pmore">Afficher les semaines suivantes</button></div>`;
+    cal.innerHTML = h;
+    const pl = cal.querySelector('.oc-plan');
+    const target = cal.querySelector(`[data-pday="${ymd(cursor)}"]`) || [...cal.querySelectorAll('[data-pday]')].find(x => x.dataset.pday >= ymd(cursor));
+    if(keepScroll != null){ pl.scrollTop = keepScroll; keepScroll = null; }
+    else if(target) pl.scrollTop = Math.max(0, target.offsetTop - 34);
+    let tk = 0;
+    pl.addEventListener('scroll', () => {
+      lastScroll = pl.scrollTop;
+      if(tk) return; tk = requestAnimationFrame(() => {
+        tk = 0;
+        const top = pl.scrollTop + 40;
+        const firstDay = [...pl.querySelectorAll('[data-pday]')].find(x => x.offsetTop + x.offsetHeight > top);
+        if(firstDay){ const d = parse(firstDay.dataset.pday); E('range').innerHTML = esc(mob() ? cap(MN[d.getMonth()]) + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear()) : MN[d.getMonth()] + ' ' + d.getFullYear()) + (mob() ? ' <i>▾</i>' : ''); }
+      });
+    }, { passive: true });
+  }
+  // Vue Mois sur téléphone : grille compacte à points + liste du jour sélectionné (façon Calendrier d'Apple).
+  function drawMonthM(){
+    const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1), start = weekStart(first);
+    const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
+    const occ = occurrences(days[0], addDays(days[41], 1)), today = new Date();
+    let h = `<div class="oc-mm${enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : ''}"><div class="oc-mwh2">${['L','M','M','J','V','S','D'].map(d => `<span>${d}</span>`).join('')}</div><div class="oc-mgrid2">`;
+    h += days.map(d => {
+      const ds = dayStart(d), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
+      const colors = [...new Set(items.map(o => calOf(o.cal).color))].slice(0, 3);
+      return `<button type="button" class="oc-mc2${d.getMonth() !== cursor.getMonth() ? ' out' : ''}${sameDay(d, today) ? ' today' : ''}${sameDay(d, cursor) ? ' sel' : ''}" data-mday="${ymd(d)}"><span class="n">${d.getDate()}</span><span class="dots">${colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}${items.length > 3 ? '<em>+</em>' : ''}</span></button>`;
+    }).join('') + `</div></div>`;
+    const ds = dayStart(cursor), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
+    h += `<div class="oc-mlist"><div class="oc-mlh">${cap(DNL[cursor.getDay()])} ${cursor.getDate()} ${MN[cursor.getMonth()]}<button type="button" data-goto="${ymd(cursor)}">Voir la journée ›</button></div>` +
+      (items.length ? items.map(o => itemHtml(o, cursor)).join('') : `<button type="button" class="oc-pnone" data-newday="${ymd(cursor)}">Rien de prévu · <u>Ajouter</u></button>`) + `</div>`;
+    E('cal').innerHTML = h;
+  }
+
+  function miniHtml(m, days){
+    const start = weekStart(m), today = new Date(), sel = new Set(isGrid(cv()) ? days.map(ymd) : [ymd(cursor)]);
     let h = ['L','M','M','J','V','S','D'].map(x => `<span>${x}</span>`).join('');
     for(let i = 0; i < 42; i++){
       const d = addDays(start, i);
       h += `<button class="${d.getMonth() !== m.getMonth() ? 'out ' : ''}${sel.has(ymd(d)) ? 'wk ' : ''}${sameDay(d, today) ? 'td' : ''}" data-goto="${ymd(d)}">${d.getDate()}</button>`;
     }
-    E('mini').innerHTML = h;
+    return h;
   }
+  function drawMini(days){ E('mtitle').textContent = MN[miniMonth.getMonth()] + ' ' + miniMonth.getFullYear(); E('mini').innerHTML = miniHtml(miniMonth, days); }
+  function drawPick(days){ E('ptitle').textContent = cap(MN[miniMonth.getMonth()]) + ' ' + miniMonth.getFullYear(); E('pgrid').innerHTML = miniHtml(miniMonth, days); }
   function drawCals(){
     const list = myCals();
     E('cals').innerHTML = list.map(c => `<div class="oc-calrow">
@@ -14179,18 +14466,47 @@ window.ovCal = (function(){
 
   /* ---------- navigation ---------- */
   function shift(dir){
-    if(view === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth() + dir, 1);
-    else cursor = addDays(cursor, dir * (view === 'day' ? 1 : 7));
+    const v = cv();
+    tapSlot = null; selEv = null;
+    if(v === 'month'){
+      const m = new Date(cursor.getFullYear(), cursor.getMonth() + dir, 1), t = new Date();
+      cursor = m.getMonth() === t.getMonth() && m.getFullYear() === t.getFullYear() ? dayStart(t) : m;
+    }
+    else if(v === 'planning') cursor = addDays(cursor, dir * 7);
+    else cursor = addDays(cursor, dir * pageStep(v));
     miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
-    keepScroll = lastScroll;
+    keepScroll = isGrid(v) ? lastScroll : null;
     draw();
   }
-  function goDay(ds, v){ cursor = parse(ds); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); if(v) setView(v); else draw(); }
-  function setView(v){ view = v; lsSet('ovcal-view', v); draw(); }
-  function toast(msg, canUndo){
-    E('tmsg').textContent = msg; E('tundo').style.display = canUndo ? '' : 'none';
-    E('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => E('toast').classList.remove('show'), 4500);
+  function goDay(ds, v){ tapSlot = null; selEv = null; cursor = parse(ds); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = isGrid(cv()) ? lastScroll : null; if(v) setView(v); else draw(); }
+  function setView(v){
+    if(mob()){ viewM = v; lsSet('ovcal-view-m', v); } else { viewD = v; lsSet('ovcal-view', v); }
+    tapSlot = null; selEv = null; vmenuOpen = false; keepScroll = null; lastScroll = null; draw();
   }
+  function closePops(){ sideOpen = false; pickOpen = false; vmenuOpen = false; }
+  function goToday(){
+    cursor = dayStart(new Date()); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+    tapSlot = null; selEv = null; closePops(); draw();
+    const n = root.querySelector('.oc-now'), sc = root.querySelector('.oc-scroller');
+    if(n && sc) sc.scrollTop = Math.max(0, n.offsetTop - sc.clientHeight / 3);
+  }
+  function newEvent(){
+    if(tapSlot){ const day = parse(tapSlot.day), a = tapSlot.m; openEditor(null, { start: addMin(day, a), end: addMin(day, Math.min(1440, a + 60)) }); return; }
+    const n = new Date(); n.setMinutes(n.getMinutes() < 30 ? 30 : 60, 0, 0);
+    const base = sameDay(cursor, new Date()) ? n : new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate(), 9, 0);
+    openEditor(null, { start: base, end: addMin(base, 60) });
+  }
+  function newOnDay(ds){
+    const d = parse(ds), n = new Date();
+    let base = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9, 0);
+    if(sameDay(d, n)){ base = new Date(n); base.setMinutes(n.getMinutes() < 30 ? 30 : 60, 0, 0); }
+    openEditor(null, { start: base, end: addMin(base, 60) });
+  }
+  function toast(msg, canUndo, ms){
+    E('tmsg').textContent = msg; E('tundo').style.display = canUndo ? '' : 'none';
+    E('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => E('toast').classList.remove('show'), ms || 4500);
+  }
+  const buzz = () => { try { navigator.vibrate && navigator.vibrate(12); } catch(e){} };
 
   /* ---------- éditeur ---------- */
   const F = id => E('f-' + id);
@@ -14228,7 +14544,8 @@ window.ovCal = (function(){
     E('f-recnote').style.display = rec ? '' : 'none';
     // invité : lecture seule + réponse ; organisateur : liste des participants
     root.querySelectorAll('#oc-form input, #oc-form select, #oc-form textarea').forEach(el => { if(el.id !== 'oc-attq') el.disabled = ro; });
-    E('fsave').style.display = ro ? 'none' : '';
+    E('fsave').style.display = ro ? 'none' : ''; E('dsave').style.visibility = ro ? 'hidden' : '';
+    E('dcancel').textContent = ro ? 'Fermer' : 'Annuler';
     if(ro){ E('fdel').style.display = 'none'; E('fdelocc').style.display = 'none'; E('f-recnote').style.display = 'none'; }
     E('att-wrap').style.display = ro || !invitesReady ? 'none' : '';
     E('attq').value = ''; E('attres').innerHTML = '';
@@ -14236,8 +14553,13 @@ window.ovCal = (function(){
     drawOrg(ev, inv, ro);
     drawAtt();
     syncAllDay(); syncRep();
+    // l'emplacement « + Nouvel événement » est retiré un peu après : retiré tout de suite, le toucher en cours
+    // perdrait sa cible et le navigateur enverrait un clic fantôme sur la fiche qui s'ouvre.
+    if(tapSlot){ tapSlot = null; const tg = root.querySelector('.oc-tapg'); if(tg) setTimeout(() => tg.remove(), 450); }
+    E('box').style.transform = ''; E('box').scrollTop = 0;
+    E('foot').style.display = mob() && E('fdel').style.display === 'none' && E('fdelocc').style.display === 'none' ? 'none' : '';
     E('dlg').classList.add('show');
-    if(!ro) setTimeout(() => F('title').focus(), 30);
+    if(!ro && !ev) setTimeout(() => F('title').focus(), mob() ? 280 : 30);
   }
   function closeEditor(){ E('dlg').classList.remove('show'); editing = null; }
   function drawOrg(ev, inv, ro){
@@ -14295,20 +14617,26 @@ window.ovCal = (function(){
   function bind(){
     const on = (id, ev, fn) => E(id).addEventListener(ev, fn);
     on('prev', 'click', () => shift(-1)); on('next', 'click', () => shift(1));
-    on('today', 'click', () => { cursor = dayStart(new Date()); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); draw(); const n = root.querySelector('.oc-now'); if(n) root.querySelector('.oc-scroller').scrollTop = Math.max(0, n.offsetTop - 200); });
+    on('today', 'click', goToday);
     on('views', 'click', e => { const b = e.target.closest('button'); if(b) setView(b.dataset.v); });
+    on('vbtn', 'click', () => { vmenuOpen = !vmenuOpen; pickOpen = false; sideOpen = false; draw(); });
+    on('vmenu', 'click', e => { const b = e.target.closest('[data-v]'); if(b) setView(b.dataset.v); });
+    on('range', 'click', () => { if(!mob()) return; pickOpen = !pickOpen; vmenuOpen = false; sideOpen = false; miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); draw(); });
+    on('pprev', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() - 1, 1); drawPick(visibleDays()); });
+    on('pnext', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() + 1, 1); drawPick(visibleDays()); });
+    on('pgrid', 'click', e => { const b = e.target.closest('[data-goto]'); if(b){ pickOpen = false; goDay(b.dataset.goto, null); } });
+    on('scrim', 'click', () => { closePops(); draw(); });
+    on('sbtn', 'click', () => { searchOpen = true; closePops(); draw(); setTimeout(() => E('q').focus(), 60); });
+    on('sclose', 'click', () => { searchOpen = false; E('q').value = ''; E('results').classList.remove('show'); draw(); });
+    on('fab', 'click', newEvent);
+    on('new', 'click', newEvent);
     on('undo', 'click', undo);
-    on('menu', 'click', () => { sideOpen = !sideOpen; draw(); });
+    on('menu', 'click', () => { sideOpen = !sideOpen; pickOpen = false; vmenuOpen = false; draw(); });
     on('mprev', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() - 1, 1); drawMini(visibleDays()); });
     on('mnext', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() + 1, 1); drawMini(visibleDays()); });
-    on('mini', 'click', e => { const b = e.target.closest('[data-goto]'); if(b){ sideOpen = false; goDay(b.dataset.goto, view === 'month' ? 'day' : null); } });
+    on('mini', 'click', e => { const b = e.target.closest('[data-goto]'); if(b){ sideOpen = false; goDay(b.dataset.goto, cv() === 'month' && !mob() ? 'day' : null); } });
     on('cals', 'change', e => { const c = e.target.dataset.cal; if(!c) return; e.target.checked ? hidden.delete(c) : hidden.add(c); lsSet('ovcal-hidden', [...hidden]); draw(); });
     on('cals', 'click', e => { const b = e.target.closest('[data-calmenu]'); if(b){ e.preventDefault(); calMenu(b.dataset.calmenu); } });
-    on('new', 'click', () => {
-      const n = new Date(); n.setMinutes(n.getMinutes() < 30 ? 30 : 60, 0, 0);
-      const base = sameDay(cursor, new Date()) ? n : new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate(), 9, 0);
-      openEditor(null, { start: base, end: addMin(base, 60) });
-    });
     // recherche d'utilisateurs pour ajouter un calendrier (équipe)
     on('addq', 'input', () => {
       const v = E('addq').value.trim().toLowerCase(), r = E('addres');
@@ -14345,15 +14673,21 @@ window.ovCal = (function(){
       const nb = e.target.closest('[data-notif-on]');
       if(nb){ nb.disabled = true; Promise.resolve(window.enableNotifications && window.enableNotifications()).then(() => { if(typeof Notification !== 'undefined' && Notification.permission === 'granted' && !state.notifError) lsSet('ovcal-push-ok-' + (me()?.username || ''), true); draw(); }); return; }
       const b = e.target.closest('[data-resp]'); if(b){ e.preventDefault(); respond(b.dataset.inv, b.dataset.resp); if(editing && editing.inv === b.dataset.inv) closeEditor(); return; }
-      const o = e.target.closest('[data-open-inv]'); if(o){ const iv = invites.get(o.dataset.openInv); const ev = iv && events.get(iv.event_id); if(ev){ sideOpen = false; goDay(ev.start.slice(0, 10), view === 'month' ? 'day' : null); openEditor(ev.id, null, null, iv.id); } }
+      const o = e.target.closest('[data-open-inv]'); if(o){ const iv = invites.get(o.dataset.openInv); const ev = iv && events.get(iv.event_id); if(ev){ sideOpen = false; goDay(ev.start.slice(0, 10), cv() === 'month' && !mob() ? 'day' : null); openEditor(ev.id, null, null, iv.id); } }
     });
-    on('fsave', 'click', saveEditor);
+    on('fsave', 'click', saveEditor); on('dsave', 'click', saveEditor);
     on('form', 'submit', e => { e.preventDefault(); saveEditor(); });
-    on('fcancel', 'click', closeEditor); on('dx', 'click', closeEditor);
+    on('fcancel', 'click', closeEditor); on('dx', 'click', closeEditor); on('dcancel', 'click', closeEditor);
     on('dlg', 'click', e => { if(e.target === E('dlg')) closeEditor(); });
     on('fdel', 'click', () => { const id = editing.id; closeEditor(); delEv(id); toast('Événement supprimé', true); });
     on('fdelocc', 'click', () => { const ev = structuredClone(events.get(editing.id)); const o = editing.occ; closeEditor(); ev.exdates = [...(ev.exdates || []), o]; putEv(ev); toast('Occurrence supprimée', true); });
     on('tundo', 'click', () => { E('toast').classList.remove('show'); undo(); });
+    // fiche de l'éditeur (téléphone) : glisser la poignée vers le bas pour fermer
+    let sh = null;
+    const shDown = e => { if(!mob() || e.target.closest('button')) return; sh = { id: e.pointerId, y0: e.clientY, dy: 0 }; E('box').style.transition = 'none'; try { e.currentTarget.setPointerCapture(e.pointerId); } catch(x){} };
+    const shMove = e => { if(!sh || e.pointerId !== sh.id) return; sh.dy = Math.max(0, e.clientY - sh.y0); E('box').style.transform = `translateY(${sh.dy}px)`; };
+    const shUp = () => { if(!sh) return; const dy = sh.dy; sh = null; E('box').style.transition = ''; if(dy > 90) closeEditor(); else E('box').style.transform = ''; };
+    ['grab', 'boxh'].forEach(id => { on(id, 'pointerdown', shDown); on(id, 'pointermove', shMove); on(id, 'pointerup', shUp); on(id, 'pointercancel', shUp); });
     // recherche d'événements
     on('q', 'input', () => {
       const v = E('q').value.trim().toLowerCase(), r = E('results');
@@ -14363,13 +14697,209 @@ window.ovCal = (function(){
       r.innerHTML = list.length ? list.map(o => `<button type="button" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" data-day="${ymd(o.s)}"><b>${esc(o.ev.title)}</b><small>${DNL[o.s.getDay()]} ${o.s.getDate()} ${MN[o.s.getMonth()]}${o.ev.allDay ? '' : ' · ' + fmtH(o.s)} · ${esc(calOf(o.cal).name)}</small></button>`).join('') : '<div class="oc-nores">Aucun résultat</div>';
       r.classList.add('show');
     });
-    on('results', 'click', e => { const b = e.target.closest('button'); if(!b) return; E('results').classList.remove('show'); E('q').value = ''; goDay(b.dataset.day, view === 'month' ? 'day' : null); openEditor(b.dataset.id, null, b.dataset.occ, b.dataset.inv); });
+    on('results', 'click', e => { const b = e.target.closest('button'); if(!b) return; E('results').classList.remove('show'); E('q').value = ''; searchOpen = false; goDay(b.dataset.day, cv() === 'month' && !mob() ? 'day' : null); openEditor(b.dataset.id, null, b.dataset.occ, b.dataset.inv); });
     root.addEventListener('click', e => { if(!e.target.closest('.oc-search')) E('results').classList.remove('show'); });
-    // grille : création / déplacement / redimensionnement
+
+    /* ----- grille : souris (création / déplacement / redimensionnement) et tactile (gestes) ----- */
     const cal = E('cal');
-    const minuteAt = (col, y) => { const r = col.getBoundingClientRect(); return Math.max(0, Math.min(1440, Math.round(((y - r.top) / PXM) / SNAP) * SNAP)); };
-    const colAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.oc-col'); };
+    const minuteAt = (col, y) => { const r = col.getBoundingClientRect(); return Math.max(0, Math.min(1440, Math.round(((y - r.top) / PX()) / SNAP) * SNAP)); };
+    const colAt = (x, y) => document.elementsFromPoint(x, y).find(el => el.classList && el.classList.contains('oc-col'));
+    let lastPT = 'mouse', autoT = 0, swallow = false;
+
+    function updActive(){
+      const d = drag; if(!d || !d.moved) return;
+      const x = d.cx, y = d.cy;
+      if(d.kind === 'create'){
+        const m = minuteAt(d.col, y);
+        d.a = Math.min(d.sm, m); d.b = Math.max(d.sm + SNAP, m);
+        let g = d.col.querySelector('.oc-ghost');
+        if(!g){ g = document.createElement('div'); g.className = 'oc-ghost'; d.col.appendChild(g); }
+        g.style.top = d.a * PX() + 'px'; g.style.height = (d.b - d.a) * PX() + 'px';
+        const day = parse(d.col.dataset.day);
+        g.textContent = fmtH(addMin(day, d.a)) + ' – ' + fmtH(addMin(day, d.b));
+      } else if(d.kind === 'move'){
+        const c = colAt(x, y) || d.c1 || d.col0; d.c1 = c;
+        d.dm = minuteAt(d.col0, y) - d.m0;
+        d.dd = Math.round((parse(c.dataset.day) - parse(d.col0.dataset.day)) / 864e5);
+        d.el.classList.add('drag');
+        d.el.style.transform = `translate(${c.getBoundingClientRect().left - d.col0.getBoundingClientRect().left}px,${d.dm * PX()}px)`;
+        const s = addMin(parse(d.ev.start), d.dd * 1440 + d.dm);
+        d.el.dataset.when = fmtH(s);
+      } else if(d.kind === 'resize'){
+        d.dm = minuteAt(d.col0, y) - d.m0;
+        d.el.classList.add('drag');
+        d.el.style.height = Math.max(SNAP * PX(), d.h0 + d.dm * PX()) + 'px';
+      }
+    }
+    // défilement automatique quand on tire un événement ou une plage vers le haut ou le bas
+    function startAuto(){
+      stopAuto();
+      const sc = cal.querySelector('.oc-scroller'); if(!sc) return;
+      const tick = () => {
+        if(!drag || !drag.moved || !/create|move|resize/.test(drag.kind || '')){ autoT = 0; return; }
+        const r = sc.getBoundingClientRect(), y = drag.cy, edge = 44;
+        let v = 0;
+        if(y < r.top + edge) v = -Math.min(16, Math.ceil((r.top + edge - y) / 3));
+        else if(y > r.bottom - edge) v = Math.min(16, Math.ceil((y - r.bottom + edge) / 3));
+        if(v){ const before = sc.scrollTop; sc.scrollTop += v; if(sc.scrollTop !== before) updActive(); }
+        autoT = requestAnimationFrame(tick);
+      };
+      autoT = requestAnimationFrame(tick);
+    }
+    function stopAuto(){ if(autoT) cancelAnimationFrame(autoT); autoT = 0; }
+
+    function commit(d){
+      stopAuto();
+      if(d.kind === 'create'){
+        d.col.querySelector('.oc-ghost')?.remove();
+        if(!d.moved || d.a == null) return;
+        let a = d.a, b = d.b;
+        if(d.touch && b - a < 30) b = Math.min(1440, a + 60);
+        const day = parse(d.col.dataset.day);
+        openEditor(null, { start: addMin(day, a), end: addMin(day, b) });
+        return;
+      }
+      if(d.kind === 'open'){ if(!d.moved) openEditor(d.ev.id, null, d.occ, d.inv); return; }
+      if(!d.moved){ if(d.touch) selEv = null; openEditor(d.ev.id, null, d.occ); return; }
+      // tactile : l'événement reste sélectionné (poignée pour l'allonger, glisser pour le déplacer)
+      if(d.touch) selEv = { id: d.ev.id, occ: d.occ || '' };
+      const ev = structuredClone(d.ev), s = parse(ev.start), en = parse(ev.end);
+      if(d.kind === 'move'){
+        const delta = (d.dd || 0) * 1440 + (d.dm || 0);
+        if(!delta){ draw(); return; }
+        ev.start = toLocal(addMin(s, delta)); ev.end = toLocal(addMin(en, delta));
+        if(ev.exdates?.length && d.dd) ev.exdates = ev.exdates.map(x => ymd(addDays(parse(x), d.dd)));
+        putEv(ev); toast('Événement déplacé', true);
+      } else {
+        const ne = addMin(en, d.dm || 0);
+        if(!d.dm || ne <= addMin(s, SNAP - 1)){ draw(); return; }
+        ev.end = toLocal(ne); putEv(ev); toast('Durée modifiée', true);
+      }
+    }
+
+    // --- tactile ---
+    function setTap(ds, m){
+      root.querySelector('.oc-tapg')?.remove();
+      tapSlot = { day: ds, m };
+      const col = cal.querySelector(`.oc-col[data-day="${ds}"]`);
+      if(col) col.insertAdjacentHTML('beforeend', tapGhostHtml(parse(ds)));
+    }
+    function beginEvDrag(kind, immediate){
+      const d = drag, c = d.evEl.closest('.oc-col');
+      Object.assign(d, { mode: 'active', kind, el: d.evEl, col0: c, c1: c, m0: minuteAt(c, d.cy), moved: !immediate, dm: 0, dd: 0, h0: parseFloat(d.evEl.style.height) });
+      d.el.classList.add('lift');
+      startAuto();
+    }
+    function swipeInfo(kind){
+      if(kind === 'days'){ const vp = cal.querySelector('.oc-scroller .oc-vp'); return { els: [...cal.querySelectorAll('.oc-track')], w: vp ? vp.clientWidth : cal.clientWidth, base: -100 / 3 }; }
+      if(kind === 'strip'){ const s = cal.querySelector('.oc-strip'); return { els: [cal.querySelector('.oc-strack')], w: s ? s.clientWidth : cal.clientWidth, base: 0, fade: true }; }
+      return { els: [cal.querySelector('.oc-mm')], w: cal.clientWidth, base: 0, fade: true };
+    }
+    function slide(els, tf, ms, op, done){
+      els.forEach(t => { if(!t) return; t.style.transition = `transform ${ms}ms cubic-bezier(.2,.8,.2,1),opacity ${ms}ms`; t.style.transform = tf; if(op != null) t.style.opacity = op; });
+      setTimeout(() => { if(done) done(); }, ms);
+    }
+    function swipeEnd(d){
+      const si = d.si, dx = d.cx - d.x0;
+      const go = Math.abs(dx) > si.w * 0.2 || (Math.abs(d.vx) > 0.35 && Math.abs(dx) > 24);
+      const dir = dx < 0 ? 1 : -1;
+      if(!go){ slide(si.els, si.base ? `translateX(${si.base}%)` : 'translateX(0)', 180, si.fade ? 1 : null); return; }
+      if(d.pageable === 'days'){
+        slide(si.els, `translateX(${dir > 0 ? -200 / 3 : 0}%)`, 210, null, () => { keepScroll = lastScroll; shift(dir); });
+      } else if(d.pageable === 'strip'){
+        slide(si.els, `translateX(${dir > 0 ? -45 : 45}%)`, 150, 0, () => { tapSlot = null; enterDir = dir; cursor = addDays(cursor, 7 * dir); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = lastScroll; draw(); });
+      } else {
+        slide(si.els, `translateX(${dir > 0 ? -45 : 45}%)`, 150, 0, () => { enterDir = dir; shift(dir); });
+      }
+    }
+    function startPinch(sc){
+      if(drag){ clearTimeout(drag.timer); drag = null; }
+      const [p1, p2] = [...ptrs.values()], r = sc.getBoundingClientRect(), my = (p1.y + p2.y) / 2;
+      pinch = { sc, d0: Math.max(10, Math.hypot(p1.x - p2.x, p1.y - p2.y)), h0: H(), min: (my - r.top + sc.scrollTop) / PX() };
+    }
+    function pinchMove(){
+      const [p1, p2] = [...ptrs.values()]; if(!p2) return;
+      const r = pinch.sc.getBoundingClientRect(), my = (p1.y + p2.y) / 2;
+      hourPx = Math.round(Math.max(32, Math.min(140, pinch.h0 * Math.hypot(p1.x - p2.x, p1.y - p2.y) / pinch.d0)));
+      applyScale();
+      pinch.sc.scrollTop = pinch.min * PX() - (my - r.top);
+    }
+    function endPinch(){ lsSet('ovcal-hour', hourPx); const sc = pinch.sc; pinch = null; keepScroll = sc.scrollTop; lastScroll = sc.scrollTop; draw(); }
+
+    function touchDown(e){
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if(ptrs.size === 2){
+        if(drag && drag.mode !== 'pending') return;
+        const sc = cal.querySelector('.oc-scroller');
+        if(sc && isGrid(cv())) startPinch(sc);
+        return;
+      }
+      if(ptrs.size > 2 || pinch) return;
+      const t = e.target;
+      const evEl = t.closest('.oc-ev'), col = t.closest('.oc-col'), tg = t.closest('.oc-tapg');
+      let pageable = null;
+      if(t.closest('.oc-strip')) pageable = 'strip';
+      else if(paged() && t.closest('.oc-days,.oc-allday,.oc-scroller')) pageable = 'days';
+      else if(mob() && cv() === 'month' && t.closest('.oc-mm')) pageable = 'month';
+      drag = { touch: true, mode: 'pending', id: e.pointerId, x0: e.clientX, y0: e.clientY, cx: e.clientX, cy: e.clientY, t0: e.timeStamp, lx: e.clientX, lt: e.timeStamp, vx: 0, evEl, col, tg, pageable, moved: false };
+      if(tg) return;
+      if(evEl){
+        const ev = events.get(evEl.dataset.id); if(!ev){ drag = null; return; }
+        Object.assign(drag, { ev, occ: evEl.dataset.occ, inv: evEl.dataset.inv });
+        const ro = !!evEl.dataset.inv || !canEditEv(ev);
+        if(!ro && t.classList.contains('rz')){ beginEvDrag('resize', true); return; }
+        if(!ro && evEl.classList.contains('sel')){ beginEvDrag('move', true); return; }
+        if(!ro) drag.timer = setTimeout(() => { if(drag && drag.mode === 'pending'){ beginEvDrag('move'); buzz(); } }, LP_MS);
+      } else if(col){
+        drag.timer = setTimeout(() => {
+          if(!drag || drag.mode !== 'pending') return;
+          root.querySelector('.oc-tapg')?.remove(); tapSlot = null;
+          Object.assign(drag, { mode: 'active', kind: 'create', moved: true, sm: Math.floor(minuteAt(col, drag.y0) / SNAP) * SNAP });
+          buzz(); updActive(); startAuto();
+        }, LP_MS);
+      }
+    }
+    function touchMove(e){
+      if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if(pinch){ pinchMove(); return; }
+      const d = drag; if(!d || !d.touch || e.pointerId !== d.id) return;
+      const dt = e.timeStamp - d.lt; if(dt > 0) d.vx = d.vx * 0.3 + 0.7 * (e.clientX - d.lx) / dt;
+      d.lx = e.clientX; d.lt = e.timeStamp; d.cx = e.clientX; d.cy = e.clientY;
+      const dx = d.cx - d.x0, dy = d.cy - d.y0;
+      if(d.mode === 'pending'){
+        if(Math.hypot(dx, dy) < TOL) return;
+        clearTimeout(d.timer);
+        if(d.pageable && Math.abs(dx) > Math.abs(dy)){ d.mode = 'swipe'; d.si = swipeInfo(d.pageable); d.si.els.forEach(t => { if(t) t.style.transition = 'none'; }); }
+        else { d.mode = 'scroll'; return; }
+      }
+      if(d.mode === 'swipe'){
+        const si = d.si;
+        si.els.forEach(t => { if(!t) return; t.style.transform = si.base ? `translateX(calc(${si.base}% + ${dx}px))` : `translateX(${dx}px)`; if(si.fade) t.style.opacity = String(1 - Math.min(0.6, Math.abs(dx) / si.w)); });
+        return;
+      }
+      if(d.mode === 'active'){ if(!d.moved && Math.hypot(dx, dy) >= TOL) d.moved = true; updActive(); }
+    }
+    function touchUp(e){
+      ptrs.delete(e.pointerId);
+      if(pinch){ if(ptrs.size < 2) endPinch(); return; }
+      const d = drag; if(!d || !d.touch || e.pointerId !== d.id) return;
+      clearTimeout(d.timer); drag = null;
+      // ce geste est traité ici : on bloque le « clic » que le navigateur émet ensuite (il fermerait la fiche ouverte)
+      if(d.mode !== 'pending' || d.tg || d.evEl || d.col) swallow = true;
+      if(d.mode === 'pending'){
+        if(d.tg){ newEvent(); return; }
+        if(d.evEl){ openEditor(d.ev.id, null, d.occ, d.inv); return; }
+        if(selEv){ selEv = null; root.querySelectorAll('.oc-ev.sel').forEach(x => x.classList.remove('sel')); if(d.col) return; }
+        if(d.col){ const r = d.col.getBoundingClientRect(), m = Math.floor((d.y0 - r.top) / PX() / 30) * 30; setTap(d.col.dataset.day, Math.max(0, Math.min(m, 1380))); }
+        return;
+      }
+      if(d.mode === 'swipe'){ swipeEnd(d); return; }
+      if(d.mode === 'active') commit(d);
+    }
+
     cal.addEventListener('pointerdown', e => {
+      lastPT = e.pointerType;
+      if(e.pointerType === 'touch'){ touchDown(e); return; }
       if(e.button !== 0) return;
       const evEl = e.target.closest('.oc-ev'), col = e.target.closest('.oc-col');
       if(evEl){
@@ -14377,67 +14907,45 @@ window.ovCal = (function(){
         e.preventDefault();
         if(evEl.dataset.inv || !canEditEv(ev)){ drag = { kind: 'open', ev, occ: evEl.dataset.occ, inv: evEl.dataset.inv, x0: e.clientX, y0: e.clientY, moved: false }; return; }
         const c = evEl.closest('.oc-col');
-        drag = { kind: e.target.classList.contains('rz') ? 'resize' : 'move', el: evEl, ev, occ: evEl.dataset.occ, x0: e.clientX, y0: e.clientY, col0: c, m0: minuteAt(c, e.clientY), moved: false, dm: 0, dd: 0, h0: parseFloat(evEl.style.height) };
+        drag = { kind: e.target.classList.contains('rz') ? 'resize' : 'move', el: evEl, ev, occ: evEl.dataset.occ, x0: e.clientX, y0: e.clientY, cx: e.clientX, cy: e.clientY, col0: c, c1: c, m0: minuteAt(c, e.clientY), moved: false, dm: 0, dd: 0, h0: parseFloat(evEl.style.height) };
         try { evEl.setPointerCapture(e.pointerId); } catch(x){}
         return;
       }
       if(col){
         e.preventDefault();
-        drag = { kind: 'create', col, y0: e.clientY, x0: e.clientX, moved: false };
+        drag = { kind: 'create', col, y0: e.clientY, x0: e.clientX, cx: e.clientX, cy: e.clientY, sm: Math.floor(minuteAt(col, e.clientY) / SNAP) * SNAP, moved: false };
         try { col.setPointerCapture(e.pointerId); } catch(x){}
       }
     });
     cal.addEventListener('pointermove', e => {
-      if(!drag) return;
-      if(Math.abs(e.clientY - drag.y0) > 4 || Math.abs(e.clientX - drag.x0) > 4) drag.moved = true;
+      if(e.pointerType === 'touch'){ touchMove(e); return; }
+      if(!drag || drag.touch) return;
+      drag.cx = e.clientX; drag.cy = e.clientY;
+      if(!drag.moved && (Math.abs(e.clientY - drag.y0) > 4 || Math.abs(e.clientX - drag.x0) > 4)){ drag.moved = true; if(drag.kind !== 'open') startAuto(); }
       if(!drag.moved || drag.kind === 'open') return;
-      if(drag.kind === 'create'){
-        const m = minuteAt(drag.col, e.clientY), start = Math.floor(minuteAt(drag.col, drag.y0) / SNAP) * SNAP;
-        drag.a = Math.min(start, m); drag.b = Math.max(start + SNAP, m);
-        let g = drag.col.querySelector('.oc-ghost');
-        if(!g){ g = document.createElement('div'); g.className = 'oc-ghost'; drag.col.appendChild(g); }
-        g.style.top = drag.a * PXM + 'px'; g.style.height = (drag.b - drag.a) * PXM + 'px';
-        const d = parse(drag.col.dataset.day);
-        g.textContent = fmtH(addMin(d, drag.a)) + ' – ' + fmtH(addMin(d, drag.b));
-      } else if(drag.kind === 'move'){
-        const c = colAt(e.clientX, e.clientY) || drag.col0;
-        drag.dm = minuteAt(drag.col0, e.clientY) - drag.m0;
-        drag.dd = Math.round((parse(c.dataset.day) - parse(drag.col0.dataset.day)) / 864e5);
-        drag.el.classList.add('drag');
-        drag.el.style.transform = `translate(${c.getBoundingClientRect().left - drag.col0.getBoundingClientRect().left}px,${drag.dm * PXM}px)`;
-      } else {
-        drag.dm = minuteAt(drag.col0, e.clientY) - drag.m0;
-        drag.el.classList.add('drag');
-        drag.el.style.height = Math.max(SNAP * PXM, drag.h0 + drag.dm * PXM) + 'px';
-      }
+      updActive();
     });
-    cal.addEventListener('pointerup', () => {
-      if(!drag) return;
-      const d = drag; drag = null;
-      if(d.kind === 'create'){
-        d.col.querySelector('.oc-ghost')?.remove();
-        if(!d.moved) return;
-        const day = parse(d.col.dataset.day);
-        openEditor(null, { start: addMin(day, d.a), end: addMin(day, d.b) });
-        return;
-      }
-      if(d.kind === 'open'){ if(!d.moved) openEditor(d.ev.id, null, d.occ, d.inv); return; }
-      if(!d.moved){ openEditor(d.ev.id, null, d.occ); return; }
-      const ev = structuredClone(d.ev), s = parse(ev.start), en = parse(ev.end);
-      if(d.kind === 'move'){
-        const delta = d.dd * 1440 + d.dm;
-        if(!delta){ draw(); return; }
-        ev.start = toLocal(addMin(s, delta)); ev.end = toLocal(addMin(en, delta));
-        if(ev.exdates?.length && d.dd) ev.exdates = ev.exdates.map(x => ymd(addDays(parse(x), d.dd)));
-        putEv(ev); toast('Événement déplacé', true);
-      } else {
-        const ne = addMin(en, d.dm);
-        if(ne <= addMin(s, SNAP - 1)){ draw(); return; }
-        ev.end = toLocal(ne); putEv(ev); toast('Durée modifiée', true);
-      }
+    cal.addEventListener('pointerup', e => {
+      if(e.pointerType === 'touch'){ touchUp(e); return; }
+      if(!drag || drag.touch) return;
+      const d = drag; drag = null; commit(d);
     });
-    cal.addEventListener('pointercancel', () => { if(drag){ drag.col?.querySelector('.oc-ghost')?.remove(); drag = null; draw(); } });
+    cal.addEventListener('pointercancel', e => {
+      ptrs.delete(e.pointerId);
+      if(pinch){ if(ptrs.size < 2) endPinch(); return; }
+      if(!drag || (drag.touch && e.pointerId !== drag.id)) return;
+      const d = drag; drag = null; clearTimeout(d.timer); stopAuto();
+      if(d.mode === 'swipe'){ slide(d.si.els, d.si.base ? `translateX(${d.si.base}%)` : 'translateX(0)', 150, d.si.fade ? 1 : null); return; }
+      if(d.col) d.col.querySelector('.oc-ghost')?.remove();
+      if(d.moved) draw();
+    });
+    // Une fois un geste engagé (appui long, glissement horizontal, pincement), le navigateur ne doit plus faire défiler.
+    cal.addEventListener('touchmove', e => { if(pinch || (drag && drag.touch && (drag.mode === 'active' || drag.mode === 'swipe'))) e.preventDefault(); }, { passive: false });
+    cal.addEventListener('touchend', e => { if(swallow){ swallow = false; if(e.cancelable) e.preventDefault(); } }, { passive: false });
+    cal.addEventListener('touchstart', () => { swallow = false; }, { passive: true });
+    cal.addEventListener('contextmenu', e => { if(lastPT === 'touch' && e.target.closest('.oc-col,.oc-ev')) e.preventDefault(); });
     cal.addEventListener('dblclick', e => {
+      if(lastPT === 'touch') return;
       if(e.target.closest('.oc-ev,.oc-chip')) return;
       const col = e.target.closest('.oc-col');
       if(col){ const m = Math.floor(minuteAt(col, e.clientY) / 30) * 30, day = parse(col.dataset.day); openEditor(null, { start: addMin(day, m), end: addMin(day, m + 60) }); return; }
@@ -14445,19 +14953,33 @@ window.ovCal = (function(){
       const mc = e.target.closest('.oc-mcell'); if(mc){ const day = parse(mc.dataset.day); openEditor(null, { start: addMin(day, 540), end: addMin(day, 600) }); }
     });
     cal.addEventListener('click', e => {
-      const chip = e.target.closest('.oc-chip'); if(chip){ openEditor(chip.dataset.id, null, chip.dataset.occ, chip.dataset.inv); return; }
+      const chip = e.target.closest('.oc-chip,.oc-pitem'); if(chip){ openEditor(chip.dataset.id, null, chip.dataset.occ, chip.dataset.inv); return; }
+      const nd = e.target.closest('[data-newday]'); if(nd){ newOnDay(nd.dataset.newday); return; }
+      const sd = e.target.closest('[data-sday]'); if(sd){ tapSlot = null; cursor = parse(sd.dataset.sday); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = lastScroll; draw(); return; }
+      const mc = e.target.closest('[data-mday]');
+      if(mc){
+        const d = parse(mc.dataset.mday);
+        if(sameDay(d, cursor)){ goDay(mc.dataset.mday, 'day'); return; }
+        const dir = d.getMonth() === cursor.getMonth() ? 0 : (d > cursor ? 1 : -1);
+        cursor = d; miniMonth = new Date(d.getFullYear(), d.getMonth(), 1); enterDir = dir; draw(); return;
+      }
+      if(e.target.closest('#oc-pmore')){ planEnd += 120; keepScroll = lastScroll; draw(); return; }
       const g = e.target.closest('[data-goto]'); if(g){ goDay(g.dataset.goto, 'day'); return; }
-      const dh = e.target.closest('.oc-dayh'); if(dh && view !== 'day') goDay(dh.dataset.day, 'day');
+      const dh = e.target.closest('.oc-dayh'); if(dh && cv() !== 'day') goDay(dh.dataset.day, 'day');
     });
+    root.addEventListener('gesturestart', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if(!root.isConnected) return;
       if(E('dlg').classList.contains('show')){ if(e.key === 'Escape') closeEditor(); if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveEditor(); return; }
       if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('.modal-bg')) return;
+      if(e.key === 'Escape' && (sideOpen || pickOpen || vmenuOpen)){ closePops(); draw(); return; }
       if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); }
       else if(e.key === 'ArrowLeft' && !e.ctrlKey && !e.metaKey) shift(-1);
       else if(e.key === 'ArrowRight' && !e.ctrlKey && !e.metaKey) shift(1);
     });
-    setInterval(() => { if(!root.isConnected) return; const n = root.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes()) * PXM + 'px'; } }, 60000);
+    let rzT = 0;
+    addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if(!root.isConnected || drag || pinch) return; if(mob() !== lastMob){ lastMob = mob(); closePops(); searchOpen = false; tapSlot = null; keepScroll = null; lastScroll = null; draw(); } }, 150); });
+    setInterval(() => { if(!root.isConnected) return; const n = root.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes()) * PX() + 'px'; } }, 60000);
   }
 
   return {
@@ -14467,10 +14989,11 @@ window.ovCal = (function(){
       if(!root) build();
       if(root.parentNode !== slot){
         slot.appendChild(root);
-        const s2 = root.querySelector('.oc-scroller'); if(s2 && lastScroll != null) s2.scrollTop = lastScroll;
+        const s2 = root.querySelector('.oc-scroller,.oc-plan'); if(s2 && lastScroll != null) s2.scrollTop = lastScroll;
       }
       if(!loaded) { draw(); load(); }
-      else if(!drag && !E('dlg').classList.contains('show')) draw();
+      else if(!drag && !pinch && !E('dlg').classList.contains('show')) draw();
+      if(mob() && !lsGet('ovcal-tip-m', false)){ lsSet('ovcal-tip-m', true); setTimeout(() => toast('Astuce : glissez pour changer de jour, touchez un créneau pour créer, appui long pour déplacer.', false, 7000), 600); }
     },
     reset(){ cals = []; events = new Map(); invites = new Map(); loaded = false; hist = []; if(chan){ try { sb.removeChannel(chan); } catch(e){} chan = null; } root = null; },
   };
