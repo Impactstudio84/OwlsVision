@@ -984,6 +984,12 @@
 
 
 
+
+
+
+
+
+
   /* ---------- Lot 63 : Calendrier (façon Outlook / Exchange, thème de l'appli) ---------- */
   .ovcal-slot{height:calc(100dvh - 44px);min-height:560px;margin:-4px 0 0}
   @media(max-width:899.98px){.ovcal-slot{height:calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px;margin:-8px -16px 0}}
@@ -1216,8 +1222,6 @@
   #ov-cal .oc-sday .dd{font-size:16.5px;font-weight:600;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%}
   #ov-cal .oc-sday.today .dd{color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
   #ov-cal .oc-sday.sel .dd{background:var(--accent);color:var(--accent-ink);box-shadow:none;font-weight:800}
-  #ov-cal .v-3day .oc-sday.sel .dd{background:var(--accent-soft-2);color:var(--accent)}
-  #ov-cal .v-3day .oc-sday.sel.today .dd{background:var(--accent);color:var(--accent-ink)}
   #ov-cal .oc-sday .dots,#ov-cal .oc-mc2 .dots{display:flex;gap:3px;height:5px;align-items:center}
   #ov-cal .oc-sday .dots i,#ov-cal .oc-mc2 .dots i{width:5px;height:5px;border-radius:50%;display:block}
   #ov-cal .oc-mc2 .dots em{font-style:normal;font-size:10px;color:var(--text-faint);line-height:5px}
@@ -1270,7 +1274,45 @@
   #ov-cal.mob .oc-form .oc-check input{min-height:auto}
   #ov-cal.mob .oc-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
   #ov-cal.mob .oc-foot .oc-del{flex:1;justify-content:center;min-height:46px}
+  /* semaine de 7 jours sur téléphone : colonnes étroites, titres sur plusieurs lignes */
+  #ov-cal.mob .v-week .oc-dayh{padding:5px 0 4px}
+  #ov-cal.mob .v-week .oc-dayh .dn{font-size:10px;text-transform:uppercase;letter-spacing:.02em}
+  #ov-cal.mob .v-week .oc-dayh .dd{font-size:17px;width:30px;height:30px;margin:2px auto 0;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  #ov-cal.mob .v-week .oc-dayh.today .dd{background:var(--accent);color:var(--accent-ink);font-weight:800}
+  #ov-cal.mob .v-week .oc-ev{font-size:10.5px;padding:2px 3px;border-left-width:3px;border-radius:5px;line-height:1.18}
+  #ov-cal.mob .v-week .oc-ev b{white-space:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;font-weight:700}
+  #ov-cal.mob .v-week .oc-ev span{display:none}
+  #ov-cal.mob .v-week .oc-ev .oc-att-n{display:none}
+  #ov-cal.mob .v-week .oc-chip{font-size:10px;padding:2px 3px}
+  #ov-cal.mob .v-week .oc-adcell{padding:2px 1px}
+  #ov-cal.mob .v-week .oc-tapg{padding:2px 3px;font-size:10px;align-items:center}
+  #ov-cal.mob .v-week .oc-tapg b{font-size:18px;line-height:1}
+  #ov-cal.mob .v-week .oc-tapg b .w{display:none}
+  #ov-cal.mob .v-week .oc-ev.drag[data-when]::before{font-size:10px;padding:2px 5px}
   @media(prefers-reduced-motion:reduce){#ov-cal .in-r,#ov-cal .in-l,#ov-cal .oc-box,#ov-cal .oc-tapg,#ov-cal .oc-scroller.oc-fade{animation:none!important}}
+
+  /* ---------- Lot 66 : plages horaires et heures de travail (façon Outlook) ---------- */
+  #ov-cal .oc-col.off{background-color:rgba(255,255,255,.055)}
+  #ov-cal .oc-off{position:absolute;left:0;right:0;background:rgba(255,255,255,.055);pointer-events:none}
+  #ov-cal .oc-ind{position:absolute;left:50%;transform:translateX(-50%);z-index:5;border:1px solid var(--border);background:#0d110d;color:var(--accent);border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px;white-space:nowrap}
+  #ov-cal .oc-ind.top{top:3px}
+  #ov-cal .oc-ind.bot{bottom:3px}
+  #ov-cal .oc-setlink{width:100%;justify-content:center;margin-top:12px;font-size:13px}
+  #ov-cal.mob .oc-vmenu hr{border:0;border-top:1px solid var(--border);margin:6px 4px}
+  #ov-cal .oc-setdlg .oc-box{width:min(480px,100%)}
+  #ov-cal .oc-sett{flex:1}
+  #ov-cal.mob .oc-setdlg .oc-sett{text-align:left;padding-left:8px}
+  #ov-cal .oc-sec{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--border-soft)}
+  #ov-cal .oc-sec:last-child{border-bottom:0;padding-bottom:0}
+  #ov-cal .oc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  #ov-cal .oc-chips button,#ov-cal .oc-days7 button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;min-height:36px}
+  #ov-cal .oc-chips button.on,#ov-cal .oc-days7 button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  #ov-cal .oc-days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  #ov-cal .oc-days7 button{padding:7px 0;border-radius:10px}
+  #ov-cal .oc-seg{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  #ov-cal .oc-seg button{flex:1;border:0;border-left:1px solid var(--border);background:transparent;padding:9px 4px;font-size:13px;font-weight:700;color:var(--text-dim);min-height:40px}
+  #ov-cal .oc-seg button:first-child{border-left:0}
+  #ov-cal .oc-seg button.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -13918,7 +13960,8 @@ window.ovCal = (function(){
   const DN = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
   const DNL = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const MN = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  const SNAP = 15, LP_MS = 420, TOL = 8;
+  const LP_MS = 420, TOL = 8;
+  let SNAP = 15;
   const pad = n => String(n).padStart(2, '0');
   const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
@@ -13936,16 +13979,18 @@ window.ovCal = (function(){
   // Lot 66 : mise en page tactile sous 900 px ; hauteur d'une heure réglable au pincement.
   const mob = () => innerWidth < 900;
   let hourPx = +lsGet('ovcal-hour', 0) || 0;
-  const H = () => hourPx || (mob() ? 56 : 48);
+  let fitPx = 0; // plage réduite : les heures s'étirent pour remplir la hauteur (taille « Normale »)
+  const H = () => hourPx || Math.max(mob() ? 56 : 48, fitPx);
   const PX = () => H() / 60;
 
   let root = null, loaded = false, loading = false, setupError = '', chan = null;
   let cals = [], events = new Map(), invites = new Map(), invitesReady = true;
   // Vues : préférence séparée ordinateur / téléphone.
   const VIEWS_D = [['planning', 'Planning'], ['day', 'Jour'], ['workweek', 'Sem. de travail'], ['week', 'Semaine'], ['month', 'Mois']];
-  const VIEWS_M = [['planning', 'Planning'], ['day', 'Jour'], ['3day', '3 jours'], ['month', 'Mois']];
+  const VIEWS_M = [['planning', 'Planning'], ['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois']];
   let viewD = lsGet('ovcal-view', 'week'), viewM = lsGet('ovcal-view-m', 'day');
   if(!VIEWS_D.some(v => v[0] === viewD)) viewD = 'week';
+  if(viewM === '3day') viewM = 'week';
   if(!VIEWS_M.some(v => v[0] === viewM)) viewM = 'day';
   const cv = () => mob() ? viewM : viewD;
   let cursor = dayStart(new Date());
@@ -13956,6 +14001,17 @@ window.ovCal = (function(){
   const ptrs = new Map();
 
   const me = () => currentProfile();
+  // Lot 66 : réglages d'affichage façon Outlook (par compte, mémorisés sur l'appareil) :
+  // plage horaire affichée, heures et jours de travail (grisés en dehors), échelle de temps.
+  const CFG0 = { from: 0, to: 24, wFrom: 480, wTo: 1080, wDays: [1, 2, 3, 4, 5], scale: 30 };
+  let cfgCache = null, cfgUser = null, fullDay = false;
+  function cfg(){
+    const u = (me()?.username || '').toLowerCase();
+    if(cfgUser !== u || !cfgCache){ cfgUser = u; cfgCache = { ...CFG0, ...lsGet('ovcal-cfg-' + u, {}) }; }
+    return cfgCache;
+  }
+  function saveCfg(p){ Object.assign(cfg(), p); lsSet('ovcal-cfg-' + cfgUser, cfgCache); }
+  const RF = () => fullDay ? 0 : cfg().from * 60, RT = () => fullDay ? 1440 : cfg().to * 60;
   const isMaster = () => !!(me() && me().is_master);
   const myCals = () => isMaster() ? cals : cals.filter(c => (c.owner_username || '').toLowerCase() === (me()?.username || '').toLowerCase());
   const calOf = id => cals.find(c => c.id === id) || { id, name: '?', color: '#888' };
@@ -14129,6 +14185,7 @@ window.ovCal = (function(){
         <button class="oc-btn oc-ico d-only" id="oc-next" aria-label="Suivant">›</button>
         <button class="oc-range" id="oc-range" type="button"></button>
         <button class="oc-btn oc-ico d-only" id="oc-undo" title="Annuler la dernière action (Ctrl+Z)" aria-label="Annuler">↶</button>
+        <button class="oc-btn oc-ico d-only" id="oc-setbtn" title="Plages horaires et affichage" aria-label="Plages horaires et affichage">⚙</button>
         <div class="oc-views d-only" id="oc-views"></div>
         <button class="oc-btn oc-ico m-only" id="oc-sbtn" aria-label="Rechercher">⌕</button>
         <button class="oc-btn oc-vbtn m-only" id="oc-vbtn" aria-haspopup="menu"></button>
@@ -14146,6 +14203,7 @@ window.ovCal = (function(){
           <div id="oc-invwrap"><div class="oc-h4">Invitations reçues</div><div id="oc-invs"></div></div>
           <div class="oc-h4">Mes calendriers</div>
           <div id="oc-cals"></div>
+          <button class="oc-btn oc-setlink" id="oc-setlink" type="button">⚙ Plages horaires et affichage</button>
           <div class="oc-add" id="oc-addwrap">
             <div class="oc-h4">Ajouter un calendrier</div>
             <input id="oc-addq" type="search" placeholder="Rechercher un utilisateur…" autocomplete="off">
@@ -14192,6 +14250,14 @@ window.ovCal = (function(){
           </div>
         </div>
       </div>
+      <div class="oc-dlg oc-setdlg" id="oc-setdlg" role="dialog" aria-modal="true" aria-label="Plages horaires et affichage">
+        <div class="oc-box" id="oc-setbox">
+          <div class="oc-grab m-only"><i></i></div>
+          <div class="oc-boxh"><span class="oc-sett">Plages horaires et affichage</span><button class="oc-x" id="oc-setx" type="button" aria-label="Fermer">×</button></div>
+          <div class="oc-form" id="oc-setform"></div>
+          <div class="oc-foot"><button class="oc-btn" id="oc-setreset" type="button">Rétablir par défaut</button><button class="oc-btn oc-pri" id="oc-setok" type="button" style="margin-left:auto">Terminé</button></div>
+        </div>
+      </div>
       <div class="oc-toast" id="oc-toast"><span id="oc-tmsg"></span><button id="oc-tundo">Annuler</button></div>`;
     bind();
   }
@@ -14202,7 +14268,7 @@ window.ovCal = (function(){
   const pageStartOf = (d, v) => (v === 'week' || v === 'workweek') ? weekStart(d) : dayStart(d);
   const daysFrom = (start, n) => Array.from({ length: n }, (_, i) => addDays(start, i));
   const isGrid = v => v === 'day' || v === '3day' || v === 'week' || v === 'workweek';
-  const paged = () => mob() && (cv() === 'day' || cv() === '3day');
+  const paged = () => mob() && (cv() === 'day' || cv() === 'week');
   function visibleDays(){
     const v = cv();
     if(!isGrid(v)) return [cursor];
@@ -14214,7 +14280,8 @@ window.ovCal = (function(){
     if(mob()){
       // téléphone : l'année n'apparaît que si ce n'est pas l'année en cours (place limitée)
       const yr = d => d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear();
-      if(v === '3day' && days[0].getMonth() !== days[2].getMonth()) return cap(MN[days[0].getMonth()].slice(0, 4)) + '. – ' + MN[days[2].getMonth()].slice(0, 4) + '.' + yr(days[2]);
+      const z = days[days.length - 1];
+      if(isGrid(v) && days[0].getMonth() !== z.getMonth()) return cap(MN[days[0].getMonth()].slice(0, 4)) + '. – ' + MN[z.getMonth()].slice(0, 4) + '.' + yr(z);
       return cap(MN[cursor.getMonth()]) + yr(cursor);
     }
     if(v === 'month' || v === 'planning') return MN[cursor.getMonth()] + ' ' + cursor.getFullYear();
@@ -14226,12 +14293,13 @@ window.ovCal = (function(){
   /* ---------- rendu ---------- */
   function draw(){
     if(!root) return;
+    SNAP = Math.min(cfg().scale, 30);
     const v = cv(), m = mob();
     root.classList.toggle('mob', m);
     const VL = m ? VIEWS_M : VIEWS_D;
     E('views').innerHTML = VIEWS_D.map(([k, l]) => `<button data-v="${k}" class="${k === v ? 'on' : ''}">${l}</button>`).join('');
     E('vbtn').innerHTML = esc((VL.find(x => x[0] === v) || VL[0])[1]) + ' <i>▾</i>';
-    E('vmenu').innerHTML = VL.map(([k, l]) => `<button role="menuitemradio" aria-checked="${k === v}" data-v="${k}">${k === v ? '✓ ' : ''}${l}</button>`).join('');
+    E('vmenu').innerHTML = VL.map(([k, l]) => `<button role="menuitemradio" aria-checked="${k === v}" data-v="${k}">${k === v ? '✓ ' : ''}${l}</button>`).join('') + `<hr><button role="menuitem" data-openset>⚙ Plages horaires</button>`;
     E('vmenu').classList.toggle('show', vmenuOpen && m);
     E('pick').classList.toggle('show', pickOpen && m);
     E('top').classList.toggle('searching', searchOpen && m);
@@ -14269,6 +14337,7 @@ window.ovCal = (function(){
   // Grille horaire. Sur téléphone, la piste contient 3 pages (précédente, affichée, suivante) :
   // le doigt fait glisser la piste et l'on voit arriver les jours voisins, comme Google Agenda.
   function drawWeek(days){
+    fitPx = 0;
     const cal = E('cal'), v = cv(), m = mob(), pg = paged(), n = days.length;
     const all = pg ? daysFrom(addDays(days[0], -n), n * 3) : days;
     const N = all.length, trackW = pg ? 300 : 100, base = pg ? -100 / 3 : 0;
@@ -14278,44 +14347,55 @@ window.ovCal = (function(){
     const allday = occ.filter(o => o.ev.allDay), timed = occ.filter(o => !o.ev.allDay);
     const trk = (inner, extra = '') => `<div class="oc-vp"><div class="oc-track${extra}" style="width:${trackW}%;grid-template-columns:repeat(${N},minmax(0,1fr));transform:translateX(${base}%)">${inner}</div></div>`;
     const anim = enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : '';
-    let h = m && v !== 'planning' ? stripHtml(days) : '';
+    let h = m && v === 'day' ? stripHtml(days) : '';
     h += `<div class="oc-days${m && v === 'day' ? ' hide' : ''}" style="--gut:${gut}px"><div></div>` + trk(all.map(d => `<div class="oc-dayh${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div></div>`).join('')) + `</div>`;
     const anyAllDay = allday.length > 0;
     h += `<div class="oc-allday${m && !anyAllDay ? ' slim' : ''}" style="--gut:${gut}px"><div class="lab">Journée</div>` + trk(all.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
       return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}</button>`).join('')}</div>`;
     }).join('')) + `</div>`;
-    const HH = H(), P = PX();
-    h += `<div class="oc-scroller${anim ? ' oc-fade' : ''}"><div class="oc-grid" style="--gut:${gut}px;height:${24 * HH}px"><div class="oc-gutter">` +
-      Array.from({ length: 23 }, (_, i) => `<div data-h="${i + 1}" style="top:${(i + 1) * HH}px">${i + 1}:00</div>`).join('') + `</div>`;
+    const HH = H(), P = PX(), C = cfg(), F = RF(), TO = RT(), span = (TO - F) / 60;
+    const bgs = `100% ${HH}px,100% ${HH * C.scale / 60}px`;
+    h += `<div class="oc-scroller${anim ? ' oc-fade' : ''}"><div class="oc-grid" style="--gut:${gut}px;height:${span * HH}px"><div class="oc-gutter">` +
+      Array.from({ length: span - 1 }, (_, i) => { const hr = F / 60 + i + 1; return `<div data-h="${hr}" style="top:${(i + 1) * HH}px">${hr}:00</div>`; }).join('') + `</div>`;
     const multi = myCals().filter(c => !hidden.has(c.id)).length > 1;
     h += trk(all.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
-      const segs = timed.filter(o => o.s < de && o.e > ds).map(o => ({ o, a: Math.max(0, (o.s - ds) / 60000), b: Math.min(1440, (o.e - ds) / 60000) }));
+      const raw = timed.filter(o => o.s < de && o.e > ds).map(o => ({ o, a: Math.max(0, (o.s - ds) / 60000), b: Math.min(1440, (o.e - ds) / 60000) }));
+      // événements hors de la plage affichée : repères ▲ / ▼ au lieu de les perdre
+      const before = raw.filter(s => s.b <= F).length, after = raw.filter(s => s.a >= TO).length;
+      const segs = raw.filter(s => s.b > F && s.a < TO).map(s => ({ ...s, a: Math.max(s.a, F), b: Math.min(s.b, TO) }));
       layout(segs);
-      let c = `<div class="oc-col${d.getDay() === 0 || d.getDay() === 6 ? ' wk' : ''}" data-day="${ymd(d)}" style="background-size:100% ${HH}px,100% ${HH / 2}px">`;
+      const work = C.wDays.includes(d.getDay());
+      let c = `<div class="oc-col${work ? '' : ' off'}" data-day="${ymd(d)}" style="background-size:${bgs}">`;
+      if(work && C.wFrom > F) c += `<div class="oc-off" data-a="${F}" data-b="${Math.min(C.wFrom, TO)}" style="top:0;height:${(Math.min(C.wFrom, TO) - F) * P}px"></div>`;
+      if(work && C.wTo < TO) c += `<div class="oc-off" data-a="${Math.max(C.wTo, F)}" data-b="${TO}" style="top:${(Math.max(C.wTo, F) - F) * P}px;height:${(TO - Math.max(C.wTo, F)) * P}px"></div>`;
+      if(before) c += `<button type="button" class="oc-ind top" data-ind="up" title="${before} événement(s) avant ${F / 60} h">▲ ${before}</button>`;
+      if(after) c += `<button type="button" class="oc-ind bot" data-ind="down" title="${after} événement(s) après ${TO / 60} h">▼ ${after}</button>`;
       c += segs.map(sg => {
         const o = sg.o, cal = calOf(o.cal), att = o.inv ? [] : attendeesOf(o.ev.id);
-        const top = sg.a * P, ht = Math.max(20, (sg.b - sg.a) * P - 2), w = 100 / sg.n, left = sg.i * w;
+        const top = (sg.a - F) * P, ht = Math.max(20, (sg.b - sg.a) * P - 2), w = 100 / sg.n, left = sg.i * w;
         const ro = o.inv || !canEditEv(o.ev), isSel = !ro && selEv && selEv.id === o.ev.id && selEv.occ === (o.occ || '');
         return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}${isSel ? ' sel' : ''}" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-a="${sg.a}" data-b="${sg.b}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
           <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}${ro ? '' : '<div class="rz"></div>'}</div>`;
       }).join('');
-      if(tapSlot && tapSlot.day === ymd(d)) c += tapGhostHtml(d);
-      if(sameDay(d, today)) c += `<div class="oc-now" style="top:${(today.getHours() * 60 + today.getMinutes()) * P}px"></div>`;
+      if(tapSlot && tapSlot.day === ymd(d) && tapSlot.m >= F && tapSlot.m < TO) c += tapGhostHtml(d);
+      const nm = today.getHours() * 60 + today.getMinutes();
+      if(sameDay(d, today) && nm >= F && nm <= TO) c += `<div class="oc-now" style="top:${(nm - F) * P}px"></div>`;
       return c + `</div>`;
     }).join('')) + `</div></div>`;
     const shown = occ.filter(o => days.some(d => o.s < addDays(dayStart(d), 1) && o.e > dayStart(d)));
     if(!shown.length && !m) h += `<div class="oc-empty">Aucun événement sur cette période.<br>Glissez sur la grille pour en créer un.</div>`;
     cal.innerHTML = h;
     const scEl = cal.querySelector('.oc-scroller');
-    scEl.scrollTop = keepScroll ?? lastScroll ?? 7 * HH;
+    if(!hourPx){ const need = Math.floor(scEl.clientHeight / span); if(need > HH){ fitPx = need; applyScale(); } }
+    scEl.scrollTop = keepScroll ?? lastScroll ?? Math.max(0, (C.wFrom - F) / 60 * HH - HH / 2);
     lastScroll = scEl.scrollTop; keepScroll = null;
     scEl.addEventListener('scroll', () => { lastScroll = scEl.scrollTop; }, { passive: true });
   }
   function tapGhostHtml(d){
-    const a = tapSlot.m, b = Math.min(1440, a + 60), P = PX();
-    return `<button type="button" class="oc-tapg" data-a="${a}" data-b="${b}" style="top:${a * P}px;height:${(b - a) * P - 2}px"><b>+ Nouvel événement</b><span>${fmtH(addMin(d, a))} – ${fmtH(addMin(d, b))}</span></button>`;
+    const a = tapSlot.m, b = Math.min(RT(), a + 60), P = PX();
+    return `<button type="button" class="oc-tapg" data-a="${a}" data-b="${b}" style="top:${(a - RF()) * P}px;height:${(b - a) * P - 2}px"><b>+<span class="w"> Nouvel événement</span></b><span>${fmtH(addMin(d, a))} – ${fmtH(addMin(d, b))}</span></button>`;
   }
   function layout(segs){
     segs.sort((x, y) => x.a - y.a || y.b - x.b);
@@ -14333,11 +14413,13 @@ window.ovCal = (function(){
   function applyScale(){
     const cal = E('cal'), HH = H(), P = PX();
     const g = cal.querySelector('.oc-grid'); if(!g) return;
-    g.style.height = 24 * HH + 'px';
-    cal.querySelectorAll('.oc-gutter div').forEach(d => d.style.top = (+d.dataset.h) * HH + 'px');
-    cal.querySelectorAll('.oc-col').forEach(c => c.style.backgroundSize = `100% ${HH}px,100% ${HH / 2}px`);
-    cal.querySelectorAll('.oc-ev,.oc-tapg').forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.style.top = a * P + 'px'; el.style.height = Math.max(20, (b - a) * P - 2) + 'px'; });
-    const n = cal.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes()) * P + 'px'; }
+    const F = RF(), TO = RT();
+    g.style.height = (TO - F) / 60 * HH + 'px';
+    cal.querySelectorAll('.oc-gutter div').forEach(d => d.style.top = (+d.dataset.h - F / 60) * HH + 'px');
+    cal.querySelectorAll('.oc-col').forEach(c => c.style.backgroundSize = `100% ${HH}px,100% ${HH * cfg().scale / 60}px`);
+    cal.querySelectorAll('.oc-ev,.oc-tapg').forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.style.top = (a - F) * P + 'px'; el.style.height = Math.max(20, (b - a) * P - 2) + 'px'; });
+    cal.querySelectorAll('.oc-off').forEach(el => { const a = +el.dataset.a, b = +el.dataset.b; el.style.top = (a - F) * P + 'px'; el.style.height = (b - a) * P + 'px'; });
+    const n = cal.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes() - F) * P + 'px'; }
   }
 
   function drawMonth(){
@@ -14429,6 +14511,41 @@ window.ovCal = (function(){
     </div>`).join('') || `<div class="oc-hint" style="margin:0">Aucun calendrier.</div>`;
   }
 
+
+  /* ---------- réglages d'affichage (façon Outlook) ---------- */
+  const hLab = m => Math.floor(m / 60) + ':' + pad(m % 60);
+  function drawSet(){
+    const C = cfg();
+    const opt = (vals, cur, lab) => vals.map(x => `<option value="${x}"${x === cur ? ' selected' : ''}>${lab(x)}</option>`).join('');
+    const hours = n => Array.from({ length: n }, (_, i) => i);
+    const halves = Array.from({ length: 49 }, (_, i) => i * 30);
+    const zoomOn = z => z === 'c' ? (hourPx && hourPx <= 40) : z === 'g' ? hourPx >= 70 : !hourPx;
+    E('setform').innerHTML = `
+      <div class="oc-sec"><div class="oc-lab">Plage horaire affichée</div>
+        <div class="oc-row2"><label>De<select data-k="from">${opt(hours(24), C.from, x => x + ':00')}</select></label><label>À<select data-k="to">${opt(hours(25).slice(1), C.to, x => x + ':00')}</select></label></div>
+        <div class="oc-chips">${[['0-24', 'Toute la journée'], ['6-22', '6 h – 22 h'], ['work', 'Heures de travail']].map(([k, l]) => `<button type="button" data-preset="${k}" class="${(k === '0-24' && C.from === 0 && C.to === 24) || (k === '6-22' && C.from === 6 && C.to === 22) || (k === 'work' && C.from === Math.floor(C.wFrom / 60) && C.to === Math.ceil(C.wTo / 60)) ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="oc-note" style="display:block">Les heures en dehors de cette plage sont masquées. Un repère ▲ ou ▼ signale un événement caché ; touchez-le pour afficher toute la journée.</div></div>
+      <div class="oc-sec"><div class="oc-lab">Heures de travail</div>
+        <div class="oc-row2"><label>Début<select data-k="wFrom">${opt(halves.slice(0, 48), C.wFrom, hLab)}</select></label><label>Fin<select data-k="wTo">${opt(halves.slice(1), C.wTo, hLab)}</select></label></div>
+        <div class="oc-days7">${[1, 2, 3, 4, 5, 6, 0].map(i => `<button type="button" data-wd="${i}" class="${C.wDays.includes(i) ? 'on' : ''}" aria-pressed="${C.wDays.includes(i)}">${DN[i].slice(0, 3)}</button>`).join('')}</div>
+        <div class="oc-note" style="display:block">En dehors des heures et des jours de travail, la grille est grisée, comme dans Outlook.</div></div>
+      <div class="oc-sec"><div class="oc-lab">Échelle de temps</div>
+        <div class="oc-seg">${[10, 15, 30, 60].map(s => `<button type="button" data-scale="${s}" class="${C.scale === s ? 'on' : ''}">${s === 60 ? '1 h' : s + ' min'}</button>`).join('')}</div>
+        <div class="oc-note" style="display:block">Lignes de la grille et pas de création ou de déplacement des événements.</div></div>
+      <div class="oc-sec"><div class="oc-lab">Hauteur des heures</div>
+        <div class="oc-seg">${[['c', 'Compacte'], ['n', 'Normale'], ['g', 'Grande']].map(([k, l]) => `<button type="button" data-zoom="${k}" class="${zoomOn(k) ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="oc-note m-only" style="display:block">Vous pouvez aussi pincer la grille avec deux doigts.</div></div>`;
+  }
+  function openSet(){ closePops(); draw(); drawSet(); E('setbox').style.transform = ''; E('setdlg').classList.add('show'); }
+  function closeSet(){ E('setdlg').classList.remove('show'); }
+  function applySet(patch){
+    const C = cfg(), n = { ...C, ...patch };
+    if(patch.from != null && n.to <= n.from) n.to = Math.min(24, n.from + 1);
+    if(patch.to != null && n.from >= n.to) n.from = Math.max(0, n.to - 1);
+    if(patch.wFrom != null && n.wTo <= n.wFrom) n.wTo = Math.min(1440, n.wFrom + 30);
+    if(patch.wTo != null && n.wFrom >= n.wTo) n.wFrom = Math.max(0, n.wTo - 30);
+    saveCfg(n); fullDay = false; keepScroll = null; lastScroll = null; tapSlot = null; draw(); drawSet();
+  }
   function drawInvites(){
     const mine = new Set(myInviteCals().map(c => c.id));
     const list = [...invites.values()].filter(i => i.status === 'pending' && mine.has(i.calendar_id) && events.has(i.event_id))
@@ -14467,7 +14584,7 @@ window.ovCal = (function(){
   /* ---------- navigation ---------- */
   function shift(dir){
     const v = cv();
-    tapSlot = null; selEv = null;
+    tapSlot = null; selEv = null; fullDay = false;
     if(v === 'month'){
       const m = new Date(cursor.getFullYear(), cursor.getMonth() + dir, 1), t = new Date();
       cursor = m.getMonth() === t.getMonth() && m.getFullYear() === t.getFullYear() ? dayStart(t) : m;
@@ -14478,15 +14595,15 @@ window.ovCal = (function(){
     keepScroll = isGrid(v) ? lastScroll : null;
     draw();
   }
-  function goDay(ds, v){ tapSlot = null; selEv = null; cursor = parse(ds); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = isGrid(cv()) ? lastScroll : null; if(v) setView(v); else draw(); }
+  function goDay(ds, v){ tapSlot = null; selEv = null; fullDay = false; cursor = parse(ds); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = isGrid(cv()) ? lastScroll : null; if(v) setView(v); else draw(); }
   function setView(v){
     if(mob()){ viewM = v; lsSet('ovcal-view-m', v); } else { viewD = v; lsSet('ovcal-view', v); }
-    tapSlot = null; selEv = null; vmenuOpen = false; keepScroll = null; lastScroll = null; draw();
+    tapSlot = null; selEv = null; fullDay = false; vmenuOpen = false; keepScroll = null; lastScroll = null; draw();
   }
   function closePops(){ sideOpen = false; pickOpen = false; vmenuOpen = false; }
   function goToday(){
     cursor = dayStart(new Date()); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
-    tapSlot = null; selEv = null; closePops(); draw();
+    tapSlot = null; selEv = null; fullDay = false; closePops(); draw();
     const n = root.querySelector('.oc-now'), sc = root.querySelector('.oc-scroller');
     if(n && sc) sc.scrollTop = Math.max(0, n.offsetTop - sc.clientHeight / 3);
   }
@@ -14620,7 +14737,7 @@ window.ovCal = (function(){
     on('today', 'click', goToday);
     on('views', 'click', e => { const b = e.target.closest('button'); if(b) setView(b.dataset.v); });
     on('vbtn', 'click', () => { vmenuOpen = !vmenuOpen; pickOpen = false; sideOpen = false; draw(); });
-    on('vmenu', 'click', e => { const b = e.target.closest('[data-v]'); if(b) setView(b.dataset.v); });
+    on('vmenu', 'click', e => { if(e.target.closest('[data-openset]')){ openSet(); return; } const b = e.target.closest('[data-v]'); if(b) setView(b.dataset.v); });
     on('range', 'click', () => { if(!mob()) return; pickOpen = !pickOpen; vmenuOpen = false; sideOpen = false; miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); draw(); });
     on('pprev', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() - 1, 1); drawPick(visibleDays()); });
     on('pnext', 'click', () => { miniMonth = new Date(miniMonth.getFullYear(), miniMonth.getMonth() + 1, 1); drawPick(visibleDays()); });
@@ -14629,6 +14746,19 @@ window.ovCal = (function(){
     on('sbtn', 'click', () => { searchOpen = true; closePops(); draw(); setTimeout(() => E('q').focus(), 60); });
     on('sclose', 'click', () => { searchOpen = false; E('q').value = ''; E('results').classList.remove('show'); draw(); });
     on('fab', 'click', newEvent);
+    on('setbtn', 'click', openSet); on('setlink', 'click', () => { sideOpen = false; openSet(); });
+    on('setx', 'click', closeSet); on('setok', 'click', closeSet);
+    on('setdlg', 'click', e => { if(e.target === E('setdlg')) closeSet(); });
+    on('setreset', 'click', () => { hourPx = 0; lsSet('ovcal-hour', 0); applySet({ ...CFG0, wDays: [...CFG0.wDays] }); });
+    on('setform', 'change', e => { const k = e.target.dataset.k; if(k) applySet({ [k]: +e.target.value }); });
+    on('setform', 'click', e => {
+      const b = e.target.closest('button'); if(!b) return;
+      const C = cfg();
+      if(b.dataset.preset){ const p = b.dataset.preset; applySet(p === 'work' ? { from: Math.floor(C.wFrom / 60), to: Math.ceil(C.wTo / 60) } : { from: +p.split('-')[0], to: +p.split('-')[1] }); }
+      else if(b.dataset.wd != null){ const i = +b.dataset.wd, s = new Set(C.wDays); s.has(i) ? s.delete(i) : s.add(i); applySet({ wDays: [...s] }); }
+      else if(b.dataset.scale){ applySet({ scale: +b.dataset.scale }); }
+      else if(b.dataset.zoom){ hourPx = b.dataset.zoom === 'c' ? 36 : b.dataset.zoom === 'g' ? (mob() ? 84 : 72) : 0; lsSet('ovcal-hour', hourPx); applySet({}); }
+    });
     on('new', 'click', newEvent);
     on('undo', 'click', undo);
     on('menu', 'click', () => { sideOpen = !sideOpen; pickOpen = false; vmenuOpen = false; draw(); });
@@ -14702,7 +14832,7 @@ window.ovCal = (function(){
 
     /* ----- grille : souris (création / déplacement / redimensionnement) et tactile (gestes) ----- */
     const cal = E('cal');
-    const minuteAt = (col, y) => { const r = col.getBoundingClientRect(); return Math.max(0, Math.min(1440, Math.round(((y - r.top) / PX()) / SNAP) * SNAP)); };
+    const minuteAt = (col, y) => { const r = col.getBoundingClientRect(), F = RF(); return Math.max(F, Math.min(RT(), F + Math.round(((y - r.top) / PX()) / SNAP) * SNAP)); };
     const colAt = (x, y) => document.elementsFromPoint(x, y).find(el => el.classList && el.classList.contains('oc-col'));
     let lastPT = 'mouse', autoT = 0, swallow = false;
 
@@ -14714,7 +14844,7 @@ window.ovCal = (function(){
         d.a = Math.min(d.sm, m); d.b = Math.max(d.sm + SNAP, m);
         let g = d.col.querySelector('.oc-ghost');
         if(!g){ g = document.createElement('div'); g.className = 'oc-ghost'; d.col.appendChild(g); }
-        g.style.top = d.a * PX() + 'px'; g.style.height = (d.b - d.a) * PX() + 'px';
+        g.style.top = (d.a - RF()) * PX() + 'px'; g.style.height = (d.b - d.a) * PX() + 'px';
         const day = parse(d.col.dataset.day);
         g.textContent = fmtH(addMin(day, d.a)) + ' – ' + fmtH(addMin(day, d.b));
       } else if(d.kind === 'move'){
@@ -14836,6 +14966,7 @@ window.ovCal = (function(){
       }
       if(ptrs.size > 2 || pinch) return;
       const t = e.target;
+      if(t.closest('.oc-ind')){ drag = null; return; }
       const evEl = t.closest('.oc-ev'), col = t.closest('.oc-col'), tg = t.closest('.oc-tapg');
       let pageable = null;
       if(t.closest('.oc-strip')) pageable = 'strip';
@@ -14890,7 +15021,7 @@ window.ovCal = (function(){
         if(d.tg){ newEvent(); return; }
         if(d.evEl){ openEditor(d.ev.id, null, d.occ, d.inv); return; }
         if(selEv){ selEv = null; root.querySelectorAll('.oc-ev.sel').forEach(x => x.classList.remove('sel')); if(d.col) return; }
-        if(d.col){ const r = d.col.getBoundingClientRect(), m = Math.floor((d.y0 - r.top) / PX() / 30) * 30; setTap(d.col.dataset.day, Math.max(0, Math.min(m, 1380))); }
+        if(d.col){ const r = d.col.getBoundingClientRect(), st = cfg().scale >= 60 ? 60 : 30, m = RF() + Math.floor((d.y0 - r.top) / PX() / st) * st; setTap(d.col.dataset.day, Math.max(RF(), Math.min(m, RT() - st))); }
         return;
       }
       if(d.mode === 'swipe'){ swipeEnd(d); return; }
@@ -14900,7 +15031,7 @@ window.ovCal = (function(){
     cal.addEventListener('pointerdown', e => {
       lastPT = e.pointerType;
       if(e.pointerType === 'touch'){ touchDown(e); return; }
-      if(e.button !== 0) return;
+      if(e.button !== 0 || e.target.closest('.oc-ind')) return;
       const evEl = e.target.closest('.oc-ev'), col = e.target.closest('.oc-col');
       if(evEl){
         const ev = events.get(evEl.dataset.id); if(!ev) return;
@@ -14955,6 +15086,7 @@ window.ovCal = (function(){
     cal.addEventListener('click', e => {
       const chip = e.target.closest('.oc-chip,.oc-pitem'); if(chip){ openEditor(chip.dataset.id, null, chip.dataset.occ, chip.dataset.inv); return; }
       const nd = e.target.closest('[data-newday]'); if(nd){ newOnDay(nd.dataset.newday); return; }
+      const ind = e.target.closest('[data-ind]'); if(ind){ fullDay = true; keepScroll = ind.dataset.ind === 'up' ? 0 : 1e6; lastScroll = null; draw(); toast("Journée entière affichée jusqu'au prochain changement de jour.", false); return; }
       const sd = e.target.closest('[data-sday]'); if(sd){ tapSlot = null; cursor = parse(sd.dataset.sday); miniMonth = new Date(cursor.getFullYear(), cursor.getMonth(), 1); keepScroll = lastScroll; draw(); return; }
       const mc = e.target.closest('[data-mday]');
       if(mc){
@@ -14970,6 +15102,7 @@ window.ovCal = (function(){
     root.addEventListener('gesturestart', e => e.preventDefault());
     document.addEventListener('keydown', e => {
       if(!root.isConnected) return;
+      if(E('setdlg').classList.contains('show')){ if(e.key === 'Escape') closeSet(); return; }
       if(E('dlg').classList.contains('show')){ if(e.key === 'Escape') closeEditor(); if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveEditor(); return; }
       if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('.modal-bg')) return;
       if(e.key === 'Escape' && (sideOpen || pickOpen || vmenuOpen)){ closePops(); draw(); return; }
