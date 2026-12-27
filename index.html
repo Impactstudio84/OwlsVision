@@ -1101,6 +1101,34 @@
     #ov-cal .oc-range{font-size:17px}
   }
   @media(prefers-reduced-motion:reduce){#ov-cal .oc-side{transition:none}}
+  /* Lot 64 : invitations */
+  #ov-cal .oc-ev.ro{cursor:pointer}
+  #ov-cal .oc-ev.inv.pending{border:1.5px dashed var(--c);border-left-width:4px;border-left-style:solid;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 18%,#0a0d0a) 0 7px,#0a0d0a 7px 14px)}
+  #ov-cal .oc-ev.inv.tentative{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 28%,#0a0d0a) 0 7px,color-mix(in srgb,var(--c) 12%,#0a0d0a) 7px 14px)}
+  #ov-cal .oc-chip.inv.pending{background:transparent;color:var(--c);border:1.5px dashed var(--c)}
+  #ov-cal .oc-chip.inv.tentative{opacity:.75}
+  #ov-cal .oc-att-n{font-style:normal;font-weight:700;font-size:10.5px;color:var(--c);margin-left:2px}
+  #ov-cal .oc-lab{font-size:12px;color:var(--text-faint);font-weight:700;margin-bottom:6px}
+  #ov-cal .oc-att,#ov-cal .oc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  #ov-cal .oc-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;border:1px solid var(--border);background:var(--surface)}
+  #ov-cal .oc-pill button{border:0;background:none;color:var(--text-faint);font-size:15px;padding:0 0 0 2px;line-height:1}
+  #ov-cal .oc-pill.st-accepted{border-color:rgba(143,239,61,.5);color:var(--accent)}
+  #ov-cal .oc-pill.st-tentative{border-color:rgba(255,209,102,.5);color:var(--amber)}
+  #ov-cal .oc-pill.st-declined{border-color:rgba(255,107,87,.5);color:var(--danger);text-decoration:line-through}
+  #ov-cal .oc-attadd input{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 10px;font-size:15px;min-height:40px}
+  #ov-cal .oc-org{border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(255,255,255,.03);display:grid;gap:8px}
+  #ov-cal .oc-resp{display:flex;gap:8px;flex-wrap:wrap}
+  #ov-cal .oc-resp .oc-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  #ov-cal .oc-inv{display:flex;align-items:center;gap:6px;border:1px dashed var(--border);border-radius:10px;padding:6px;margin-bottom:6px}
+  #ov-cal .oc-inv-t{flex:1;text-align:left;border:0;background:none;padding:2px 4px}
+  #ov-cal .oc-inv-a{display:flex;gap:4px}
+  #ov-cal .oc-inv-a button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-weight:800}
+  #ov-cal .oc-inv-a button[data-resp=accepted]:hover{background:var(--accent);color:var(--accent-ink)}
+  #ov-cal .oc-inv-a button[data-resp=declined]:hover{background:var(--danger);color:#fff}
+  #ov-cal .oc-form input:disabled,#ov-cal .oc-form select:disabled,#ov-cal .oc-form textarea:disabled{opacity:.85;cursor:default}
+  #ov-cal .oc-notif{margin-top:14px;border:1px solid rgba(143,239,61,.35);background:var(--accent-soft);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13px}
+  #ov-cal .oc-notif small{color:var(--text-dim);line-height:1.45}
+  #ov-cal .oc-notif.ok{display:block;border-color:var(--border);background:transparent;color:var(--text-dim);font-size:12px}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -2179,6 +2207,10 @@ const VAPID_PUBLIC_KEY = "BOnlnkXdfHyutnlRIF_MW2s61Pl9C2gvA19XaBZWjeBcPPsNtRxyzf
 // connecter dans un onglet connecte désormais tous les onglets du même navigateur au même compte —
 // pour tester deux comptes en parallèle de ton côté, utilise une fenêtre de navigation privée pour
 // le second.
+// Lot 65 : lien « réinitialiser le mot de passe » reçu par e-mail. Lu AVANT la création du client
+// Supabase, qui efface ces paramètres de l'adresse en les consommant.
+const OV_RECOVERY_IN_URL = /type=recovery/.test(location.hash + location.search);
+const OV_RECOVERY_EXPIRED = /error_code=otp_expired|error=access_denied/.test(location.hash + location.search);
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { storage: window.localStorage, persistSession: true, autoRefreshToken: true }
 });
@@ -2563,7 +2595,8 @@ async function savePushSubscription(subscription, username){
 }
 window.enableNotifications = async () => {
   const u = currentProfile();
-  if(!u || u.is_master) return;
+  // Lot 65 : les comptes équipe peuvent aussi activer les notifications (invitations de calendrier).
+  if(!u) return;
   state.notifError = ""; state.notifJustEnabled = false;
   // Si ce clic vient de la fenêtre automatique proposée à la connexion (voir maybeShowNotifPrompt
   // ci-dessous), on la referme systématiquement une fois la demande traitée — qu'elle ait abouti ou
@@ -2834,7 +2867,10 @@ function logFunnelEventDebounced(eventType, itemId, start, end){
 async function fetchAll(){
   // Lot 63 : liste des calendriers (sert aussi à afficher l'onglet Calendrier côté utilisateur).
   // Table absente (migration pas encore exécutée) : on ignore, rien ne casse.
-  const __calP = sb.from('calendars').select('*').then(r => { if(r && !r.error) state.calendars = r.data || []; else state.calendars = state.calendars || []; }, () => { state.calendars = state.calendars || []; });
+  const __calP = Promise.all([
+    sb.from('calendars').select('*').then(r => { if(r && !r.error) state.calendars = r.data || []; else state.calendars = state.calendars || []; }, () => { state.calendars = state.calendars || []; }),
+    sb.from('calendar_invites').select('id,event_id,calendar_id,status').then(r => { if(r && !r.error) state.calendarInvites = r.data || []; }, () => {}),
+  ]);
   const [profiles, items, bookings, tasks, completions, contracts, groups, rewards, redemptions, ownerContracts, platformDocs, rankConfig, messages, financeSales, financeCharges, financeSettings, crmCompanies, crmActivities, crmTasks, bookingDateLabels, invoices, crmTaskNotes, funnelEvents, channels, channelMembers, channelMessages, itemUnitsRes, ownerPayoutsRes, bookingOpsRes, bookingClosuresRes] = await Promise.all([
     sb.from('profiles').select('*'),
     sb.from('items').select('*').order('sort_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: true }),
@@ -2965,6 +3001,14 @@ async function boot(){
   }
 
   state.loading = false;
+  // Lot 65 : arrivée par le lien de réinitialisation — session ouverte => choix du nouveau mot de passe ;
+  // lien expiré ou déjà utilisé => retour sur « Mot de passe oublié » avec un message clair.
+  if(OV_RECOVERY_IN_URL && state.session) state.recovery = true;
+  if((OV_RECOVERY_EXPIRED || OV_RECOVERY_IN_URL) && !state.session){
+    state.authTab = 'login'; state.authMode = 'forgot';
+    state.authError = tx("Ce lien de réinitialisation a expiré ou a déjà été utilisé. Demandez-en un nouveau ci-dessous.", 'This reset link has expired or was already used. Request a new one below.');
+  }
+  if(OV_RECOVERY_IN_URL || OV_RECOVERY_EXPIRED){ try { history.replaceState(null, '', location.pathname); } catch(e){} }
   state.view = state.session?.isMaster ? "dashboard" : "accueil";
   // Ouverture depuis une notification push (sw.js ouvre index.html?n=<onglet> quand aucune fenêtre
   // n'était déjà ouverte) : on route directement vers l'onglet visé. render() revalide de toute
@@ -2972,7 +3016,7 @@ async function boot(){
   // paramètre invalide ou absent ne casse rien — il retombe simplement sur la vue par défaut.
   try{
     const requestedView = new URLSearchParams(location.search).get('n');
-    if(requestedView && state.session && !state.session.isMaster) state.view = requestedView;
+    if(requestedView && state.session && (!state.session.isMaster || requestedView === 'agenda')) state.view = requestedView;
     if(requestedView) history.replaceState(null, '', location.pathname);
   }catch(e){}
   maybeShowPaymentReminder();
@@ -2988,6 +3032,7 @@ async function boot(){
 }
 
 sb.auth.onAuthStateChange((event, session) => {
+  if(event === 'PASSWORD_RECOVERY'){ state.recovery = true; if(bootDone) render(); }
   if(!bootDone) return;
   if(event === 'SIGNED_IN' && session?.user?.email && (!state.session || state.session.isMaster === false)){
     (async () => {
@@ -5281,6 +5326,22 @@ async function resetMemberDocValidation(kind, username){
   render();
 }
 window.resetMemberDocValidation = resetMemberDocValidation;
+// Lot 64 : plusieurs comptes admin (ex. Lamar et Hadrien, chacun avec son propre e-mail).
+// Un admin peut donner / retirer l'accès admin à un autre compte, jamais au sien.
+async function toggleMasterAccess(username){
+  const p = state.profiles.find(x => x.username === username);
+  if(!p || username === state.session?.username) return;
+  const give = !p.is_master;
+  const msg = give
+    ? `Donner l'accès ADMIN à ${clientDisplayName(p)} (${username}) ?\n\nCe compte aura exactement les mêmes droits que toi : réservations, finances, contrats, utilisateurs, documents, calendriers… À ne faire que pour un membre de l'équipe.`
+    : `Retirer l'accès admin à ${clientDisplayName(p)} (${username}) ?\n\nIl redeviendra un compte client classique.`;
+  if(!confirm(msg)) return;
+  const { data, error } = await sb.from('profiles').update({ is_master: give }).eq('username', username).select().single();
+  if(error){ alert("Erreur : " + error.message); return; }
+  Object.assign(p, data);
+  render();
+}
+window.toggleMasterAccess = toggleMasterAccess;
 async function saveClientRating(username, rating){
   const { data, error } = await sb.from('profiles').update({ master_rating: rating }).eq('username', username).select().single();
   if(error){ alert("Erreur : " + error.message); return; }
@@ -6073,6 +6134,69 @@ function passwordFieldHtml(id, name, label, opts){
       </div>
     </div>`;
 }
+/* ---------- Lot 65 : mot de passe oublié / nouveau mot de passe ---------- */
+function forgotFormHtml(){
+  const pre = (document.getElementById('login-email') && document.getElementById('login-email').value) || state.lastRegisterEmail || '';
+  return `
+    <div style="font-size:13.5px;color:var(--text-dim);line-height:1.55;margin:-2px 0 12px;">${esc(tx("Saisissez l'adresse e-mail de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe.", 'Enter your account e-mail: we will send you a link to choose a new password.'))}</div>
+    <form onsubmit="return ovForgotSubmit(event)">
+      <div class="field"><label>${esc(t('gate.field.email'))}</label><input id="forgot-email" name="email" type="email" required autocomplete="username" value="${esc(pre)}"></div>
+      <button class="btn btn-primary" type="submit" ${state.forgotSending ? 'disabled' : ''}>${esc(state.forgotSending ? tx('Envoi…', 'Sending…') : tx('Recevoir le lien de réinitialisation', 'Send me the reset link'))}</button>
+    </form>
+    <div class="admin-link-wrap"><button onclick="ovForgotClose()">← ${esc(tx('Retour à la connexion', 'Back to sign in'))}</button></div>`;
+}
+function renderRecoveryGate(){
+  return `
+  <div class="gate">
+    <div class="gate-card">
+      <div class="gate-brand">
+        <img src="${LOGO}" alt="Owls Vision">
+        <div class="brand-name">OWLS<span>VISION</span></div>
+        <div class="brand-tag">${esc(tx('NOUVEAU MOT DE PASSE', 'NEW PASSWORD'))}</div>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-dim);line-height:1.55;margin-bottom:12px;">${esc(tx('Choisissez votre nouveau mot de passe (8 caractères minimum).', 'Choose your new password (at least 8 characters).'))}</div>
+      ${state.authError ? `<div class="msg msg-error">${esc(state.authError)}</div>` : ''}
+      <form onsubmit="return ovRecoverySubmit(event)">
+        ${passwordFieldHtml('rec-pwd1', 'password', tx('Nouveau mot de passe', 'New password'), { autocomplete: 'new-password', minlength: 8 })}
+        ${passwordFieldHtml('rec-pwd2', 'password2', tx('Confirmer le mot de passe', 'Confirm password'), { autocomplete: 'new-password', minlength: 8 })}
+        <button class="btn btn-primary" type="submit" ${state.recoverySaving ? 'disabled' : ''}>${esc(state.recoverySaving ? tx('Enregistrement…', 'Saving…') : tx('Enregistrer et me connecter', 'Save and sign in'))}</button>
+      </form>
+    </div>
+  </div>`;
+}
+window.ovForgotOpen = () => { state.authTab = 'login'; state.authMode = 'forgot'; state.authError = ''; state.authNotice = ''; render(); };
+window.ovForgotClose = () => { state.authMode = ''; state.authError = ''; render(); };
+window.ovForgotSubmit = async (e) => {
+  e.preventDefault();
+  const email = String(e.target.email.value || '').trim().toLowerCase();
+  if(!email) return false;
+  state.forgotSending = true; state.authError = ''; render();
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  state.forgotSending = false;
+  if(error && !/not found|user/i.test(error.message || '')){
+    state.authError = /rate|seconds|too many/i.test(error.message || '')
+      ? tx('Trop de demandes rapprochées : patientez une minute avant de redemander un lien.', 'Too many requests: wait a minute before asking for a new link.')
+      : t('common.error_prefix', { msg: error.message });
+    render(); return false;
+  }
+  // Même message que le compte existe ou non (on ne révèle pas quelles adresses sont inscrites).
+  state.authMode = ''; state.lastRegisterEmail = email;
+  state.authNotice = tx(`Si un compte existe pour ${email}, un e-mail avec un lien de réinitialisation vient de partir. Pensez à regarder dans les spams.`, `If an account exists for ${email}, an e-mail with a reset link is on its way. Check your spam folder too.`);
+  render(); return false;
+};
+window.ovRecoverySubmit = async (e) => {
+  e.preventDefault();
+  const p1 = e.target.password.value, p2 = e.target.password2.value;
+  if(p1.length < 8){ state.authError = tx('Le mot de passe doit faire au moins 8 caractères.', 'Password must be at least 8 characters.'); render(); return false; }
+  if(p1 !== p2){ state.authError = tx('Les deux mots de passe ne sont pas identiques.', 'The two passwords do not match.'); render(); return false; }
+  state.recoverySaving = true; state.authError = ''; render();
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  state.recoverySaving = false;
+  if(error){ state.authError = /same|different/i.test(error.message || '') ? tx("Le nouveau mot de passe doit être différent de l'ancien.", 'The new password must differ from the old one.') : t('common.error_prefix', { msg: error.message }); render(); return false; }
+  state.recovery = false; state.authError = '';
+  render();
+  return false;
+};
 /* ---------- Gate (login/register) ---------- */
 function renderGate(){
   if(state.showAdminLogin){
@@ -6090,6 +6214,7 @@ function renderGate(){
           ${passwordFieldHtml('admin-pwd', 'password', 'Mot de passe')}
           <button class="btn btn-primary" type="submit">Se connecter</button>
         </form>
+        <div class="admin-link-wrap"><button onclick="toggleAdminLogin(); ovForgotOpen();">Mot de passe oublié ?</button></div>
         <div class="admin-link-wrap"><button onclick="toggleAdminLogin()">← Retour à l'espace client</button></div>
       </div>
     </div>`;
@@ -6110,13 +6235,14 @@ function renderGate(){
       </div>
       ${state.authError ? `<div class="msg msg-error">${esc(state.authError)}</div>` : ''}
       ${state.authNotice ? `<div class="msg msg-ok">${esc(state.authNotice)}</div>` : ''}
-      ${isLogin ? `
+      ${isLogin && state.authMode === 'forgot' ? forgotFormHtml() : isLogin ? `
         <form onsubmit="return handleClientLogin(event)">
           <div class="field"><label>${esc(t('gate.field.email'))}</label><input id="login-email" name="email" type="email" required autocomplete="username" value="${esc(state.lastRegisterEmail||'')}"></div>
           ${passwordFieldHtml('login-pwd', 'password', t('gate.field.password'))}
           <button class="btn btn-primary" type="submit">${esc(t('gate.btn.login'))}</button>
         </form>
-        <div class="admin-link-wrap"><button onclick="handleResendConfirmation()">${esc(t('gate.resend'))}</button></div>
+        <div class="admin-link-wrap"><button onclick="ovForgotOpen()">${esc(tx('Mot de passe oublié ?', 'Forgot your password?'))}</button></div>
+        <div class="admin-link-wrap" style="margin-top:2px;"><button onclick="handleResendConfirmation()">${esc(t('gate.resend'))}</button></div>
       ` : `
         ${registerFormHtml()}
         <div style="font-size:11.5px;color:var(--text-faint);margin-top:10px;text-align:center;">${esc(t('gate.register.notice'))}</div>
@@ -6198,7 +6324,7 @@ function masterNavDef(){
   return [
     { id: "dashboard", label: "Tableau de bord", shortLabel: "Tableau" },
     // Lot 63 : calendrier de l'équipe (Lamar, Le H et les utilisateurs ajoutés).
-    { id: "agenda", label: "Calendrier", shortLabel: "Agenda", icon: "agenda" },
+    { id: "agenda", label: "Calendrier", shortLabel: "Agenda", icon: "agenda", badge: () => calPendingInvitesCount() },
     // Les DEUX systèmes de contrat (location vs propriétaire) sont volontairement regroupés et
     // nommés en miroir ("Contrats de location" / "Contrats propriétaire") juste après
     // "Réservations", pour qu'on ne les confonde plus : l'un gère le client qui loue, l'autre le
@@ -6283,7 +6409,7 @@ function clientNavDef(){
   // pour un compte qui n'est pas marqué Propriétaire par le master.
   if(u && u.is_owner && !u.is_master) items.push({ id: "mon-parc", label: "Mon parc", shortLabel: "Parc" });
   // Lot 63 : onglet Calendrier visible uniquement si l'équipe a lié un calendrier à ce compte.
-  if(u && !u.is_master && (state.calendars || []).some(c => (c.owner_username || '').toLowerCase() === u.username.toLowerCase())) items.push({ id: "agenda", label: tx('Calendrier', 'Calendar'), shortLabel: tx('Agenda', 'Calendar'), icon: "agenda" });
+  if(u && !u.is_master && (state.calendars || []).some(c => (c.owner_username || '').toLowerCase() === u.username.toLowerCase())) items.push({ id: "agenda", label: tx('Calendrier', 'Calendar'), shortLabel: tx('Agenda', 'Calendar'), icon: "agenda", badge: () => calPendingInvitesCount() });
   items.push({ id: "profil", label: t('nav.profil'), shortLabel: t('nav.profil.short') });
   return items;
 }
@@ -6349,6 +6475,14 @@ function navItemHtml(item, u, isMaster){
       </div>`;
   }
   return `<button type="button"${dragAttrs} class="${state.view===item.id?'active':''}" onclick="goto('${item.id}')" ondragover="navDragOver(event)" ondragleave="navDragLeave(event)" ondrop="navDrop(event,'${item.id}')">${iconFor(item.icon || item.id)}<span>${esc(item.label)}</span>${badgeHtml}</button>`;
+}
+// Lot 64 : invitations de calendrier en attente pour MES calendriers (lié à mon e-mail ; pour un compte
+// équipe, aussi les calendriers sans compte qu'il gère) — pastille de l'onglet Calendrier.
+function calPendingInvitesCount(){
+  const u = currentProfile(); if(!u) return 0;
+  const me = u.username.toLowerCase();
+  const mine = new Set((state.calendars || []).filter(c => (c.owner_username || '').toLowerCase() === me || (u.is_master && !c.owner_username)).map(c => c.id));
+  return (state.calendarInvites || []).filter(i => i.status === 'pending' && mine.has(i.calendar_id)).length;
 }
 function renderSidebar(){
   const u = currentProfile();
@@ -12250,6 +12384,7 @@ function renderModal(){
         <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openConversationFromList('${esc(p.username)}')">Envoyer un message</button>
         <button class="btn btn-ghost btn-sm" onclick="openAddXpModal('${esc(p.username)}')">Ajouter XP</button>
         <button class="btn btn-ghost btn-sm" onclick="resetUserToLevel1('${esc(p.username)}')">Reset XP</button>
+        ${p.username !== state.session?.username ? `<button class="btn ${p.is_master ? 'btn-danger' : 'btn-ghost'} btn-sm" onclick="toggleMasterAccess('${esc(p.username)}')">${p.is_master ? "Retirer l'accès admin" : "Donner l'accès admin"}</button>` : ''}
       </div>
       <div class="row">
         <div class="field"><label>Date de naissance</label><div class="static-val">${fmtDate(p.date_naissance)}</div></div>
@@ -13658,7 +13793,7 @@ window.ovCal = (function(){
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 
   let root = null, loaded = false, loading = false, setupError = '', chan = null;
-  let cals = [], events = new Map();
+  let cals = [], events = new Map(), invites = new Map(), invitesReady = true;
   let view = lsGet('ovcal-view', innerWidth < 900 ? 'day' : 'week');
   if(innerWidth < 900 && view !== 'day' && view !== 'month') view = 'day';
   let cursor = dayStart(new Date());
@@ -13670,6 +13805,18 @@ window.ovCal = (function(){
   const isMaster = () => !!(me() && me().is_master);
   const myCals = () => isMaster() ? cals : cals.filter(c => (c.owner_username || '').toLowerCase() === (me()?.username || '').toLowerCase());
   const calOf = id => cals.find(c => c.id === id) || { id, name: '?', color: '#888' };
+  // Lot 64 : invitations. « Mes » calendriers pour les réponses : ceux liés à mon e-mail (pour un
+  // compte équipe, plus ceux qui ne sont liés à aucun compte, qu'il gère).
+  const myInviteCals = () => { const u = (me()?.username || '').toLowerCase(); return cals.filter(c => (c.owner_username || '').toLowerCase() === u || (isMaster() && !c.owner_username)); };
+  const canEditEv = ev => !!ev && (isMaster() || myCals().some(c => c.id === ev.calendar_id));
+  const ST_LABEL = { pending: 'En attente', accepted: 'Accepté', tentative: 'Provisoire', declined: 'Refusé' };
+  const ST_ICON = { pending: '…', accepted: '✓', tentative: '?', declined: '✕' };
+  function syncInviteState(){
+    const before = typeof calPendingInvitesCount === 'function' ? calPendingInvitesCount() : 0;
+    state.calendarInvites = [...invites.values()].map(i => ({ id: i.id, event_id: i.event_id, calendar_id: i.calendar_id, status: i.status }));
+    const after = typeof calPendingInvitesCount === 'function' ? calPendingInvitesCount() : 0;
+    if(before !== after && typeof render === 'function' && !(root && root.querySelector('#oc-dlg.show'))) render();
+  }
   const q = sel => root.querySelector(sel);
   const E = id => root.querySelector('#oc-' + id);
 
@@ -13679,10 +13826,13 @@ window.ovCal = (function(){
   async function load(){
     if(loading) return; loading = true;
     try{
-      const [c, e] = await Promise.all([
+      const [c, e, iv] = await Promise.all([
         sb.from('calendars').select('*').order('sort', { ascending: true }).order('created_at', { ascending: true }),
         sb.from('calendar_events').select('*'),
+        sb.from('calendar_invites').select('*'),
       ]);
+      invitesReady = !(iv && iv.error);
+      invites = new Map(((iv && !iv.error && iv.data) || []).map(r => [r.id, r]));
       if(c.error || e.error){
         const msg = (c.error || e.error).message || '';
         setupError = /relation|does not exist|schema cache/i.test(msg) ? "Le calendrier n'est pas encore activé : exécute migration_lot63_calendrier.sql dans Supabase > SQL Editor, puis recharge l'appli." : 'Erreur de chargement : ' + msg;
@@ -13690,6 +13840,7 @@ window.ovCal = (function(){
         setupError = '';
         cals = c.data || []; state.calendars = cals.map(x => ({ ...x }));
         events = new Map((e.data || []).map(r => [r.id, rowToEv(r)]));
+        syncInviteState();
       }
     } catch(err){ setupError = 'Erreur de chargement : ' + (err.message || err); }
     loaded = true; loading = false; draw();
@@ -13701,6 +13852,15 @@ window.ovCal = (function(){
           if(!drag) draw();
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendars' }, () => { reloadCals(); })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'calendar_invites' }, p => {
+          if(p.eventType === 'DELETE'){ if(p.old && p.old.id) invites.delete(p.old.id); }
+          else if(p.new && p.new.id){
+            invites.set(p.new.id, p.new);
+            // invitation reçue pour un événement pas encore chargé : on recharge pour l'obtenir
+            if(!events.has(p.new.event_id)) sb.from('calendar_events').select('*').eq('id', p.new.event_id).maybeSingle().then(r => { if(r && r.data){ events.set(r.data.id, rowToEv(r.data)); if(!drag) draw(); } });
+          }
+          syncInviteState(); if(!drag) draw();
+        })
         .subscribe();
     }
   }
@@ -13768,28 +13928,39 @@ window.ovCal = (function(){
   }
 
   /* ---------- occurrences ---------- */
+  function expand(ev, from, to, push){
+    const s0 = parse(ev.start), e0 = parse(ev.end), dur = e0 - s0, rep = ev.rep || 'none';
+    if(rep === 'none'){ if(s0 < to && e0 > from) push(s0, e0, null); return; }
+    const until = ev.until ? addDays(parse(ev.until), 1) : null, ex = new Set(ev.exdates || []);
+    let s = new Date(s0), n = 0;
+    while(s < to && n < 3000){
+      if(until && s >= until) break;
+      const ok = rep !== 'weekdays' || (s.getDay() !== 0 && s.getDay() !== 6);
+      const e = new Date(s.getTime() + dur);
+      if(ok && e > from && !ex.has(ymd(s))) push(new Date(s), e, ymd(s));
+      n++;
+      if(rep === 'daily' || rep === 'weekdays') s = addDays(s, 1);
+      else if(rep === 'weekly') s = addDays(s, 7);
+      else if(rep === 'monthly') s = new Date(s0.getFullYear(), s0.getMonth() + n, s0.getDate(), s0.getHours(), s0.getMinutes());
+      else break;
+    }
+  }
+  // Chaque occurrence porte le calendrier où elle s'affiche (cal) : celui de l'organisateur, ou celui
+  // de l'invité (inv) pour une invitation reçue. Les invitations refusées ne s'affichent pas.
   function occurrences(from, to){
     const out = [], visible = new Set(myCals().filter(c => !hidden.has(c.id)).map(c => c.id));
     for(const ev of events.values()){
       if(!visible.has(ev.calendar_id)) continue;
-      const s0 = parse(ev.start), e0 = parse(ev.end), dur = e0 - s0, rep = ev.rep || 'none';
-      if(rep === 'none'){ if(s0 < to && e0 > from) out.push({ ev, s: s0, e: e0 }); continue; }
-      const until = ev.until ? addDays(parse(ev.until), 1) : null, ex = new Set(ev.exdates || []);
-      let s = new Date(s0), n = 0;
-      while(s < to && n < 3000){
-        if(until && s >= until) break;
-        const ok = rep !== 'weekdays' || (s.getDay() !== 0 && s.getDay() !== 6);
-        const e = new Date(s.getTime() + dur);
-        if(ok && e > from && !ex.has(ymd(s))) out.push({ ev, s: new Date(s), e, occ: ymd(s) });
-        n++;
-        if(rep === 'daily' || rep === 'weekdays') s = addDays(s, 1);
-        else if(rep === 'weekly') s = addDays(s, 7);
-        else if(rep === 'monthly') s = new Date(s0.getFullYear(), s0.getMonth() + n, s0.getDate(), s0.getHours(), s0.getMinutes());
-        else break;
-      }
+      expand(ev, from, to, (s, e, occ) => out.push({ ev, s, e, occ, cal: ev.calendar_id }));
+    }
+    for(const inv of invites.values()){
+      if(inv.status === 'declined' || !visible.has(inv.calendar_id)) continue;
+      const ev = events.get(inv.event_id); if(!ev) continue;
+      expand(ev, from, to, (s, e, occ) => out.push({ ev, s, e, occ, cal: inv.calendar_id, inv }));
     }
     return out.sort((a, b) => a.s - b.s);
   }
+  const attendeesOf = evId => [...invites.values()].filter(i => i.event_id === evId);
 
   /* ---------- squelette (créé une fois, persistant) ---------- */
   function build(){
@@ -13811,6 +13982,7 @@ window.ovCal = (function(){
         <aside class="oc-side" id="oc-side">
           <div class="oc-mhead"><button id="oc-mprev" aria-label="Mois précédent">‹</button><span id="oc-mtitle"></span><button id="oc-mnext" aria-label="Mois suivant">›</button></div>
           <div class="oc-mini" id="oc-mini"></div>
+          <div id="oc-invwrap"><div class="oc-h4">Invitations reçues</div><div id="oc-invs"></div></div>
           <div class="oc-h4">Mes calendriers</div>
           <div id="oc-cals"></div>
           <div class="oc-add" id="oc-addwrap">
@@ -13818,6 +13990,7 @@ window.ovCal = (function(){
             <input id="oc-addq" type="search" placeholder="Rechercher un utilisateur…" autocomplete="off">
             <div class="oc-addres" id="oc-addres"></div>
           </div>
+          <div id="oc-notif"></div>
           <div class="oc-hint">Glissez sur la grille pour créer un événement, ou double-cliquez sur un créneau. Faites glisser un événement pour le déplacer, tirez son bord bas pour l'allonger.</div>
         </aside>
         <section class="oc-cal" id="oc-cal"></section>
@@ -13837,6 +14010,13 @@ window.ovCal = (function(){
             <label id="oc-l-until">Répéter jusqu'au (facultatif)<input type="date" id="oc-f-until"></label>
             <label>Lieu<input id="oc-f-loc" placeholder="Ajouter un lieu" maxlength="200"></label>
             <label>Notes<textarea id="oc-f-notes" placeholder="Détails, client, matériel…"></textarea></label>
+            <div id="oc-att-wrap">
+              <div class="oc-lab">Participants</div>
+              <div id="oc-att" class="oc-att"></div>
+              <div class="oc-attadd"><input id="oc-attq" type="search" placeholder="Inviter une personne…" autocomplete="off"><div id="oc-attres" class="oc-addres"></div></div>
+              <div class="oc-note" style="display:block">Les invités voient ce créneau dans leur calendrier et peuvent accepter, répondre provisoirement ou refuser.</div>
+            </div>
+            <div id="oc-org" class="oc-org"></div>
             <div id="oc-f-recnote" class="oc-note">Événement récurrent : les modifications s'appliquent à toute la série. « Supprimer cette occurrence » ne retire que ce jour-là.</div>
           </form>
           <div class="oc-foot">
@@ -13871,7 +14051,7 @@ window.ovCal = (function(){
     E('addwrap').style.display = isMaster() ? '' : 'none';
     const days = visibleDays();
     E('range').textContent = rangeLabel(days);
-    drawMini(days); drawCals();
+    drawMini(days); drawCals(); drawInvites(); drawNotif();
     const cal = E('cal');
     cal.classList.toggle('m', view === 'month');
     if(setupError){ cal.innerHTML = `<div class="oc-setup">${esc(setupError)}</div>`; return; }
@@ -13889,7 +14069,7 @@ window.ovCal = (function(){
       days.map(d => `<div class="oc-dayh${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}"><div class="dn">${DN[d.getDay()]}</div><div class="dd">${d.getDate()}</div></div>`).join('') + `</div>`;
     h += `<div class="oc-allday" style="grid-template-columns:${cols}"><div class="lab">Journée</div>` + days.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
-      return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip" style="--c:${esc(calOf(o.ev.calendar_id).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}">${esc(o.ev.title)}</button>`).join('')}</div>`;
+      return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}</button>`).join('')}</div>`;
     }).join('') + `</div>`;
     h += `<div class="oc-scroller"><div class="oc-grid" style="grid-template-columns:${cols};height:${24 * HOUR}px"><div class="oc-gutter">` +
       Array.from({ length: 23 }, (_, i) => `<div style="top:${(i + 1) * HOUR}px">${i + 1}:00</div>`).join('') + `</div>`;
@@ -13900,10 +14080,11 @@ window.ovCal = (function(){
       layout(segs);
       let c = `<div class="oc-col${d.getDay() === 0 || d.getDay() === 6 ? ' wk' : ''}" data-day="${ymd(d)}" style="background-size:100% ${HOUR}px,100% ${HOUR / 2}px">`;
       c += segs.map(sg => {
-        const o = sg.o, cal = calOf(o.ev.calendar_id);
+        const o = sg.o, cal = calOf(o.cal), att = o.inv ? [] : attendeesOf(o.ev.id);
         const top = sg.a * PXM, ht = Math.max(18, (sg.b - sg.a) * PXM - 2), w = 100 / sg.n, left = sg.i * w;
-        return `<div class="oc-ev" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}">
-          <b>${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}<div class="rz"></div></div>`;
+        const ro = o.inv || !canEditEv(o.ev);
+        return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
+          <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}<div class="rz"></div></div>`;
       }).join('');
       if(sameDay(d, today)) c += `<div class="oc-now" style="top:${(today.getHours() * 60 + today.getMinutes()) * PXM}px"></div>`;
       return c + `</div>`;
@@ -13937,7 +14118,7 @@ window.ovCal = (function(){
       const ds = dayStart(d), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
       return `<div class="oc-mcell${d.getMonth() !== cursor.getMonth() ? ' out' : ''}${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}">
         <button class="num" data-goto="${ymd(d)}">${d.getDate()}</button>
-        ${items.slice(0, 3).map(o => `<button class="oc-chip" style="--c:${esc(calOf(o.ev.calendar_id).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}">${o.ev.allDay ? '' : fmtH(o.s) + ' '}${esc(o.ev.title)}</button>`).join('')}
+        ${items.slice(0, 3).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.ev.allDay ? '' : fmtH(o.s) + ' '}${esc(o.ev.title)}</button>`).join('')}
         ${items.length > 3 ? `<button class="more" data-goto="${ymd(d)}">+${items.length - 3} autre${items.length - 3 > 1 ? 's' : ''}</button>` : ''}</div>`;
     }).join('') + `</div>`;
     E('cal').innerHTML = h;
@@ -13961,6 +14142,41 @@ window.ovCal = (function(){
     </div>`).join('') || `<div class="oc-hint" style="margin:0">Aucun calendrier.</div>`;
   }
 
+  function drawInvites(){
+    const mine = new Set(myInviteCals().map(c => c.id));
+    const list = [...invites.values()].filter(i => i.status === 'pending' && mine.has(i.calendar_id) && events.has(i.event_id))
+      .sort((a, b) => events.get(a.event_id).start.localeCompare(events.get(b.event_id).start));
+    E('invwrap').style.display = list.length ? '' : 'none';
+    E('invs').innerHTML = list.map(i => {
+      const ev = events.get(i.event_id), s = parse(ev.start);
+      return `<div class="oc-inv"><button type="button" class="oc-inv-t" data-open-inv="${esc(i.id)}"><b>${esc(ev.title)}</b><small>${DN[s.getDay()]} ${s.getDate()} ${MN[s.getMonth()].slice(0, 4)}.${ev.allDay ? '' : ' · ' + fmtH(s)} · de ${esc(calOf(ev.calendar_id).name)}${mine.size > 1 ? ' → ' + esc(calOf(i.calendar_id).name) : ''}</small></button>
+        <div class="oc-inv-a"><button type="button" data-resp="accepted" data-inv="${esc(i.id)}" title="Accepter">✓</button><button type="button" data-resp="tentative" data-inv="${esc(i.id)}" title="Provisoire">?</button><button type="button" data-resp="declined" data-inv="${esc(i.id)}" title="Refuser">✕</button></div></div>`;
+    }).join('');
+  }
+  // Lot 65 : activer les notifications push (invitations) depuis le calendrier, y compris pour un
+  // compte équipe (qui n'a pas de page Profil). Réutilise enableNotifications() de l'appli.
+  function drawNotif(){
+    const el = E('notif'); if(!el) return;
+    const sup = typeof pushSupported === 'function' && pushSupported();
+    if(!sup){ el.innerHTML = ''; return; }
+    const ios = typeof isIOS === 'function' && isIOS() && typeof isStandaloneDisplay === 'function' && !isStandaloneDisplay();
+    const perm = typeof Notification !== 'undefined' ? Notification.permission : 'default';
+    if(perm === 'granted' && lsGet('ovcal-push-ok-' + (me()?.username || ''), false)){
+      el.innerHTML = `<div class="oc-notif ok">✓ Notifications activées sur cet appareil : vous êtes prévenu de chaque invitation.</div>`; return;
+    }
+    if(perm === 'denied'){ el.innerHTML = `<div class="oc-notif"><b>Notifications bloquées</b><small>Autorisez-les dans les réglages de votre navigateur ou de votre téléphone pour être prévenu des invitations.</small></div>`; return; }
+    el.innerHTML = `<div class="oc-notif"><b>Être prévenu des invitations</b><small>${ios ? "Sur iPhone : ajoutez d'abord l'appli à l'écran d'accueil (Partager › Sur l'écran d'accueil), puis ouvrez-la depuis l'icône." : 'Une notification sur ce téléphone ou cet ordinateur à chaque invitation reçue et à chaque réponse.'}</small>${ios ? '' : '<button class="oc-btn oc-pri" type="button" data-notif-on>Activer les notifications</button>'}</div>`;
+  }
+  async function respond(invId, status){
+    const inv = invites.get(invId); if(!inv) return;
+    const prev = inv.status;
+    inv.status = status; syncInviteState(); draw();
+    const { data, error } = await sb.rpc('respond_calendar_invite', { p_invite: invId, p_status: status });
+    if(error){ inv.status = prev; syncInviteState(); draw(); toast('Réponse non envoyée : ' + error.message, false); return; }
+    if(data && data.id) invites.set(data.id, data);
+    toast(status === 'accepted' ? 'Invitation acceptée' : status === 'tentative' ? 'Réponse provisoire envoyée' : 'Invitation refusée', false);
+  }
+
   /* ---------- navigation ---------- */
   function shift(dir){
     if(view === 'month') cursor = new Date(cursor.getFullYear(), cursor.getMonth() + dir, 1);
@@ -13980,16 +14196,22 @@ window.ovCal = (function(){
   const F = id => E('f-' + id);
   function syncAllDay(){ const a = F('allday').checked; E('l-st').style.display = a ? 'none' : ''; E('l-et').style.display = a ? 'none' : ''; }
   function syncRep(){ E('l-until').style.display = F('rep').value === 'none' ? 'none' : ''; }
-  function openEditor(id, preset, occ){
+  function openEditor(id, preset, occ, invId){
     const list = myCals();
     if(!list.length){ toast('Aucun calendrier disponible.', false); return; }
     const ev = id ? events.get(id) : null;
-    editing = { id: ev ? ev.id : null, occ: occ || null };
+    const inv = invId ? invites.get(invId) : null;
+    const ro = !!(ev && (inv || !canEditEv(ev)));
+    editing = { id: ev ? ev.id : null, occ: occ || null, ro, inv: inv ? inv.id : null,
+      att: ev && !ro ? attendeesOf(ev.id).map(i => ({ calendar_id: i.calendar_id, status: i.status, invite_id: i.id })) : [], removed: [] };
     E('dlgt').textContent = ev ? "Modifier l'événement" : 'Nouvel événement';
     const s = ev ? parse(ev.start) : preset.start, en = ev ? parse(ev.end) : preset.end;
-    F('cal').innerHTML = list.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    const opts = ev && ro ? [calOf(ev.calendar_id)] : list;
+    F('cal').innerHTML = opts.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
     const visibleFirst = list.find(c => !hidden.has(c.id)) || list[0];
-    F('cal').value = ev ? ev.calendar_id : (lsGet('ovcal-lastcal', null) && list.some(c => c.id === lsGet('ovcal-lastcal', null)) ? lsGet('ovcal-lastcal', null) : visibleFirst.id);
+    const mineLinked = list.find(c => (c.owner_username || '').toLowerCase() === (me()?.username || '').toLowerCase());
+    const last = lsGet('ovcal-lastcal', null);
+    F('cal').value = ev ? ev.calendar_id : (last && list.some(c => c.id === last) ? last : (mineLinked || visibleFirst).id);
     F('title').value = ev ? ev.title : '';
     F('allday').checked = ev ? !!ev.allDay : !!(preset && preset.allDay);
     F('sd').value = ymd(s); F('st').value = hm(s);
@@ -14004,11 +14226,53 @@ window.ovCal = (function(){
     E('fdel').textContent = rec ? 'Supprimer la série' : 'Supprimer';
     E('fdelocc').style.display = rec && occ ? '' : 'none';
     E('f-recnote').style.display = rec ? '' : 'none';
+    // invité : lecture seule + réponse ; organisateur : liste des participants
+    root.querySelectorAll('#oc-form input, #oc-form select, #oc-form textarea').forEach(el => { if(el.id !== 'oc-attq') el.disabled = ro; });
+    E('fsave').style.display = ro ? 'none' : '';
+    if(ro){ E('fdel').style.display = 'none'; E('fdelocc').style.display = 'none'; E('f-recnote').style.display = 'none'; }
+    E('att-wrap').style.display = ro || !invitesReady ? 'none' : '';
+    E('attq').value = ''; E('attres').innerHTML = '';
+    E('dlgt').textContent = ro ? (inv ? 'Invitation' : 'Événement') : E('dlgt').textContent;
+    drawOrg(ev, inv, ro);
+    drawAtt();
     syncAllDay(); syncRep();
     E('dlg').classList.add('show');
-    setTimeout(() => F('title').focus(), 30);
+    if(!ro) setTimeout(() => F('title').focus(), 30);
   }
   function closeEditor(){ E('dlg').classList.remove('show'); editing = null; }
+  function drawOrg(ev, inv, ro){
+    const box = E('org');
+    if(!ev || !ro){ box.innerHTML = ''; box.style.display = 'none'; return; }
+    box.style.display = '';
+    const att = attendeesOf(ev.id);
+    const who = att.map(a => `<span class="oc-pill st-${a.status}">${ST_ICON[a.status]} ${esc(calOf(a.calendar_id).name)}</span>`).join('');
+    box.innerHTML = `<div><b>Organisé par ${esc(calOf(ev.calendar_id).name)}</b>${inv ? ` · invité : ${esc(calOf(inv.calendar_id).name)}` : ''}</div>
+      ${who ? `<div class="oc-pills">${who}</div>` : ''}
+      ${inv ? `<div class="oc-resp">${['accepted', 'tentative', 'declined'].map(st => `<button type="button" class="oc-btn${inv.status === st ? ' on' : ''}" data-resp="${st}" data-inv="${esc(inv.id)}">${ST_ICON[st]} ${st === 'accepted' ? 'Accepter' : st === 'tentative' ? 'Provisoire' : 'Refuser'}</button>`).join('')}</div>
+      <div class="oc-note" style="display:block">Votre réponse : <b>${ST_LABEL[inv.status]}</b></div>` : ''}`;
+  }
+  function drawAtt(){
+    if(!editing) return;
+    E('att').innerHTML = editing.att.length ? editing.att.map((a, i) => `<span class="oc-pill st-${a.status}" title="${ST_LABEL[a.status]}">${ST_ICON[a.status]} ${esc(calOf(a.calendar_id).name)} <button type="button" data-att-rm="${i}" aria-label="Retirer">×</button></span>`).join('') : '<span class="oc-note" style="display:inline">Aucun participant.</span>';
+  }
+  async function syncInvites(ev, timeChanged, ed){
+    const ops = [];
+    for(const id of ed.removed){ invites.delete(id); ops.push(sb.from('calendar_invites').delete().eq('id', id)); }
+    for(const a of ed.att){
+      if(a.calendar_id === ev.calendar_id) continue;
+      if(!a.invite_id){
+        const row = { id: uuid(), event_id: ev.id, calendar_id: a.calendar_id, status: 'pending' };
+        invites.set(row.id, row); ops.push(sb.from('calendar_invites').insert(row));
+      } else if(timeChanged && a.status !== 'pending' && a.status !== 'declined'){
+        const iv = invites.get(a.invite_id); if(iv) iv.status = 'pending';
+        ops.push(sb.from('calendar_invites').update({ status: 'pending', responded_at: null }).eq('id', a.invite_id));
+      }
+    }
+    syncInviteState(); draw();
+    const res = await Promise.all(ops);
+    const err = res.find(r => r && r.error);
+    if(err) toast('Invitations : ' + err.error.message, false);
+  }
   function saveEditor(){
     const title = F('title').value.trim();
     if(!title){ F('title').focus(); F('title').placeholder = 'Un titre est nécessaire'; return; }
@@ -14020,8 +14284,11 @@ window.ovCal = (function(){
     const old = editing.id ? events.get(editing.id) : null;
     const ev = { ...(old ? structuredClone(old) : { exdates: [] }), id: editing.id || uuid(), calendar_id: F('cal').value, title, allDay: all, start: toLocal(s), end: toLocal(en), rep: F('rep').value, until: F('rep').value === 'none' ? '' : F('until').value, loc: F('loc').value.trim(), notes: F('notes').value.trim() };
     lsSet('ovcal-lastcal', ev.calendar_id);
-    closeEditor(); putEv(ev);
-    toast(old ? 'Événement mis à jour' : 'Événement créé', true);
+    const timeChanged = !!old && (old.start !== ev.start || old.end !== ev.end || old.rep !== ev.rep);
+    const ed = editing; const nInv = ed.att.filter(a => !a.invite_id && a.calendar_id !== ev.calendar_id).length;
+    closeEditor();
+    putEv(ev).then(() => { if(invitesReady && (ed.att.length || ed.removed.length)) syncInvites(ev, timeChanged, ed); });
+    toast(nInv ? `${old ? 'Événement mis à jour' : 'Événement créé'} · ${nInv} invitation${nInv > 1 ? 's' : ''} envoyée${nInv > 1 ? 's' : ''}` : (old ? 'Événement mis à jour' : 'Événement créé'), !nInv);
   }
 
   /* ---------- liaisons (une seule fois, sur le nœud persistant) ---------- */
@@ -14065,6 +14332,21 @@ window.ovCal = (function(){
     F('st').addEventListener('change', () => {
       if(F('sd').value === F('ed').value && F('et').value <= F('st').value){ const t = parse(F('sd').value + 'T' + F('st').value), n = addMin(t, 60); F('et').value = hm(n); if(!sameDay(n, t)) F('ed').value = ymd(n); }
     });
+    on('attq', 'input', () => {
+      const v = E('attq').value.trim().toLowerCase(), r = E('attres');
+      if(!v || !editing){ r.innerHTML = ''; return; }
+      const org = F('cal').value, taken = new Set(editing.att.map(a => a.calendar_id));
+      const hits = cals.filter(c => c.id !== org && !taken.has(c.id) && (c.name + ' ' + (c.owner_username || '')).toLowerCase().includes(v)).slice(0, 8);
+      r.innerHTML = hits.length ? hits.map(c => `<button type="button" data-att-add="${esc(c.id)}"><b>${esc(c.name)}</b><small>${esc(c.owner_username || 'calendrier sans compte')}</small></button>`).join('') : '<div class="oc-nores">Personne trouvée. Seules les personnes qui ont un calendrier peuvent être invitées.</div>';
+    });
+    on('attres', 'click', e => { const b = e.target.closest('[data-att-add]'); if(!b || !editing) return; editing.att.push({ calendar_id: b.dataset.attAdd, status: 'pending' }); E('attq').value = ''; E('attres').innerHTML = ''; drawAtt(); E('attq').focus(); });
+    on('att', 'click', e => { const b = e.target.closest('[data-att-rm]'); if(!b || !editing) return; const a = editing.att.splice(+b.dataset.attRm, 1)[0]; if(a && a.invite_id) editing.removed.push(a.invite_id); drawAtt(); });
+    root.addEventListener('click', e => {
+      const nb = e.target.closest('[data-notif-on]');
+      if(nb){ nb.disabled = true; Promise.resolve(window.enableNotifications && window.enableNotifications()).then(() => { if(typeof Notification !== 'undefined' && Notification.permission === 'granted' && !state.notifError) lsSet('ovcal-push-ok-' + (me()?.username || ''), true); draw(); }); return; }
+      const b = e.target.closest('[data-resp]'); if(b){ e.preventDefault(); respond(b.dataset.inv, b.dataset.resp); if(editing && editing.inv === b.dataset.inv) closeEditor(); return; }
+      const o = e.target.closest('[data-open-inv]'); if(o){ const iv = invites.get(o.dataset.openInv); const ev = iv && events.get(iv.event_id); if(ev){ sideOpen = false; goDay(ev.start.slice(0, 10), view === 'month' ? 'day' : null); openEditor(ev.id, null, null, iv.id); } }
+    });
     on('fsave', 'click', saveEditor);
     on('form', 'submit', e => { e.preventDefault(); saveEditor(); });
     on('fcancel', 'click', closeEditor); on('dx', 'click', closeEditor);
@@ -14078,10 +14360,10 @@ window.ovCal = (function(){
       if(!v){ r.classList.remove('show'); return; }
       const now = dayStart(new Date());
       const list = occurrences(addDays(now, -60), addDays(now, 365)).filter(o => (o.ev.title + ' ' + o.ev.loc + ' ' + o.ev.notes).toLowerCase().includes(v)).slice(0, 40);
-      r.innerHTML = list.length ? list.map(o => `<button type="button" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-day="${ymd(o.s)}"><b>${esc(o.ev.title)}</b><small>${DNL[o.s.getDay()]} ${o.s.getDate()} ${MN[o.s.getMonth()]}${o.ev.allDay ? '' : ' · ' + fmtH(o.s)} · ${esc(calOf(o.ev.calendar_id).name)}</small></button>`).join('') : '<div class="oc-nores">Aucun résultat</div>';
+      r.innerHTML = list.length ? list.map(o => `<button type="button" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" data-day="${ymd(o.s)}"><b>${esc(o.ev.title)}</b><small>${DNL[o.s.getDay()]} ${o.s.getDate()} ${MN[o.s.getMonth()]}${o.ev.allDay ? '' : ' · ' + fmtH(o.s)} · ${esc(calOf(o.cal).name)}</small></button>`).join('') : '<div class="oc-nores">Aucun résultat</div>';
       r.classList.add('show');
     });
-    on('results', 'click', e => { const b = e.target.closest('button'); if(!b) return; E('results').classList.remove('show'); E('q').value = ''; goDay(b.dataset.day, view === 'month' ? 'day' : null); openEditor(b.dataset.id, null, b.dataset.occ); });
+    on('results', 'click', e => { const b = e.target.closest('button'); if(!b) return; E('results').classList.remove('show'); E('q').value = ''; goDay(b.dataset.day, view === 'month' ? 'day' : null); openEditor(b.dataset.id, null, b.dataset.occ, b.dataset.inv); });
     root.addEventListener('click', e => { if(!e.target.closest('.oc-search')) E('results').classList.remove('show'); });
     // grille : création / déplacement / redimensionnement
     const cal = E('cal');
@@ -14093,6 +14375,7 @@ window.ovCal = (function(){
       if(evEl){
         const ev = events.get(evEl.dataset.id); if(!ev) return;
         e.preventDefault();
+        if(evEl.dataset.inv || !canEditEv(ev)){ drag = { kind: 'open', ev, occ: evEl.dataset.occ, inv: evEl.dataset.inv, x0: e.clientX, y0: e.clientY, moved: false }; return; }
         const c = evEl.closest('.oc-col');
         drag = { kind: e.target.classList.contains('rz') ? 'resize' : 'move', el: evEl, ev, occ: evEl.dataset.occ, x0: e.clientX, y0: e.clientY, col0: c, m0: minuteAt(c, e.clientY), moved: false, dm: 0, dd: 0, h0: parseFloat(evEl.style.height) };
         try { evEl.setPointerCapture(e.pointerId); } catch(x){}
@@ -14107,7 +14390,7 @@ window.ovCal = (function(){
     cal.addEventListener('pointermove', e => {
       if(!drag) return;
       if(Math.abs(e.clientY - drag.y0) > 4 || Math.abs(e.clientX - drag.x0) > 4) drag.moved = true;
-      if(!drag.moved) return;
+      if(!drag.moved || drag.kind === 'open') return;
       if(drag.kind === 'create'){
         const m = minuteAt(drag.col, e.clientY), start = Math.floor(minuteAt(drag.col, drag.y0) / SNAP) * SNAP;
         drag.a = Math.min(start, m); drag.b = Math.max(start + SNAP, m);
@@ -14138,6 +14421,7 @@ window.ovCal = (function(){
         openEditor(null, { start: addMin(day, d.a), end: addMin(day, d.b) });
         return;
       }
+      if(d.kind === 'open'){ if(!d.moved) openEditor(d.ev.id, null, d.occ, d.inv); return; }
       if(!d.moved){ openEditor(d.ev.id, null, d.occ); return; }
       const ev = structuredClone(d.ev), s = parse(ev.start), en = parse(ev.end);
       if(d.kind === 'move'){
@@ -14161,7 +14445,7 @@ window.ovCal = (function(){
       const mc = e.target.closest('.oc-mcell'); if(mc){ const day = parse(mc.dataset.day); openEditor(null, { start: addMin(day, 540), end: addMin(day, 600) }); }
     });
     cal.addEventListener('click', e => {
-      const chip = e.target.closest('.oc-chip'); if(chip){ openEditor(chip.dataset.id, null, chip.dataset.occ); return; }
+      const chip = e.target.closest('.oc-chip'); if(chip){ openEditor(chip.dataset.id, null, chip.dataset.occ, chip.dataset.inv); return; }
       const g = e.target.closest('[data-goto]'); if(g){ goDay(g.dataset.goto, 'day'); return; }
       const dh = e.target.closest('.oc-dayh'); if(dh && view !== 'day') goDay(dh.dataset.day, 'day');
     });
@@ -14188,15 +14472,17 @@ window.ovCal = (function(){
       if(!loaded) { draw(); load(); }
       else if(!drag && !E('dlg').classList.contains('show')) draw();
     },
-    reset(){ cals = []; events = new Map(); loaded = false; hist = []; if(chan){ try { sb.removeChannel(chan); } catch(e){} chan = null; } root = null; },
+    reset(){ cals = []; events = new Map(); invites = new Map(); loaded = false; hist = []; if(chan){ try { sb.removeChannel(chan); } catch(e){} chan = null; } root = null; },
   };
 })();
+
 
 function render(){
   const app = document.getElementById("app");
   if(state.loading){ app.innerHTML = `<div class="gate"><div style="text-align:center;"><img src="${LOGO}" alt="Owls Vision" style="width:56px;height:56px;border-radius:16px;margin-bottom:14px;"><div style="color:var(--text-faint)">Chargement…</div></div></div>`; return; }
   if(state.fatalError){ app.innerHTML = `<div class="gate"><div class="gate-card"><div class="msg msg-error">${esc(state.fatalError)}</div></div></div>`; return; }
   if(!state.session){ app.innerHTML = renderGate(); return; }
+  if(state.recovery){ app.innerHTML = renderRecoveryGate(); return; }
 
   const u = currentProfile();
   if(!u){ logout(); return; }
@@ -14331,7 +14617,7 @@ window.funnelPurgeOld = async () => {
 };
 
 /* ---------- Global handlers ---------- */
-window.setAuthTab = (tab) => { state.authTab = tab; state.authError = ""; state.authNotice = ""; render(); };
+window.setAuthTab = (tab) => { state.authTab = tab; state.authMode = ''; state.authError = ""; state.authNotice = ""; render(); };
 window.togglePasswordVisibility = (id) => {
   const input = document.getElementById(id);
   const btn = input && input.parentElement.querySelector('.pwd-eye');
