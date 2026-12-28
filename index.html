@@ -15467,7 +15467,7 @@ h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:.01em;font-weight:700}
 
 /* barre du haut */
 .top{position:sticky;top:0;z-index:30;background:rgba(7,9,7,.97);border-bottom:1px solid var(--bd);padding:8px 0 8px}
-.top-in{display:flex;align-items:center;gap:8px;max-width:1500px;margin:0 auto}
+.top-in{display:flex;align-items:center;gap:8px;max-width:1560px}
 .brand{display:none;font-family:var(--disp);font-weight:700;font-size:20px;white-space:nowrap;margin-right:8px}
 .brand b{color:var(--grn)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
@@ -15818,6 +15818,31 @@ svg{width:18px;height:18px;flex:none}
 @media (max-width:420px){ .keys .kl{font-size:14px} .uni b{font-size:28px} }
 .key{align-content:start}
 .key .val{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% + 8px)}
+
+/* ===== lot 72 : tout se modifie ===== */
+.pc .cols:not(.wide){max-width:1560px}
+.val.hn{font:inherit;letter-spacing:inherit;color:var(--tx);text-align:left;justify-self:start;margin:0 0 0 -10px;padding:3px 10px}
+button.val.hn::after{content:"";display:inline-block;width:15px;height:15px;margin-left:9px;vertical-align:1px;background:var(--faint);-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
+:host{--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3C/svg%3E")}
+h2 .edw{font-family:var(--body);font-size:16px;font-weight:400}
+.dh1 .id .val{font-size:14px;color:var(--faint);padding:4px 8px;margin:0 -8px 0 0}
+.dh1 .id:has(.edw){flex:1 1 100%}
+.li.yp{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;justify-content:flex-start}
+.li.yp .val,.li.nx .val,.li .s .val,.ckr .val,.banner .val{margin:0;text-align:left;justify-self:start}
+.li.yp .val:first-child{margin-left:-10px;font-size:18px}
+.li.yp .link{margin-left:auto}
+.li.yp .edw{flex:1 1 220px}
+.li.nx{align-items:flex-start}.li.nx>div:first-child{flex:1}.li.nx .val{margin-left:-10px;white-space:normal}
+.li .s .val{font-size:14px;padding:4px 6px}
+.banner .val{color:inherit;font-weight:600;padding:2px 4px;white-space:normal}
+.banner>span{flex:1}
+.link.red{color:var(--red)}
+.ckr{display:flex;align-items:center;gap:8px;min-height:46px;border-bottom:1px solid var(--bd)}
+.ckr input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--u)}
+.ckr .edw{flex:1}
+.dh1 .id .val{white-space:nowrap}.dh1 .id .val::after{content:none}
+.scroot:not(.pc) .addrow{flex-wrap:wrap}.scroot:not(.pc) .addrow input{flex:1 1 100%}.scroot:not(.pc) .addrow select{flex:1}
+.dhead .dos-mat button.val::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;background:var(--faint);-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
 `;
 
 /* ===== Données fictives (les 12 dossiers d'origine) — tout reste en mémoire ===== */
@@ -15850,10 +15875,10 @@ const ev = (at, by, t, isNew) => ({ id: uuid(), at, by, t, _new: !!isNew });
 const L = (label, supplier, cost, o = {}) => ({ id: uuid(), label, supplier, cost, stock: false, ordered: null, eta: null, recv: null, track: '', ...o });
 
 const TEMPLATES = [
-  { mat: 'PVS-14 MILSPEC · NNVT 1800', price: 1900, lines: [['Tube NNVT 1800 FOM', 'Fournisseur A', 780], ['Housing PVS-14 MILSPEC', 'Fournisseur B', 310], ['Optiques MBS', 'Fournisseur B', 120]] },
-  { mat: 'Argus 1431 MK2 · NNVT 4 1600', price: 5028, lines: [['Tube gauche NNVT 4 1600', 'Fournisseur A', 1450], ['Tube droit NNVT 4 1600', 'Fournisseur A', 1450], ['Housing Argus 1431 MK2', 'Fournisseur C', 900]] },
-  { mat: 'Argus 1431 MK2 · NNVT 5 1800', price: 5616, lines: [['Tubes NNVT 5 1800 (paire)', 'Fournisseur A', 3900], ['Housing Argus 1431 MK2', 'Fournisseur C', 900]] },
-  { mat: 'Argus 1431 MK2 · NNVT 7 2000', price: 7992, lines: [['Tubes NNVT 7 2000 (paire)', 'Fournisseur A', 5600], ['Housing Argus 1431 MK2', 'Fournisseur C', 900]] },
+  { mat: 'PVS-14 MILSPEC · NNVT 1800', price: 1900, lines: [['Tube NNVT 1800 FOM', '', 0], ['Housing PVS-14 MILSPEC', '', 0], ['Optiques MBS', '', 0]] },
+  { mat: 'Argus 1431 MK2 · NNVT 4 1600', price: 5028, lines: [['Tube gauche NNVT 4 1600', '', 0], ['Tube droit NNVT 4 1600', '', 0], ['Housing Argus 1431 MK2', '', 0]] },
+  { mat: 'Argus 1431 MK2 · NNVT 5 1800', price: 5616, lines: [['Tubes NNVT 5 1800 (paire)', '', 0], ['Housing Argus 1431 MK2', '', 0]] },
+  { mat: 'Argus 1431 MK2 · NNVT 7 2000', price: 7992, lines: [['Tubes NNVT 7 2000 (paire)', '', 0], ['Housing Argus 1431 MK2', '', 0]] },
 ];
 
 /* ===== Calculs et règles (en coulisse) ===== */
@@ -15881,6 +15906,7 @@ const paid = d => d.payments.reduce((s, p) => s + p.amt, 0);
 const rest = d => Math.max(0, (d.price || 0) - paid(d));
 const netSeller = d => d.depot ? (d.depot.sold || d.depot.wish) * (1 - d.depot.comm / 100) : 0;
 const cost = d => d.lines.reduce((s, l) => s + (l.cost || 0), 0);
+const costMissing = d => d.type !== 'depot' && d.lines.some(l => !l.cost);
 const margin = d => d.type === 'depot' ? (d.depot.sold ? d.depot.sold * d.depot.comm / 100 : 0) : (d.price || 0) / 1.2 - cost(d);
 const lateLines = d => d.lines.filter(l => !l.stock && l.ordered && !l.recv && l.eta && l.eta < TODAY);
 const have = l => l.stock || l.recv;
@@ -15988,7 +16014,7 @@ function message(d){
 /* ----- Actions (journalisées) ----- */
 const log = (d, t) => { d.hist.push(ev(TODAY, SET.me, t, true)); d._dirty = true; };
 const snap = d => JSON.parse(JSON.stringify(d));
-function restore(d, s){ const h = d.hist, pay = d.payments; Object.keys(d).forEach(k => delete d[k]); Object.assign(d, s); d.hist = h; d.payments = pay; log(d, 'Action annulée'); }
+function restore(d, s){ const h = d.hist, pay = d.payments, vd = d._voids; Object.keys(d).forEach(k => delete d[k]); Object.assign(d, s); d.hist = h; d.payments = pay; d._voids = vd; log(d, 'Action annulée'); }
 function checkStep(d, to){
   const w = [];
   if(['Montage', 'En cours'].includes(to) && d.lines.some(l => !have(l))) w.push(`${d.lines.filter(l => !have(l)).length} pièce(s) pas encore reçue(s).`);
@@ -16001,6 +16027,18 @@ function setStep(d, to, why){
   if(to === 'Envoyé' || to === 'Renvoyé'){ const p = pOf(d.pair); if(p && !p.delivered){ p.delivered = TODAY; p._dirty = true; } }
   log(d, `Passé à : ${to}` + (why ? ` (forcé : ${why})` : ` (avant : ${was})`));
 }
+// Paiements et échanges : la base n'accepte que des ajouts (journal). Corriger = annuler la ligne et en écrire une nouvelle.
+const VOID = 'annule:';
+function voidPay(d, p){ (d._voids = d._voids || []).push({ id: uuid(), at: p.at, amt: -p.amt, how: VOID + p.id, _new: true }); d.payments = d.payments.filter(x => x !== p); }
+function editPay(d, p, patch){
+  const n = { ...p, ...patch, id: uuid(), _new: true }, k = d.payments.indexOf(p);
+  voidPay(d, p); d.payments.splice(k, 0, n);
+  log(d, `Paiement corrigé : ${eur(p.amt)}, ${p.how.toLowerCase()}, ${fd(p.at)} → ${eur(n.amt)}, ${n.how.toLowerCase()}, ${fd(n.at)}`);
+}
+const EXCH = /^(Appel|Message|Note|Relance)[^:]*( : |$)/, HGONE = /^Échange retiré #(\S+)/;
+const exchanges = d => { const gone = new Set(d.hist.map(h => (h.t.match(HGONE) || [])[1]).filter(Boolean)); return d.hist.filter(h => EXCH.test(h.t) && !gone.has(h.id)); };
+const histText = t => HGONE.test(t) ? 'Échange retiré ou corrigé' : t;
+function voidExch(d, h){ log(d, 'Échange retiré #' + h.id); }
 function addPay(d, amt, how, at){ d.payments.push({ id: uuid(), at: at || TODAY, amt, how, _new: true }); log(d, `Paiement : ${eur(amt)} (${how.toLowerCase()})`); }
 function noteCall(d, out, note, nextAt){
   if(out !== 'Pas de réponse') d.lastContact = TODAY;
@@ -16040,7 +16078,7 @@ function toast(t, undo){ undoFn = undo || null; $('#toast-t').textContent = t; $
 /* ---------- écrans ---------- */
 function render(){
   if(!sroot) return;
-  refreshToday(); flush();
+  refreshToday(); flush(); U.edOn = false;
   sroot.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === U.tab || (!['todo', 'ventes', 'atelier', 'occasion', 'paires'].includes(U.tab) && b.dataset.tab === 'more')));
   $('#who').textContent = 'Vous : ' + SET.me;
   if(setupError || !loaded){
@@ -16127,7 +16165,7 @@ function viewSuppliers(){
   return `<div class="pagehead"><h1>Fournisseurs</h1></div><div class="list">${Object.entries(S).map(([name, arr]) => {
     const wait = arr.filter(x => x.l.ordered && !x.l.recv), late = wait.filter(x => x.l.eta && x.l.eta < TODAY), got = arr.filter(x => x.l.recv), todo = arr.filter(x => !x.l.ordered && !isOver(x.d));
     const del = got.filter(x => x.l.ordered).map(x => days(x.l.recv, x.l.ordered)), avg = del.length ? Math.round(del.reduce((a, b) => a + b, 0) / del.length) : null;
-    return `<section class="panel"><div class="blockh" style="margin:10px 0 4px"><h2>${esc(name)}</h2><small>délai réel moyen : ${avg == null ? '—' : avg + ' jours'}</small></div>
+    return `<section class="panel"><div class="blockh" style="margin:10px 0 4px"><h2>${name ? ef('s|' + name, esc(name), { f: 'label', cls: 'hn' }) : 'Fournisseur à choisir'}</h2><small>délai réel moyen : ${avg == null ? '—' : avg + ' jours'}</small></div>
       <div class="stat" style="margin-bottom:8px"><div><small>Attendues</small><b>${wait.length}</b></div><div><small>En retard</small><b class="${late.length ? 'red' : ''}">${late.length}</b></div><div><small>Reçues</small><b>${got.length}</b></div><div><small>À commander</small><b class="${todo.length ? 'org' : ''}">${todo.length}</b></div></div>
       ${[...late, ...wait.filter(x => !late.includes(x)), ...todo].map(x => `<div class="li" data-open="${x.d.id}" style="cursor:pointer"><div><div class="t">${esc(x.l.label)}</div><div class="s">${esc(cOf(x.d.client).name)} · ${esc(x.d.ref)}${x.l.track ? ' · suivi ' + esc(x.l.track) : ''}</div></div>
         <div class="r ${x.l.eta && x.l.eta < TODAY && !x.l.recv ? 'red' : !x.l.ordered ? 'org' : ''}">${!x.l.ordered ? 'À commander' : x.l.eta < TODAY ? 'En retard (' + fd(x.l.eta) + ')' : 'Prévue le ' + fd(x.l.eta)}</div></div>`).join('')}</section>`; }).join('')}</div>`;
@@ -16139,10 +16177,10 @@ function viewNumbers(){
   const withP = DOSSIERS.filter(d => d.promised && shipped(d)), kept = withP.filter(d => !d.promHist.length && !(d.hist.some(h => /Envoyé/.test(h.t)) && d.stageAt > d.promised));
   const durs = DOSSIERS.filter(d => shipped(d) && d.type !== 'depot').map(d => days(d.stageAt, d.created));
   return `<div class="pagehead"><h1>Chiffres</h1><span class="small">dossiers en mémoire</span></div>
-    <div class="stat"><div><small>Encaissé</small><b class="tnum">${eur(enc)}</b></div><div><small>Reste dû par les clients</small><b class="tnum">${eur(due)}</b></div><div><small>Dû aux vendeurs (dépôt)</small><b class="tnum ${seller ? 'red' : ''}">${eur(seller)}</b></div><div><small>Marge estimée totale</small><b class="tnum">${eur(DOSSIERS.filter(d => !d.cancelled).reduce((s, d) => s + margin(d), 0))}</b></div>
+    <div class="stat"><div><small>Encaissé</small><b class="tnum">${eur(enc)}</b></div><div><small>Reste dû par les clients</small><b class="tnum">${eur(due)}</b></div><div><small>Dû aux vendeurs (dépôt)</small><b class="tnum ${seller ? 'red' : ''}">${eur(seller)}</b></div><div><small>Marge estimée totale</small><b class="tnum">${eur(DOSSIERS.filter(d => !d.cancelled && !costMissing(d)).reduce((s, d) => s + margin(d), 0))}</b></div>
       <div><small>Dates promises tenues</small><b>${withP.length ? Math.round(kept.length / withP.length * 100) + ' %' : '—'}</b></div><div><small>Délai moyen jusqu'à l'envoi</small><b>${durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) + ' jours' : '—'}</b></div><div><small>Dossiers en cours</small><b>${act.length}</b></div><div><small>Pièces attendues</small><b>${act.flatMap(d => d.lines.filter(l => !l.stock && l.ordered && !l.recv)).length}</b></div></div>
-    <div class="blockh" style="margin-top:20px"><h2>Marge par dossier</h2><small>prix hors taxes moins achats</small></div>
-    <div class="panel">${DOSSIERS.filter(d => !d.cancelled && (d.price || d.depot)).map(d => `<div class="li" data-open="${d.id}" style="cursor:pointer"><div><div class="t">${esc(cOf(d.client).name)}</div><div class="s">${esc(d.mat)} · ${TYPES[d.type]}</div></div><div class="r tnum"><b>${eur(margin(d))}</b><div class="s">${d.price ? 'sur ' + eur(d.price) : 'commission'}</div></div></div>`).join('')}</div>
+    <div class="blockh" style="margin-top:20px"><h2>Marge par dossier</h2><small>prix hors taxes moins achats, si tous les achats sont saisis</small></div>
+    <div class="panel">${DOSSIERS.filter(d => !d.cancelled && (d.price || d.depot)).map(d => `<div class="li" data-open="${d.id}" style="cursor:pointer"><div><div class="t">${esc(cOf(d.client).name)}</div><div class="s">${esc(d.mat)} · ${TYPES[d.type]}</div></div><div class="r tnum"><b>${costMissing(d) ? 'À calculer' : eur(margin(d))}</b><div class="s">${d.price ? 'sur ' + eur(d.price) : 'commission'}</div></div></div>`).join('')}</div>
     <div class="blockh" style="margin-top:20px"><h2>Exports</h2></div>
     <div class="menu"><button data-a="csv">Exporter tous les dossiers (CSV) <small>tableur</small></button><button data-a="registre">Exporter le registre des objets d'occasion <small>CSV</small></button><button data-a="import">Importer des dossiers (CSV) <small>dans la vraie appli</small></button></div>`;
 }
@@ -16192,6 +16230,7 @@ function viewNumbers(){
   function actionBtn(d, c){
     const cl = cOf(d.client), nx = flow(d)[flow(d).indexOf(d.stage) + 1];
     const a = c ? c.a : (d.blocked ? 'unblock' : nx && !isOver(d) ? 'step' : 'open');
+    if(a === 'call' && !cl.phone) return `<button class="btn pri" data-a="addphone" data-id="${d.id}">Ajouter le numéro</button>`;
     if(a === 'call') return `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>`;
     if(a === 'msg') return `<button class="btn pri" data-a="msg" data-id="${d.id}">Message</button>`;
     if(a === 'unblock') return `<button class="btn pri" data-a="unblock" data-id="${d.id}">Débloquer</button>`;
@@ -16257,7 +16296,8 @@ function viewNumbers(){
   /* ---------- édition sur place : chaque valeur affichée se touche pour la modifier ---------- */
   // Clés : d|dossier|champ · dep|dossier|champ · up|dossier|champ · l|dossier|pièce|champ · p|paire|champ · c|client|champ
   const KIND = { promised: 'date', next: 'date', price: 'number', assignee: 'select', type: 'select', issue: 'textarea', devisamt: 'number',
-    wish: 'number', floor: 'number', comm: 'number', sold: 'number', end: 'date', since: 'date', reprise: 'number', cost: 'number', eta: 'date' };
+    wish: 'number', floor: 'number', comm: 'number', sold: 'number', end: 'date', since: 'date', reprise: 'number', cost: 'number', eta: 'date',
+    ordered: 'date', recv: 'date', created: 'date', lastContact: 'date', delivered: 'date', devissent: 'date', devisok: 'date', stageAt: 'date', at: 'date', how: 'select', amt: 'number', doc: 'date', text: 'textarea' };
   function rawOf(key){
     const k = key.split('|');
     if(k[0] === 'd'){ const d = byId(k[1]); if(!d) return '';
@@ -16265,6 +16305,8 @@ function viewNumbers(){
       if(f === 'next') return d.next ? d.next.at : '';
       if(f === 'nextwhy') return d.next ? d.next.why : '';
       if(f === 'devisamt') return d.devis ? d.devis.amt : '';
+      if(f === 'devissent') return (d.devis && d.devis.sent) || '';
+      if(f === 'devisok') return (d.devis && d.devis.ok) || '';
       if(f === 'blocked') return d.blocked || '';
       return d[f] == null ? '' : d[f]; }
     if(k[0] === 'dep'){ const d = byId(k[1]); return d && d.depot ? (d.depot[k[2]] ?? '') : ''; }
@@ -16272,13 +16314,18 @@ function viewNumbers(){
     if(k[0] === 'l'){ const d = byId(k[1]), l = d && d.lines.find(x => x.id === k[2]); return l ? (l[k[3]] ?? '') : ''; }
     if(k[0] === 'p'){ const p = pOf(k[1]); return p ? (p[k[2]] ?? '') : ''; }
     if(k[0] === 'c'){ const c = cOf(k[1]); return c ? (c[k[2]] ?? '') : ''; }
+    if(k[0] === 'y'){ const d = byId(k[1]), y = d && d.payments.find(x => x.id === k[2]); return y ? y[k[3]] : ''; }
+    if(k[0] === 'h'){ const d = byId(k[1]), h = d && d.hist.find(x => x.id === k[2]); return h ? h.t.replace(EXCH, '') : ''; }
+    if(k[0] === 'doc'){ const d = byId(k[1]); return (d && d.docs[k[2]]) || ''; }
+    if(k[0] === 'k'){ k[2] = k.slice(2).join('|'); const d = byId(k[1]); return d && d.checklist && k[2] in d.checklist ? k[2] : ''; }
+    if(k[0] === 's') return k.slice(1).join('|');
     return '';
   }
   const num = v => { const n = parseFloat(String(v).replace(',', '.').replace(/\s/g, '')); return isNaN(n) ? 0 : n; };
   function applyEdit(key, v){
     v = String(v).trim();
     if(String(rawOf(key)) === v) return false;
-    const k = key.split('|'), cur = U.sel && byId(U.sel);
+    const k = key.split('|'), cur = U.sel && byId(U.sel), no = m => { toast(m); return false; };
     if(k[0] === 'd'){ const d = byId(k[1]), f = k[2];
       if(f === 'promised'){ const old = d.promised; d.promised = v || null; if(old) d.promHist.push({ was: old, at: TODAY, why: 'date modifiée' }); log(d, `Date promise : ${old ? fd(old) : 'aucune'} → ${v ? fd(v) : 'aucune'}`);
         if(old && v && v > old && d.lastContact !== TODAY){ d.next = { at: TODAY, why: 'le prévenir de la nouvelle date (' + fd(v) + ')' }; toast('Date changée. Le client est ajouté aux appels du jour pour le prévenir.'); } }
@@ -16292,6 +16339,11 @@ function viewNumbers(){
         if(v === 'upgrade' && !d.upgrade) d.upgrade = { reprise: 0, removed: '', added: '', fate: '' };
         log(d, 'Type : ' + TYPES[v]); }
       else if(f === 'devisamt'){ d.devis = { amt: num(v), sent: (d.devis && d.devis.sent) || TODAY, ok: (d.devis && d.devis.ok) || null }; if(!d.price) d.price = num(v); d.docs.devis = d.docs.devis || TODAY; log(d, 'Devis : ' + eur(num(v))); }
+      else if(f === 'devissent' || f === 'devisok'){ if(!d.devis) return false; d.devis[f === 'devisok' ? 'ok' : 'sent'] = v || null; log(d, (f === 'devisok' ? 'Accord du client : ' : 'Devis envoyé : ') + (v ? fd(v) : 'aucune date')); }
+      else if(f === 'ref'){ if(!v) return no('Le numéro de dossier ne peut pas être vide.'); if(DOSSIERS.some(x => x !== d && x.ref === v)) return no('Ce numéro existe déjà.'); log(d, `Numéro de dossier : ${d.ref} → ${v}`); d.ref = v; }
+      else if(f === 'mat'){ if(!v) return no('Le matériel ne peut pas être vide.'); log(d, `Matériel : ${d.mat} → ${v}`); d.mat = v; }
+      else if(f === 'created' || f === 'stageAt'){ if(!v) return no('Il faut une date.'); d[f] = v; log(d, (f === 'created' ? 'Date de création : ' : `Étape « ${d.stage} » depuis le `) + fd(v)); }
+      else if(f === 'lastContact'){ d.lastContact = v || null; log(d, 'Dernier contact : ' + (v ? fd(v) : 'aucun')); }
       else if(f === 'blocked'){ if(!v) return false; d.blocked = v; log(d, 'Bloqué : ' + v); }
       else { d[f] = v; log(d, ({ mat: 'Matériel', track: 'Numéro de suivi', issue: 'Panne décrite' }[f] || f) + ' : ' + (v || '—')); }
       return true; }
@@ -16299,26 +16351,35 @@ function viewNumbers(){
       o[f] = KIND[f] === 'number' ? num(v) : (v || (KIND[f] === 'date' ? null : ''));
       if(k[0] === 'dep' && f === 'sold' && o.sold && !o.since) o.since = TODAY;
       log(d, ({ wish: 'Prix souhaité', floor: 'Prix plancher', comm: 'Commission', sold: 'Prix de vente', end: 'Fin du dépôt', reprise: 'Valeur de reprise', removed: 'Pièce retirée', added: 'Pièce ajoutée', fate: 'Devenir de la pièce reprise' }[f] || f) + ' : ' + (v || '—')); return true; }
-    if(k[0] === 'l'){ const d = byId(k[1]), l = d.lines.find(x => x.id === k[2]), f = k[3];
-      l[f] = f === 'cost' ? num(v) : (v || (f === 'eta' ? null : ''));
-      log(d, `${l.label} : ${({ label: 'nom', supplier: 'fournisseur', cost: 'prix d\'achat', eta: 'réception prévue', track: 'suivi' }[f])} → ${v || '—'}`);
+    if(k[0] === 'l'){ const d = byId(k[1]), l = d.lines.find(x => x.id === k[2]), f = k[3]; if(f === 'label' && !v) return no('Pour enlever la pièce, touchez « Retirer ».'); if(f === 'recv' && v && !l.ordered) l.ordered = v; if(f === 'ordered' && !v) l.recv = null; const wasL = l.label;
+      l[f] = f === 'cost' ? num(v) : (v || (KIND[f] === 'date' ? null : ''));
+      log(d, `${wasL} : ${({ ordered: 'commandée le', recv: 'reçue le', label: 'nom', supplier: 'fournisseur', cost: 'prix d\'achat', eta: 'réception prévue', track: 'suivi' }[f])} → ${v || '—'}`);
       if(f === 'eta' && v && d.promised && v > d.promised) toast('Attention : la pièce arrive après la date promise.');
       return true; }
-    if(k[0] === 'p'){ const p = pOf(k[1]); p[k[2]] = v; p._dirty = true; if(cur && cur.pair === p.id) log(cur, 'Paire : ' + ({ snL: 'n° de série gauche', snR: 'n° de série droit', model: 'modèle', kind: 'type', housing: 'housing', tubes: 'tubes', fom: 'FOM', phos: 'phosphore', acc: 'accessoires' }[k[2]] || k[2]) + ' → ' + (v || '—')); return true; }
-    if(k[0] === 'c'){ const c = cOf(k[1]); if(c.account) return false; c[k[2]] = v; saveClient(c); if(cur && cur.client === c.id) log(cur, 'Client : ' + ({ name: 'nom', phone: 'téléphone', email: 'e-mail', ig: 'Instagram' }[k[2]]) + ' → ' + (v || '—')); return true; }
+    if(k[0] === 'p'){ const p = pOf(k[1]); p[k[2]] = KIND[k[2]] === 'date' ? (v || null) : v; p._dirty = true; if(cur && cur.pair === p.id) log(cur, 'Paire : ' + ({ delivered: 'livrée le', snL: 'n° de série gauche', snR: 'n° de série droit', model: 'modèle', kind: 'type', housing: 'housing', tubes: 'tubes', fom: 'FOM', phos: 'phosphore', acc: 'accessoires' }[k[2]] || k[2]) + ' → ' + (v || '—')); return true; }
+    if(k[0] === 'c'){ const c = cOf(k[1]); const f = k[2], was = c[f];
+      if(!v && ['name', 'prenom', 'nom'].includes(f)) return no('Le nom ne peut pas être vide.');
+      if(c.account && f !== 'ig') saveProfile(c, f, v); else { c[f] = v; saveClient(c); }
+      if(cur && cur.client === c.id) log(cur, 'Client : ' + ({ prenom: 'prénom', name: 'nom', phone: 'téléphone', email: 'e-mail', ig: 'Instagram' }[f]) + (was ? ' ' + was : '') + ' → ' + (v || '—')); return true; }
+    if(k[0] === 'y'){ const d = byId(k[1]), y = d.payments.find(x => x.id === k[2]); if(!v) return no('Pour l\'enlever, touchez « Retirer ».'); if(k[3] === 'amt' && !num(v)) return no('Montant non valable.'); editPay(d, y, { [k[3]]: k[3] === 'amt' ? num(v) : v }); return true; }
+    if(k[0] === 'h'){ const d = byId(k[1]), h = d.hist.find(x => x.id === k[2]), pre = (h.t.match(EXCH) || ['Note : '])[0]; voidExch(d, h); if(v){ log(d, (/ : $/.test(pre) ? pre : pre + ' : ') + v); d.hist[d.hist.length - 1].at = h.at; } return true; }
+    if(k[0] === 'doc'){ const d = byId(k[1]); if(v) d.docs[k[2]] = v; else delete d.docs[k[2]]; log(d, `Document « ${(docsOf(d).find(x => x[0] === k[2]) || [0, k[2]])[1]} » : ${v ? fd(v) : 'pas fait'}`); return true; }
+    if(k[0] === 'k'){ k[2] = k.slice(2).join('|'); const d = byId(k[1]); if(v && v in d.checklist) return no('Ce point existe déjà.'); d.checklist = Object.fromEntries(Object.entries(d.checklist).filter(([x]) => v || x !== k[2]).map(([x, y]) => [x === k[2] ? v : x, y])); log(d, v ? `Contrôle « ${k[2]} » renommé « ${v} »` : `Contrôle « ${k[2]} » retiré`); return true; }
+    if(k[0] === 's'){ k[1] = k.slice(1).join('|'); if(!v) return no('Le nom ne peut pas être vide.'); DOSSIERS.forEach(d => { const ls = d.lines.filter(l => l.supplier === k[1]); if(ls.length){ ls.forEach(l => { l.supplier = v; }); log(d, `Fournisseur : ${k[1]} → ${v}`); } }); return true; }
     return false;
   }
   function selectOpts(key){
     const f = key.split('|').pop();
     if(f === 'assignee') return [['', 'Personne'], ...ADMINS.map(n => [n, n])];
     if(f === 'type') return Object.entries(TYPES);
+    if(f === 'how'){ const c = rawOf(key); return [...new Set([c, ...METHODS])].map(m => [m, m]); }
     if(f === 'kind') return [['', '—'], ['Mono', 'Mono'], ['Bino', 'Bino'], ['Quad', 'Quad']];
     return [];
   }
   // Valeur cliquable, ou champ de saisie si elle est en cours de modification
   function ef(key, display, opts = {}){
-    const f = key.split('|').pop(), kind = opts.kind || KIND[f] || 'text', raw = rawOf(key);
-    if(U.edit === key){
+    const f = opts.f || key.split('|').pop(), kind = opts.kind || KIND[f] || 'text', raw = rawOf(key);
+    if(U.edit === key && !U.edOn){ U.edOn = true; // un seul champ de saisie, même si la valeur est affichée à deux endroits
       if(kind === 'select') return `<span class="edw"><select id="ed" class="edi">${selectOpts(key).map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(raw) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></span>`;
       if(kind === 'textarea') return `<span class="edw col"><textarea id="ed" class="edi">${esc(raw)}</textarea><button type="button" class="btn pri" data-a="edok">Enregistrer</button></span>`;
       return `<span class="edw"><input id="ed" class="edi" type="${kind === 'date' ? 'date' : 'text'}" ${kind === 'number' ? 'inputmode="decimal"' : ''} value="${esc(raw)}" placeholder="${esc(opts.ph || '')}" enterkeyhint="done"><button type="button" class="btn pri" data-a="edok">OK</button></span>`;
@@ -16363,7 +16424,7 @@ function viewNumbers(){
     if(u === 'atelier') return [['prise', 'Bon de prise en charge']].concat(d.type === 'sav' ? [['devis', 'Devis']] : []).concat([['restitution', 'Bon de restitution'], ['facture', 'Facture']]);
     return [['prise', 'Bon de prise en charge'], ['contrat', d.type === 'depot' ? 'Contrat de dépôt-vente' : 'Contrat de rachat'], ['facture', d.type === 'depot' ? 'Facture de vente' : 'Reçu de paiement']];
   }
-  const noteCount = d => d.hist.filter(h => /^(Appel|Message|Note|Relance)/.test(h.t)).length;
+  const noteCount = d => exchanges(d).length;
   function tilesOf(d){
     const t = d.type, u = uniOf(t), p = pOf(d.pair) || {}, cl = cOf(d.client), x = [];
     if(t === 'sav') x.push(['sav', d.warranty ? 'Sous garantie' : d.devis ? (d.devis.ok ? 'Devis accepté' : 'Devis ' + eur(d.devis.amt) + ' en attente') : (d.issue ? 'Devis à faire' : 'Panne à décrire'), d.devis && !d.devis.ok ? 'org' : !d.issue ? 'org' : '']);
@@ -16392,7 +16453,7 @@ function viewNumbers(){
       return `<div class="pm"><div><div class="t">${esc(l.label)}</div><div class="s">${l.stock ? 'Pris dans le stock' : esc(l.supplier || 'Fournisseur à choisir')}</div></div><span class="tag ${st.c}">${esc(st.t)}</span>${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}</div>`; }).join('') || '<div class="small">Aucune pièce listée.</div>'}</div>
       <div class="minilinks"><button class="link" data-a="sub" data-v="parts" data-id="${d.id}">Ajouter ou modifier une pièce</button></div>`;
   }
-  function docToggle(d, k, label){ return `<div class="li"><div><div class="t">${label}</div><div class="s">${d.docs[k] ? 'Fait le ' + fd(d.docs[k]) : 'Pas encore fait'}</div></div><button class="btn ${d.docs[k] ? '' : 'pri'}" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : 'Marquer fait'}</button></div>`; }
+  function docToggle(d, k, label){ return `<div class="li"><div><div class="t">${label}</div><div class="s">${d.docs[k] ? 'Fait le ' + ef('doc|' + d.id + '|' + k, fd(d.docs[k]), { f: 'doc' }) : 'Pas encore fait'}</div></div><button class="btn ${d.docs[k] ? '' : 'pri'}" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : 'Marquer fait'}</button></div>`; }
   const checks = d => d.checklist ? `<div class="checks">${Object.entries(d.checklist).map(([k, v]) => `<label class="check"><input type="checkbox" data-a="chk" data-id="${d.id}" data-k="${esc(k)}" ${v ? 'checked' : ''}>${esc(k)}</label>`).join('')}</div>` : '';
   const F = h => `<div class="fields">${h}</div>`;
   const msgBtn = d => `<button class="btn" data-a="msg" data-id="${d.id}">Préparer le message</button>`;
@@ -16461,13 +16522,13 @@ function viewNumbers(){
     const cl = cOf(d.client), fl = flow(d), i = fl.indexOf(d.stage), c = classify(d), u = uniOf(d.type);
     return `<div class="dos u-${u}" data-dos="${d.id}">
     <div class="dhead">
-      <div class="dh1"><span class="ubadge">${TICON[d.type]}${TYPES[d.type]}</span><span class="uname">${UNI[u].label}</span><span class="id">${esc(d.ref)}</span></div>
-      <h2>${esc(cl.name)}</h2>
+      <div class="dh1"><span class="ubadge">${TICON[d.type]}${TYPES[d.type]}</span><span class="uname">${UNI[u].label}</span><span class="id">${ef('d|' + d.id + '|ref', esc(d.ref))}</span></div>
+      <h2>${U.edit === 'c|' + cl.id + '|prenom' ? ef('c|' + cl.id + '|prenom', '') : U.edit === 'c|' + cl.id + '|nom' ? ef('c|' + cl.id + '|nom', '') : cl.account ? `<button type="button" class="val hn" data-a="sub" data-v="client" data-id="${d.id}">${esc(cl.name)}</button>` : ef('c|' + cl.id + '|name', esc(cl.name), { cls: 'hn' })}</h2>
       <div class="dos-mat">${ef('d|' + d.id + '|mat', esc(d.mat))}</div>
-      <div class="row3"><a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a><button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter</button></div>
+      <div class="row3">${cl.phone ? `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>` : `<button class="btn pri" data-a="addphone" data-id="${d.id}">Ajouter le numéro</button>`}<button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter</button></div>
     </div>
     ${d.cancelled ? `<div class="banner" style="background:var(--s2)">Dossier annulé, conservé dans l'historique</div>` : ''}
-    ${d.blocked ? `<div class="banner red"><span>Bloqué : ${esc(d.blocked)}</span><button class="btn" data-a="unblock" data-id="${d.id}">Débloquer</button></div>` : c && c.lv ? `<div class="banner ${c.lv}">${esc(c.s)}</div>` : ''}
+    ${d.blocked ? `<div class="banner red"><span>Bloqué : ${ef('d|' + d.id + '|blocked', esc(d.blocked))}</span><button class="btn" data-a="unblock" data-id="${d.id}">Débloquer</button></div>` : c && c.lv ? `<div class="banner ${c.lv}">${esc(c.s)}</div>` : ''}
     <div class="steps" role="list" aria-label="Étapes : touchez une étape pour y passer">${fl.map((s, k) => `<button type="button" role="listitem" class="${k < i ? 'past' : k === i ? 'cur' + (s === 'Terminé' ? ' done' : '') : ''}" data-a="step" data-id="${d.id}" data-to="${esc(s)}" ${k === i || d.cancelled ? 'disabled' : ''}>${k < i ? '✓ ' : ''}${esc(s)}</button>`).join('')}</div>
     ${nowHtml(d)}
     ${keysHtml(d)}
@@ -16484,24 +16545,25 @@ function viewNumbers(){
     const id = d.id, cl = cOf(d.client), p = pOf(d.pair) || {};
     if(k === 'money') return `<div class="bignum">${eur(paid(d))} payés sur <b>${eur(d.price)}</b>${rest(d) > 0 ? ` · reste ${eur(rest(d))}` : ''}</div>
       ${F(fr('Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: d.offert ? 'Offert' : d.warranty ? 'Sous garantie' : 'À fixer' }))}
-      ${d.payments.map(x => `<div class="li"><div><div class="t">${eur(x.amt)}</div><div class="s">${esc(x.how)}</div></div><div class="r s">${fdl(x.at)}</div></div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
-      ${payRow(d)}<div class="small">Marge estimée : ${eur(margin(d))}. Une erreur se corrige par un montant négatif.</div>`;
+      ${d.payments.map(x => `<div class="li yp">${ef('y|' + id + '|' + x.id + '|amt', eur(x.amt))}${ef('y|' + id + '|' + x.id + '|how', esc(x.how))}${ef('y|' + id + '|' + x.id + '|at', fd(x.at))}<button class="link red" data-a="paydel" data-id="${id}" data-l="${x.id}">Retirer</button></div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
+      ${payRow(d)}<div class="small">${costMissing(d) ? 'Marge : renseignez le prix d\'achat de chaque pièce pour la calculer.' : 'Marge estimée : ' + eur(margin(d)) + '.'}</div>`;
     if(k === 'parts') return `${d.lines.map(l => partRow(d, l)).join('') || '<div class="small">Aucune pièce.</div>'}
       <div class="addrow"><input id="line-new" placeholder="Ajouter une pièce, par exemple : tube droit NNVT 1800" aria-label="Nouvelle pièce"><button class="btn" data-a="lineadd" data-id="${id}">Ajouter</button></div>`;
     if(k === 'pair') return pairFields(p);
-    if(k === 'client') return `${F(fr('Nom', 'c|' + cl.id + '|name', esc(cl.name), { ro: cl.account }) + fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone), { ro: cl.account }) + fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account }) + fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { emptyText: 'Aucun' }))}
-      <div class="minilinks">${cl.account ? '<span class="small">Nom, téléphone et e-mail viennent de son compte appli.</span>' : `<button class="link" data-a="link" data-id="${id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${id}">Tous ses dossiers</button></div>`;
+    if(k === 'client') return `${F((cl.account ? fr('Prénom', 'c|' + cl.id + '|prenom', esc(cl.prenom)) + fr('Nom', 'c|' + cl.id + '|nom', esc(cl.nom)) : fr('Nom', 'c|' + cl.id + '|name', esc(cl.name))) + fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone)) + fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account }) + fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { emptyText: 'Aucun' }))}
+      ${cl.account ? '<div class="small">Relié à son compte : le prénom, le nom et le téléphone changent aussi dans Clients › Comptes. L\'e-mail est son identifiant de connexion, il reste fixe.</div>' : ''}
+      <div class="minilinks"><button class="link" data-a="who" data-v="client" data-k="${id}">Changer de client</button>${cl.account ? `<button class="link" data-a="unlink" data-id="${id}">Détacher du compte</button>` : `<button class="link" data-a="link" data-id="${id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${id}">Tous ses dossiers</button></div>`;
     if(k === 'notes') return `<div class="addrow"><input id="note-new" placeholder="Ajouter une note, puis Entrée" aria-label="Nouvelle note"><button class="btn" data-a="noteadd" data-id="${id}">Ajouter</button></div>
-      ${d.hist.filter(h => /^(Appel|Message|Note|Relance)/.test(h.t)).slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('') || '<div class="small">Aucun échange noté.</div>'}`;
+      ${exchanges(d).reverse().map(h => { const pre = (h.t.match(EXCH) || [''])[0].replace(/ : $/, '') || 'Note'; return `<div class="li nx"><div><div class="s">${esc(pre)} · ${esc(h.by)} · ${fd(h.at)}</div>${ef('h|' + id + '|' + h.id + '|text', esc(h.t.replace(EXCH, '')), { emptyText: 'Ajouter un détail' })}</div><button class="link red" data-a="exdel" data-id="${id}" data-l="${h.id}">Retirer</button></div>`; }).join('') || '<div class="small">Aucun échange noté.</div>'}`;
     if(k === 'docs') return docsOf(d).map(([kk, l]) => docToggle(d, kk, l)).join('') + '<div class="small">Les PDF signés arrivent dans un prochain lot.</div>';
-    if(k === 'hist') return `<div class="small">Non modifiable : chaque action est notée avec son auteur.</div>` + d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('');
+    if(k === 'hist') return `<div class="small">Le journal garde une trace de chaque changement, avec son auteur. C'est la seule partie qui ne se modifie pas.</div>` + d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(histText(h.t))}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('');
     if(k === 'info') return `${F(fr('Type', 'd|' + id + '|type', esc(TYPES[d.type]))
         + (uniOf(d.type) === 'occasion' ? '' : fr('Date promise', 'd|' + id + '|promised', d.promised ? fdl(d.promised) + (d.promHist.length ? ` <small class="hintv">reportée ${d.promHist.length} fois</small>` : '') : '', { emptyText: 'À fixer' }))
         + (d.type === 'depot' ? '' : fr(d.type === 'reprise' ? 'Montant de l\'offre' : 'Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }))
         + fr('Prochaine relance', 'd|' + id + '|next', d.next ? fdl(d.next.at) : '', { emptyText: 'Aucune' }) + (d.next ? fr('Motif de la relance', 'd|' + id + '|nextwhy', esc(d.next.why)) : '')
         + fr('Suivi par', 'd|' + id + '|assignee', esc(d.assignee || ''), { emptyText: 'Personne' })
         + (uniOf(d.type) !== 'occasion' ? fr('Numéro de suivi du colis', 'd|' + id + '|track', esc(d.track), { emptyText: 'Aucun' }) : '')
-        + frRo('Dernier contact', esc(ago(d.lastContact))) + frRo('Créé le', fdl(d.created)))}
+        + fr('Dernier contact', 'd|' + id + '|lastContact', d.lastContact ? esc(ago(d.lastContact)) : '', { emptyText: 'Jamais' }) + fr(`Étape « ${esc(d.stage)} » depuis`, 'd|' + id + '|stageAt', fdl(d.stageAt)) + fr('Créé le', 'd|' + id + '|created', fdl(d.created)) + fr('Numéro de dossier', 'd|' + id + '|ref', esc(d.ref)))}
       <div class="minilinks">${d.cancelled ? `<button class="link" data-a="uncancel" data-id="${id}">Réactiver le dossier</button>` : `${d.blocked ? '' : U.edit === 'd|' + id + '|blocked' ? `<span class="fl">Raison du blocage</span>${ef('d|' + id + '|blocked', '', { ph: 'Par exemple : en attente du fournisseur' })}` : `<button class="link" data-edit="d|${id}|blocked">Bloquer le dossier</button>`}<button class="link red" data-a="cancel" data-id="${id}">Annuler le dossier</button>`}</div>`;
     return typeBody(d);
   }
@@ -16509,13 +16571,13 @@ function viewNumbers(){
     const id = d.id;
     if(d.type === 'depot' && d.depot){ const x = d.depot;
       return `${F(fr('Prix souhaité', 'dep|' + id + '|wish', eur(x.wish)) + fr('Prix plancher', 'dep|' + id + '|floor', eur(x.floor)) + fr('Commission', 'dep|' + id + '|comm', x.comm + ' %') + fr('Prix de vente', 'dep|' + id + '|sold', eur(x.sold), { emptyText: 'Pas encore vendue' })
-        + frRo('Net vendeur', eur(netSeller(d)), d.stage === 'Vendu' ? 'red' : '') + frRo('En vente depuis', x.since ? days(TODAY, x.since) + ' jours' : '—') + (x.buyer ? frRo('Acheteur', esc(cOf(x.buyer).name)) : '') + fr('Fin du dépôt', 'dep|' + id + '|end', x.end ? fdl(x.end) : ''))}`; }
-    if(d.type === 'entretien') return checks(d) + `<div class="minilinks"><span class="small">${d.offert ? 'Entretien offert (première année).' : ''}</span></div>`;
-    if(d.type === 'sav') return `${F(fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' }) + frRo('Garantie', d.warranty ? 'Oui, sous garantie' : 'Non') + (d.warranty && !d.devis ? frRo('Devis', 'Inutile, sous garantie') : fr('Montant du devis', 'd|' + id + '|devisamt', d.devis ? eur(d.devis.amt) + ' · envoyé le ' + fd(d.devis.sent) : '', { emptyText: 'Pas de devis' })) + (d.devis ? frRo('Accord du client', d.devis.ok ? 'Reçu le ' + fd(d.devis.ok) : 'En attente', d.devis.ok ? 'grn' : 'org') : ''))}
+        + frRo('Net vendeur', eur(netSeller(d)), d.stage === 'Vendu' ? 'red' : '') + fr('En vente depuis le', 'dep|' + id + '|since', x.since ? fdl(x.since) : '', { emptyText: 'Pas en vente' }) + `<div class="fr"><span class="fl">Acheteur</span><button type="button" class="val ${x.buyer ? '' : 'empty'}" data-a="who" data-v="buyer" data-k="${id}">${x.buyer ? esc(cOf(x.buyer).name) : 'Aucun'}</button></div>` + fr('Fin du dépôt', 'dep|' + id + '|end', x.end ? fdl(x.end) : ''))}`; }
+    if(d.type === 'entretien') return Object.entries(d.checklist || {}).map(([k, v]) => `<div class="ckr"><input type="checkbox" data-a="chk" data-id="${id}" data-k="${esc(k)}" aria-label="${esc(k)}" ${v ? 'checked' : ''}>${ef('k|' + id + '|' + k, esc(k), { f: 'label' })}</div>`).join('') + `<div class="addrow"><input id="chk-new" placeholder="Ajouter un point de contrôle" aria-label="Nouveau point"><button class="btn" data-a="chkadd" data-id="${id}">Ajouter</button></div><div class="small">Pour enlever un point, touchez son nom et videz le champ.</div>` + `<div class="minilinks"><span class="small">${d.offert ? 'Entretien offert (première année).' : ''}</span></div>`;
+    if(d.type === 'sav') return `${F(fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' }) + frRo('Garantie', d.warranty ? 'Oui, sous garantie' : 'Non') + (d.warranty && !d.devis ? frRo('Devis', 'Inutile, sous garantie') : fr('Montant du devis', 'd|' + id + '|devisamt', d.devis ? eur(d.devis.amt) : '', { emptyText: 'Pas de devis' })) + (d.devis ? fr('Devis envoyé le', 'd|' + id + '|devissent', d.devis.sent ? fdl(d.devis.sent) : '') + fr('Accord du client', 'd|' + id + '|devisok', d.devis.ok ? 'Reçu le ' + fd(d.devis.ok) : '', { emptyText: 'En attente' }) : ''))}
       <div class="minilinks">${d.devis && !d.devis.ok ? `<button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button>` : ''}<button class="link" data-a="warranty" data-id="${id}">${d.warranty ? 'Retirer la garantie' : 'C\'est sous garantie'}</button></div>`;
-    if(d.type === 'upgrade' && d.upgrade) return `${F(fr('Pièce retirée', 'up|' + id + '|removed', esc(d.upgrade.removed)) + fr('Pièce ajoutée', 'up|' + id + '|added', esc(d.upgrade.added)) + fr('Valeur de reprise', 'up|' + id + '|reprise', eur(d.upgrade.reprise)) + frRo('Différence à payer', eur(d.price)) + fr('Devenir de la pièce reprise', 'up|' + id + '|fate', esc(d.upgrade.fate)))}
+    if(d.type === 'upgrade' && d.upgrade) return `${F(fr('Pièce retirée', 'up|' + id + '|removed', esc(d.upgrade.removed)) + fr('Pièce ajoutée', 'up|' + id + '|added', esc(d.upgrade.added)) + fr('Valeur de reprise', 'up|' + id + '|reprise', eur(d.upgrade.reprise)) + fr('Différence à payer', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }) + fr('Devenir de la pièce reprise', 'up|' + id + '|fate', esc(d.upgrade.fate)))}
       ${d.devis && !d.devis.ok ? `<div class="minilinks"><button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button></div>` : ''}`;
-    if(d.type === 'reprise') return F(fr('Montant de l\'offre', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }) + frRo('Étape', esc(d.stage)));
+    if(d.type === 'reprise') return F(fr('Montant de l\'offre', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }));
     return '';
   }
 
@@ -16525,22 +16587,22 @@ function viewNumbers(){
     return `<div class="part"><div class="pt">${ef(k + 'label', esc(l.label))}<span class="tag ${st.c}">${esc(st.t)}</span></div>
       <div class="fields compact">${l.stock ? frRo('Origine', 'Pris dans le stock, réservé à ce client') : fr('Fournisseur', k + 'supplier', esc(l.supplier))}${fr('Prix d\'achat', k + 'cost', eur(l.cost), { zeroOk: l.stock })}
       ${l.stock || l.recv ? '' : fr('Réception prévue', k + 'eta', l.eta ? `<span class="${l.eta < TODAY ? 'red' : ''}">${fdl(l.eta)}</span>` : '', { emptyText: l.ordered ? 'À saisir' : 'Pas commandée' })}
-      ${l.stock ? '' : fr('Suivi du colis', k + 'track', esc(l.track), { emptyText: 'Aucun' })}</div>
-      ${st.a ? `<div class="minilinks"><button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>${!l.ordered ? `<button class="link" data-a="stock" data-id="${d.id}" data-l="${l.id}">Prendre dans le stock</button>` : ''}</div>` : ''}</div>`;
+      ${l.stock ? '' : fr('Commandée le', k + 'ordered', l.ordered ? fdl(l.ordered) : '', { emptyText: 'Pas commandée' }) + (l.ordered ? fr('Reçue le', k + 'recv', l.recv ? fdl(l.recv) : '', { emptyText: 'Pas reçue' }) : '')}${l.stock ? '' : fr('Suivi du colis', k + 'track', esc(l.track), { emptyText: 'Aucun' })}</div>
+      <div class="minilinks">${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}${l.stock ? `<button class="link" data-a="unstock" data-id="${d.id}" data-l="${l.id}">Finalement, à commander</button>` : !l.ordered ? `<button class="link" data-a="stock" data-id="${d.id}" data-l="${l.id}">Prendre dans le stock</button>` : ''}<button class="link red" data-a="linedel" data-id="${d.id}" data-l="${l.id}">Retirer</button></div></div>`;
   }
   function pairFields(p){
     if(!p || !p.id) return '<div class="small">Aucune paire liée.</div>';
     const w = warranty(p), k = 'p|' + p.id + '|';
     return `<div class="fields">${fr('Modèle', k + 'model', esc(p.model))}${fr('Type', k + 'kind', esc(p.kind), { kind: 'select' })}${fr('Housing', k + 'housing', esc(p.housing))}${fr('Tubes', k + 'tubes', esc(p.tubes))}${fr('FOM', k + 'fom', esc(p.fom))}${fr('Phosphore', k + 'phos', esc(p.phos))}
       ${fr('N° de série gauche (ou unique)', k + 'snL', esc(p.snL))}${p.kind === 'Mono' ? '' : fr('N° de série droit', k + 'snR', esc(p.snR))}${fr('Accessoires', k + 'acc', esc(p.acc), { emptyText: 'Aucun' })}
-      ${frRo('Propriétaire', esc(cOf(p.owners[p.owners.length - 1]).name))}${p.owners.length > 1 ? frRo('Anciens propriétaires', p.owners.slice(0, -1).map(o => esc(cOf(o).name)).join(', ')) : ''}</div>
-      <div class="fields" style="margin-top:6px">${frRo(`Garantie tubes (${SET.tubeYears} ans)`, w ? (w.left < 0 ? 'Expirée le ' + fd(w.tubesEnd) : 'Jusqu\'au ' + fdl(w.tubesEnd)) : 'Démarre à l\'envoi', w && w.left >= 0 && w.left <= 60 ? 'org' : '')}${frRo('Housing et optiques', 'Garantis à vie')}
+      <div class="fr"><span class="fl">Propriétaire</span><button type="button" class="val" data-a="who" data-v="owner" data-k="${p.id}">${esc(cOf(p.owners[p.owners.length - 1]).name)}</button></div>${p.owners.length > 1 ? frRo('Anciens propriétaires', p.owners.slice(0, -1).map(o => esc(cOf(o).name)).join(', ')) : ''}</div>
+      <div class="fields" style="margin-top:6px">${fr('Livrée le (départ des garanties)', k + 'delivered', p.delivered ? fdl(p.delivered) : '', { emptyText: 'Pas encore' })}${frRo(`Garantie tubes (${SET.tubeYears} ans)`, w ? (w.left < 0 ? 'Expirée le ' + fd(w.tubesEnd) : 'Jusqu\'au ' + fdl(w.tubesEnd)) : 'Démarre à l\'envoi', w && w.left >= 0 && w.left <= 60 ? 'org' : '')}${frRo('Housing et optiques', 'Garantis à vie')}
       <div class="fr"><span class="fl">Entretien offert la première année</span><button type="button" class="val ${p.offert === 'disponible' && w ? 'org' : ''}" data-a="offert" data-p="${p.id}">${p.offert === 'disponible' ? (w ? 'Disponible jusqu\'au ' + fd(w.offertEnd) : 'Disponible') : 'Utilisé'}</button></div></div>`;
   }
   function pairHtml(p){
     if(!p) return '';
     const ds = DOSSIERS.filter(d => d.pair === p.id);
-    return `<div class="dos"><div class="dos-top"><div class="dos-name"><h2>${esc(p.model || 'Paire')}</h2><span class="id">${esc(p.kind)}</span></div><div class="dos-mat">${esc(p.tubes)}</div></div>
+    return `<div class="dos"><div class="dos-top"><div class="dos-name"><h2>${ef('p|' + p.id + '|model', esc(p.model), { cls: 'hn', emptyText: 'Modèle à saisir' })}</h2><span class="id">${esc(p.kind)}</span></div><div class="dos-mat">${esc(p.tubes)}</div></div>
       ${sect('sc-pfields', 'Fiche de la paire', '', pairFields(p))}
       ${sect('sc-phist', 'Dossiers de cette paire', ds.length + '', ds.map(d => `<div class="li" data-open="${d.id}" style="cursor:pointer"><div><div class="t">${TYPES[d.type]} · ${esc(cOf(d.client).name)}</div><div class="s">${esc(d.ref)} · ${esc(d.stage)}</div></div><div class="r s">${fd(d.created)}</div></div>`).join(''))}
       ${sect('sc-pmore', 'À venir', '', '<div class="small">Photos (stockage privé) et étiquette QR à coller sur la boîte : prochain lot.</div>')}</div>`;
@@ -16558,7 +16620,7 @@ function openSub(d, k){ U.sel = d.id; U.subFor = d.id; U.sub = k || null; U.edit
 function openPair(id){
   U.pair = id;
   if(isPC() && U.tab === 'paires' && !U.q.trim()){ render(); return; }
-  if(isPC()){ openSheet('Paire', pairHtml(pOf(id))); return; }
+  if(isPC()){ U.tab = 'paires'; U.q = ''; $('#q').value = ''; render(); return; }
   const f = $('#full'); f.dataset.kind = 'pair'; f.dataset.id = id; $('#full-b').innerHTML = pairHtml(pOf(id)); f.classList.add('show'); f.scrollTop = 0;
 }
 function closeFull(){ $('#full').classList.remove('show'); }
@@ -16642,6 +16704,16 @@ sroot.addEventListener('click', e => {
         if(!l.ordered){ l.ordered = TODAY; l.eta = l.eta || D(10); log(d, `${l.label} commandée${l.supplier ? ' chez ' + l.supplier : ''}, prévue le ${fd(l.eta)}`); if(['achat', 'upgrade'].includes(d.type) && d.stage === 'Nouveau') setStep(d, 'En attente de pièces'); toast(`${l.label} : commandée. Touchez la date pour la corriger.`, () => { restore(d, before); render(); }); }
         else { l.recv = TODAY; log(d, l.label + ' reçue'); toast(`${l.label} : reçue${d.lines.every(have) ? '. Toutes les pièces sont là.' : ''}`, () => { restore(d, before); render(); }); }
         render(); return; }
+      case 'addphone': e.stopPropagation(); openDossier(d.id, 'client'); U.edit = 'c|' + d.client + '|phone'; render(); focusEd(); return;
+      case 'who': e.stopPropagation(); whoForm(a.dataset.v, a.dataset.k); return;
+      case 'whoset': whoSave(a.dataset.c); return;
+      case 'whonew': whoSave(null, $('#wq').value.trim()); return;
+      case 'unlink': unlink(d); return;
+      case 'paydel': { const y = d.payments.find(x => x.id === a.dataset.l); if(!y) return; voidPay(d, y); log(d, `Paiement retiré : ${eur(y.amt)} (${y.how.toLowerCase()}, ${fd(y.at)})`); toast(`${eur(y.amt)} retirés`, () => { addPay(d, y.amt, y.how, y.at); render(); }); render(); return; }
+      case 'exdel': { const h = d.hist.find(x => x.id === a.dataset.l); if(!h) return; voidExch(d, h); toast('Échange retiré', () => { log(d, h.t); render(); }); render(); return; }
+      case 'linedel': { const l = d.lines.find(x => x.id === a.dataset.l), k = d.lines.indexOf(l); if(!l) return; d.lines.splice(k, 1); (d._gone = d._gone || []).push(l); log(d, 'Pièce retirée : ' + l.label); toast(`${l.label} : retirée`, () => { d._gone = (d._gone || []).filter(x => x !== l); d.lines.splice(k, 0, l); log(d, 'Pièce remise : ' + l.label); render(); }); render(); return; }
+      case 'unstock': { const l = d.lines.find(x => x.id === a.dataset.l); l.stock = false; if(l.supplier === 'Stock') l.supplier = ''; log(d, l.label + ' : à commander (plus prise dans le stock)'); render(); return; }
+      case 'chkadd': { const v = $('#chk-new').value.trim(); if(!v || v in d.checklist){ $('#chk-new').focus(); return; } d.checklist[v] = false; log(d, 'Point de contrôle ajouté : ' + v); render(); return; }
       case 'offert': { const p = pOf(a.dataset.p); p.offert = p.offert === 'disponible' ? 'utilisé' : 'disponible'; p._dirty = true; const cur = U.sel && byId(U.sel); if(cur) log(cur, 'Entretien offert : ' + p.offert); render(); return; }
       case 'warranty': d.warranty = !d.warranty; log(d, d.warranty ? 'Passé sous garantie' : 'Garantie retirée'); render(); return;
       case 'goto': closeSheet(); if(UNI[a.dataset.v]){ U.stage = 'all'; U.utype = 'all'; U.state = 'actifs'; } U.tab = a.dataset.v; U.q = ''; $('#q').value = ''; closeFull(); render(); scrollTo(0, 0); return;
@@ -16726,6 +16798,7 @@ sroot.addEventListener('input', e => {
   const id = e.target.id;
   if(id === 'q'){ U.q = e.target.value; closeFull(); render(); }
   if(id === 'mt') syncMsg();
+  if(id === 'wq') whoList();
   if(id === 'nc'){ $('#ncid').value = ''; const v = e.target.value.trim().toLowerCase(), vd = v.replace(/\s/g, '');
     const hits = v ? CLIENTS.concat(APPCLIENTS).filter(c => c.name.toLowerCase().includes(v) || (c.email || '').toLowerCase().includes(v) || (vd.length >= 3 && (c.phone || '').replace(/\s/g, '').includes(vd))).slice(0, 6) : [];
     $('#ns').innerHTML = hits.map(c => `<button type="button" data-cid="${c.id}">${esc(c.name)}<small>${esc(c.phone || c.email || '')} · ${c.account ? 'compte appli' : 'sans compte'} · ${DOSSIERS.filter(d => d.client === c.id).length} dossier(s)</small></button>`).join('');
@@ -16737,7 +16810,7 @@ sroot.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.matches('[data-open]')) openDossier(e.target.dataset.open);
   if(e.key === 'Enter' && e.target.matches('[data-pair]')) openPair(e.target.dataset.pair);
   if(e.target.id === 'ed'){ if(e.key === 'Escape'){ e.preventDefault(); U.edit = null; render(); return; } if(e.key === 'Enter' && (e.target.tagName !== 'TEXTAREA' || e.ctrlKey || e.metaKey)){ e.preventDefault(); saveEdit(); return; } }
-  if(e.key === 'Enter' && ['pay-amt', 'line-new', 'note-new'].includes(e.target.id)){ e.preventDefault(); const btn = e.target.parentElement.querySelector('button'); if(btn) btn.click(); return; }
+  if(e.key === 'Enter' && ['pay-amt', 'line-new', 'note-new', 'chk-new'].includes(e.target.id)){ e.preventDefault(); const btn = e.target.parentElement.querySelector('button'); if(btn) btn.click(); return; }
   if(e.key === 'Escape'){ if(U.form) closeSheet(); else if(U.sub){ U.sub = null; render(); } else closeFull(); }
 });
 // colonnes par étape (PC) : glisser une carte sur une autre étape
@@ -16777,7 +16850,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
   function mapClient(r){
     if(r.profile_username){
       const p = (state.profiles || []).find(x => (x.username || '').toLowerCase() === r.profile_username.toLowerCase());
-      return { id: r.id, profile: r.profile_username, name: p ? clientDisplayName(p) : (r.name || r.profile_username), phone: (p && p.telephone) || r.phone || '', email: r.profile_username, ig: r.instagram || '', account: true };
+      return { id: r.id, profile: r.profile_username, prenom: (p && p.prenom) || '', nom: (p && p.nom) || '', name: p ? clientDisplayName(p) : (r.name || r.profile_username), phone: (p && p.telephone) || r.phone || '', email: r.profile_username, ig: r.instagram || '', account: true };
     }
     return { id: r.id, profile: null, name: r.name || 'Client sans nom', phone: r.phone || '', email: r.email || '', ig: r.instagram || '', account: false };
   }
@@ -16785,7 +16858,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
   const mapDossier = r => ({ id: r.id, ref: r.ref || '(nouveau)', type: r.type, client: r.client_id, pair: r.pair_id, mat: r.material, stage: r.stage, stageAt: r.stage_at || r.created_on, blocked: r.blocked_reason || null, cancelled: !!r.cancelled,
     price: +r.price || 0, offert: !!r.offert, warranty: !!r.warranty, promised: r.promised_on || null, promHist: r.prom_hist || [], created: r.created_on || localDate(r.created_at), lastContact: r.last_contact || null,
     next: r.next_contact ? { at: r.next_contact, why: r.next_reason || '' } : null, assignee: r.assignee || null, track: r.track || '', issue: r.issue || '', devis: r.devis || null, depot: r.depot || null, upgrade: r.upgrade || null, checklist: r.checklist || null, docs: r.docs || {}, lines: [], payments: [], hist: [] });
-  const dRow = d => ({ id: d.id, type: d.type, client_id: d.client, pair_id: d.pair || null, material: d.mat, stage: d.stage, stage_at: d.stageAt || TODAY, blocked_reason: d.blocked || null, cancelled: !!d.cancelled, price: d.price || 0, offert: !!d.offert, warranty: !!d.warranty,
+  const dRow = d => ({ id: d.id, ref: d.ref && d.ref !== '(nouveau)' ? d.ref : undefined, created_on: d.created || TODAY, type: d.type, client_id: d.client, pair_id: d.pair || null, material: d.mat, stage: d.stage, stage_at: d.stageAt || TODAY, blocked_reason: d.blocked || null, cancelled: !!d.cancelled, price: d.price || 0, offert: !!d.offert, warranty: !!d.warranty,
     promised_on: d.promised || null, prom_hist: d.promHist || [], last_contact: d.lastContact || null, next_contact: d.next ? d.next.at : null, next_reason: d.next ? d.next.why : null, assignee: d.assignee || null, track: d.track || null, issue: d.issue || null,
     devis: d.devis || null, depot: d.depot || null, upgrade: d.upgrade || null, checklist: d.checklist || null, docs: d.docs || {} });
   const lRow = (d, l, k) => ({ id: l.id, dossier_id: d.id, label: l.label, supplier: l.supplier || null, cost: l.cost || 0, from_stock: !!l.stock, ordered_on: l.ordered || null, eta: l.eta || null, received_on: l.recv || null, track: l.track || null, sort: k });
@@ -16804,8 +16877,10 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
       APPCLIENTS = (state.profiles || []).filter(p => !p.is_master && !linked.has((p.username || '').toLowerCase())).map(p => ({ id: 'prof:' + p.username, name: clientDisplayName(p), phone: p.telephone || '', email: p.username, account: true }));
       PAIRS = pa.map(mapPair);
       const map = new Map(ds.map(r => [r.id, mapDossier(r)]));
-      li.forEach(r => { const d = map.get(r.dossier_id); if(d) d.lines.push({ id: r.id, label: r.label, supplier: r.supplier || '', cost: +r.cost || 0, stock: !!r.from_stock, ordered: r.ordered_on || null, eta: r.eta || null, recv: r.received_on || null, track: r.track || '' }); });
-      py.forEach(r => { const d = map.get(r.dossier_id); if(d) d.payments.push({ id: r.id, at: r.paid_on, amt: +r.amount || 0, how: r.method }); });
+      li.forEach(r => { const d = map.get(r.dossier_id); if(d && r.sort >= 0) // rang négatif = pièce retirée
+        d.lines.push({ id: r.id, label: r.label, supplier: r.supplier || '', cost: +r.cost || 0, stock: !!r.from_stock, ordered: r.ordered_on || null, eta: r.eta || null, recv: r.received_on || null, track: r.track || '' }); });
+      const voided = new Set(py.filter(r => String(r.method).startsWith(VOID)).map(r => r.method.slice(VOID.length)));
+      py.forEach(r => { const d = map.get(r.dossier_id); if(d && !voided.has(r.id) && !String(r.method).startsWith(VOID)) d.payments.push({ id: r.id, at: r.paid_on, amt: +r.amount || 0, how: r.method }); });
       evs.forEach(r => { const d = map.get(r.dossier_id); if(d) d.hist.push({ id: r.id, at: localDate(r.at), by: r.by_name || r.by_email || '', t: r.text }); });
       DOSSIERS = [...map.values()].sort((a, b) => (b.created || '').localeCompare(a.created || ''));
       const masters = (state.profiles || []).filter(p => p.is_master);
@@ -16840,10 +16915,11 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
       const r1 = await sb.from('sc_dossiers').upsert(dRow(d)); if(r1.error) throw r1.error;
       const ops = [];
       if(d.lines.length) ops.push(sb.from('sc_lines').upsert(d.lines.map((l, k) => lRow(d, l, k))));
-      const np = d.payments.filter(p => p._new); np.forEach(p => { p._new = false; });
+      const gone = d._gone || []; d._gone = []; if(gone.length) ops.push(sb.from('sc_lines').upsert(gone.map(l => lRow(d, l, -1))));
+      const np = d.payments.concat(d._voids || []).filter(p => p._new); d._voids = []; np.forEach(p => { p._new = false; });
       if(np.length) ops.push(sb.from('sc_payments').insert(np.map(p => ({ id: p.id, dossier_id: d.id, paid_on: p.at, amount: p.amt, method: p.how, created_by: SET.me }))));
       const ne = d.hist.filter(h => h._new); ne.forEach(h => { h._new = false; });
-      if(ne.length) ops.push(sb.from('sc_events').insert(ne.map(h => ({ id: h.id, dossier_id: d.id, by_name: h.by, text: h.t }))));
+      if(ne.length) ops.push(sb.from('sc_events').insert(ne.map(h => ({ id: h.id, dossier_id: d.id, by_name: h.by, text: h.t, ...(h.at && h.at !== TODAY ? { at: h.at + 'T12:00:00' } : {}) }))));
       const res = await Promise.all(ops); const bad = res.find(x => x && x.error); if(bad) throw bad.error;
     }catch(err){ toast("Enregistrement impossible : " + ((err && err.message) || err) + '. Les données vont être rechargées.'); pendingReload = true; }
     finally{ savingCount--; if(savingCount === 0 && pendingReload && !U.form){ pendingReload = false; load(); } }
@@ -16853,24 +16929,66 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
     DOSSIERS.forEach(d => { if(d._dirty){ d._dirty = false; persist(d); } });
     PAIRS.forEach(p => { if(p._dirty){ p._dirty = false; savePair(p); } });
   }
+  // Fiche client : reprise si elle existe, créée sinon (compte appli relié, ou simple nom)
+  async function ensureClient(f){
+    const cid = f.clientId;
+    if(cid && !cid.startsWith('prof:')) return cid;
+    const row = cid ? { id: uuid(), profile_username: cid.slice(5), created_by: SET.me } : { id: uuid(), name: f.name, phone: f.phone || null, created_by: SET.me };
+    const { error } = await sb.from('sc_clients').insert(row); if(error) throw error;
+    CLIENTS.push(mapClient(row)); if(cid) APPCLIENTS = APPCLIENTS.filter(c => c.id !== cid);
+    return row.id;
+  }
+  // Remplacer une personne : client du dossier, acheteur d'un dépôt ou propriétaire d'une paire
+  function whoForm(kind, id){
+    const t = { client: 'Changer de client', buyer: 'Choisir l\'acheteur', owner: 'Changer de propriétaire' }[kind];
+    openSheet(t, `<div class="f"><label for="wq">Chercher ou créer</label><input id="wq" placeholder="Nom, téléphone ou e-mail" autocomplete="off"></div><div class="menu" id="wl"></div>`, { who: kind, id });
+    whoList(); setTimeout(() => { const i = $('#wq'); if(i) i.focus(); }, 80);
+  }
+  function whoList(){
+    const v = $('#wq').value.trim(), q = v.toLowerCase(), qd = q.replace(/\s/g, '');
+    const all = CLIENTS.concat(APPCLIENTS).filter(c => !q || [c.name, c.email].some(x => (x || '').toLowerCase().includes(q)) || (qd.length >= 3 && (c.phone || '').replace(/\s/g, '').includes(qd))).slice(0, 8);
+    $('#wl').innerHTML = (v ? `<button data-a="whonew">Créer « ${esc(v)} » <small>nouveau client</small></button>` : '') + all.map(c => `<button data-a="whoset" data-c="${esc(c.id)}">${esc(c.name)} <small>${esc(c.phone || c.email || 'sans contact')}</small></button>`).join('');
+  }
+  async function whoSave(cid, name){
+    const F0 = U.form; if(!F0 || F0.busy) return; F0.busy = true;
+    try{
+      const nid = await ensureClient({ clientId: cid, name }), nm = cOf(nid).name;
+      if(F0.who === 'owner'){ const p = pOf(F0.id), was = cOf(p.owners[p.owners.length - 1]).name; p.owners = p.owners.slice(0, -1).filter(o => o !== nid).concat(nid); p._dirty = true; DOSSIERS.filter(d => d.pair === p.id).forEach(d => log(d, `Paire : propriétaire ${was} → ${nm}`)); }
+      else { const d = byId(F0.id);
+        if(F0.who === 'buyer'){ d.depot.buyer = nid; log(d, 'Acheteur : ' + nm); }
+        else if(d.client !== nid){ const old = d.client, p = pOf(d.pair); log(d, `Client : ${cOf(old).name} → ${nm}`); d.client = nid;
+          if(p && p.owners[p.owners.length - 1] === old && !DOSSIERS.some(x => x !== d && x.pair === p.id)){ p.owners = p.owners.slice(0, -1).concat(nid); p._dirty = true; } } }
+      closeSheet(); toast('Enregistré : ' + nm); render();
+    }catch(err){ F0.busy = false; toast('Enregistrement impossible : ' + ((err && err.message) || err)); }
+  }
+  // Client relié à un compte : on corrige la fiche du compte elle-même, pour ne jamais avoir deux versions
+  async function saveProfile(c, f, v){
+    const col = { prenom: 'prenom', nom: 'nom', phone: 'telephone' }[f], prof = (state.profiles || []).find(p => (p.username || '').toLowerCase() === c.profile.toLowerCase());
+    const old = c[f];
+    c[f] = v; c.name = [c.prenom, c.nom].filter(Boolean).join(' ') || c.profile;
+    savingCount++;
+    try{
+      const { data, error } = await sb.from('profiles').update({ [col]: v }).eq('username', prof ? prof.username : c.profile).select();
+      if(error) throw error; if(!data || !data.length) throw new Error('compte introuvable ou non autorisé');
+      if(prof) prof[col] = v;
+    }catch(err){ c[f] = old; c.name = [c.prenom, c.nom].filter(Boolean).join(' ') || c.profile; toast('Compte non modifié : ' + ((err && err.message) || err)); render(); }
+    finally{ savingCount--; if(savingCount === 0 && pendingReload && !U.form){ pendingReload = false; load(); } }
+  }
+  async function unlink(d){
+    const c = cOf(d.client), row = { profile_username: null, name: c.name, phone: c.phone || null, email: c.email || null };
+    const { error } = await sb.from('sc_clients').update(row).eq('id', c.id);
+    if(error){ toast('Impossible : ' + error.message); return; }
+    log(d, 'Client détaché du compte ' + c.profile); toast('Détaché du compte. Sa fiche se modifie maintenant à part.'); render(); load();
+  }
   async function createDossier(f){
-    let cid = f.clientId;
-    if(cid && cid.startsWith('prof:')){
-      const row = { id: uuid(), profile_username: cid.slice(5), created_by: SET.me };
-      const { error } = await sb.from('sc_clients').insert(row); if(error) throw error;
-      CLIENTS.push(mapClient(row)); APPCLIENTS = APPCLIENTS.filter(c => c.id !== cid); cid = row.id;
-    } else if(!cid){
-      const row = { id: uuid(), name: f.name, phone: f.phone || null, created_by: SET.me };
-      const { error } = await sb.from('sc_clients').insert(row); if(error) throw error;
-      CLIENTS.push(mapClient(row)); cid = row.id;
-    }
+    const cid = await ensureClient(f);
     const parts = f.mat.split(' · ');
     const p = { id: uuid(), kind: '', model: parts[0], housing: parts[0], tubes: parts[1] || '', fom: '', phos: '', snL: '', snR: '', acc: '', owners: [cid], delivered: null, offert: 'disponible' };
     { const { error } = await sb.from('sc_pairs').insert(pRow(p)); if(error) throw error; }
     PAIRS.push(p);
     const tpl = TEMPLATES.find(t => t.mat === f.mat);
     const d = { id: uuid(), ref: '(nouveau)', type: f.type, client: cid, pair: p.id, mat: f.mat, stage: FLOW[f.type][0], stageAt: TODAY, blocked: null, cancelled: false, price: tpl ? tpl.price : 0, offert: false, warranty: false, payments: [], promised: f.promised || null, promHist: [], created: TODAY,
-      lastContact: TODAY, next: null, assignee: SET.me, track: '', issue: '', devis: null, depot: null, upgrade: null, checklist: null, lines: tpl ? tpl.lines.map(l => L(l[0], l[1], l[2])) : [], docs: {}, hist: [] };
+      lastContact: TODAY, next: null, assignee: SET.me, track: '', issue: '', devis: null, depot: null, upgrade: null, checklist: null, lines: tpl ? tpl.lines.map(l => { const last = DOSSIERS.filter(x => !x.cancelled).flatMap(x => x.lines).find(x => x.label === l[0] && x.cost > 0 && !x.stock && !/^Fournisseur [A-C]$/.test(x.supplier)); return L(l[0], last ? last.supplier : '', last ? last.cost : 0); }) : [], docs: {}, hist: [] };
     if(f.type === 'depot') d.depot = { wish: 0, floor: 0, comm: 15, sold: 0, buyer: null, since: null, end: D(90) };
     if(f.type === 'entretien') d.checklist = { Optiques: false, Joints: false, Purge: false, Collimation: false, Électronique: false, Tubes: false };
     if(f.type === 'upgrade') d.upgrade = { reprise: 0, removed: '', added: '', fate: '' };
@@ -16920,7 +17038,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
     sroot = host.attachShadow({ mode: 'open' });
     sroot.innerHTML = `<style>${SC_CSS}</style>` + SHELL;
     wrap = sroot.getElementById('scroot');
-    new ResizeObserver(() => { const pc = wrap.clientWidth >= 980; if(pc !== wrap.classList.contains('pc')){ wrap.classList.toggle('pc', pc); closeFull(); render(); } }).observe(wrap);
+    new ResizeObserver(() => { if(!wrap) return; const pc = wrap.clientWidth >= 980; if(pc !== wrap.classList.contains('pc')){ wrap.classList.toggle('pc', pc); closeFull(); render(); } }).observe(wrap);
     bind();
   }
   return {
