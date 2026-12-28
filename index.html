@@ -1341,6 +1341,122 @@
   #ov-cal .oc-catdel{border:1px solid var(--border);background:var(--surface);border-radius:10px;height:40px;font-size:18px;color:var(--text-dim)}
   #ov-cal .oc-catdel:hover{color:var(--danger);border-color:var(--danger)}
   #ov-cal .oc-catadd{justify-self:start}
+
+/* ===== Lot 71 : une couleur et un logo par onglet ===== */
+.sx-accueil,body[data-sec="accueil"]{--u:#8FEF3D;--u-s:rgba(143,239,61,.14);--u-b:rgba(143,239,61,.34)}
+.sx-agenda,body[data-sec="agenda"]{--u:#FFD166;--u-s:rgba(255,209,102,.14);--u-b:rgba(255,209,102,.34)}
+.sx-suivi,body[data-sec="suivi"]{--u:#FF92B8;--u-s:rgba(255,146,184,.14);--u-b:rgba(255,146,184,.34)}
+.sx-location,body[data-sec="location"]{--u:#7BA5FF;--u-s:rgba(123,165,255,.14);--u-b:rgba(123,165,255,.36)}
+.sx-clients,body[data-sec="clients"]{--u:#C08CFF;--u-s:rgba(192,140,255,.14);--u-b:rgba(192,140,255,.36)}
+.sx-gestion,body[data-sec="gestion"]{--u:#35D6C4;--u-s:rgba(53,214,196,.13);--u-b:rgba(53,214,196,.34)}
+:root{--u-ink:#080B08}
+
+/* menu de gauche */
+.nav button.nv{gap:13px;padding:9px 10px;font-size:15px;font-weight:600;border-radius:16px;color:var(--text-dim)}
+.nav button.nv .nvi{width:38px;height:38px;border-radius:12px;background:var(--u-s);color:var(--u);display:flex;align-items:center;justify-content:center;flex:none}
+.nav button.nv .nvi svg{width:20px;height:20px;opacity:1}
+.nav button.nv:hover{color:var(--text)}
+.nav button.nv.active{background:var(--u-s);color:var(--text)}
+.nav button.nv.active .nvi{background:var(--u);color:var(--u-ink)}
+.nav button.nv .badge-dot{margin-left:auto}
+
+/* sous-onglets, en haut de chaque page */
+.ov-subs{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.ov-subs button{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text-dim);font-size:15px;font-weight:600}
+.ov-subs button svg{width:19px;height:19px;color:var(--u);flex:none}
+.ov-subs button:hover{color:var(--text);border-color:var(--u-b)}
+.ov-subs button.on{background:var(--u-s);border-color:var(--u);color:var(--u)}
+.ov-subs .sm{display:none}
+.ov-nb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--danger);color:#fff;font-size:12px;font-weight:700}
+
+/* en-tête de page */
+.main .ov-head{margin-bottom:20px;align-items:center}
+.ov-ht{display:flex;align-items:center;gap:15px;min-width:0;flex:1 1 320px}
+.ov-ht>div{min-width:0}
+.ov-ico{width:54px;height:54px;border-radius:16px;background:var(--u-s);color:var(--u);display:flex;align-items:center;justify-content:center;flex:none}
+.ov-ico svg{width:28px;height:28px}
+.main .ov-head h1{color:var(--u);line-height:1.08}
+.main .ov-head .desc{margin-top:3px}
+
+/* interrupteur : une page, deux modes */
+.ov-modes{display:inline-flex;gap:4px;padding:4px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.035);margin:0 0 20px;max-width:100%}
+.ov-modes button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:12px;background:none;color:var(--text-dim);font-size:15px;font-weight:600}
+.ov-modes button svg{width:18px;height:18px;flex:none}
+.ov-modes button:hover{color:var(--text)}
+.ov-modes button.on{background:var(--u);color:var(--u-ink);font-weight:700}
+
+/* les pages prennent la couleur de leur onglet (le vert reste réservé à « payé », « validé »...) */
+.main .btn-primary{background:var(--u);color:var(--u-ink);box-shadow:none}
+.main .btn-primary:hover{background:var(--u);filter:brightness(1.08)}
+.main .ul-chip.on{background:var(--u-s);border-color:var(--u);color:var(--u)}
+.main .mission-card2 .mission-icon:not([style]){background:var(--u-s);color:var(--u)}
+
+/* accueil : une tuile par onglet */
+.ov-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.ov-tile{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 11px;text-align:left;padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:inset 0 4px 0 var(--u);transition:background .16s var(--ease),border-color .16s var(--ease)}
+.ov-tile:hover{background:var(--surface-hover);border-color:var(--u-b)}
+.ov-tile .ic{width:36px;height:36px;border-radius:11px;background:var(--u-s);color:var(--u);display:flex;align-items:center;justify-content:center}
+.ov-tile .ic svg{width:20px;height:20px}
+.ov-tile .tl{font-weight:700;font-size:15px;color:var(--u);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov-tile b{grid-column:1/3;font-family:var(--font-disp);font-size:38px;line-height:1.05;margin-top:10px;color:var(--text-faint)}
+.ov-tile.hot b{color:var(--text)}
+.ov-tile .ts{grid-column:1/3;font-size:14px;color:var(--text-dim)}
+.ov-tile.hot .ts{color:var(--amber);font-weight:600}
+
+@media (max-width:1180px){.ov-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .ov-subs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}
+  .ov-subs button{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;font-size:14px}
+  .ov-subs button svg{width:22px;height:22px}
+  .ov-subs button span.lg,.ov-subs button span.sm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ov-subs .ov-nb{position:absolute;top:5px;right:calc(50% - 26px)}
+  .ov-subs.n4 .lg,.ov-subs.n5 .lg{display:none}
+  .ov-subs.n4 .sm,.ov-subs.n5 .sm{display:block}
+  .ov-ht{flex:1 1 100%;width:100%}
+  .ov-ico{width:48px;height:48px;border-radius:14px}
+  .ov-ico svg{width:25px;height:25px}
+  .main .ov-head{align-items:stretch;gap:14px;margin-bottom:16px}
+  .main .ov-head h1{font-size:27px}
+  .ov-modes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:16px}
+  .ov-modes button{padding:0 8px;min-height:46px}
+  .bottom-nav button{color:var(--text-dim);font-size:11.5px;gap:4px;padding:8px 1px 7px}
+  .bottom-nav button svg{width:22px;height:22px;color:var(--u);opacity:.85}
+  .bottom-nav button.active{background:var(--u-s);color:var(--u)}
+  .bottom-nav button.active svg{opacity:1}
+  .ov-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ov-tile{padding:14px}
+  .ov-tile b{font-size:32px;margin-top:6px}
+}
+
+/* restes de vert dans les pages colorées */
+.gestion-date-head{--accent:var(--u);--accent-soft:var(--u-s);--accent-soft-2:var(--u-b)}
+.main .ul-chip.on b{color:var(--u)}
+.adv-tabs button[aria-pressed=true]{background:var(--u);color:var(--u-ink)}
+.main .btn-primary kbd{color:inherit}
+.modal .btn-primary{background:var(--u);color:var(--u-ink);box-shadow:none}
+.hamburger{color:var(--text)}
+.ov-ic2{width:42px;height:42px;border-radius:13px;background:var(--u-s);color:var(--u);display:flex;align-items:center;justify-content:center;flex:none}
+.ov-ic2 svg{width:22px;height:22px}
+.list-row.ov-dem{flex-direction:column;align-items:stretch;gap:12px}
+.ov-dem-t{display:flex;align-items:center;gap:13px}
+.ov-tile.cal b{color:var(--text)}
+.ov-tile .ts::first-letter{text-transform:uppercase}
+/* la barre d'XP du client reste sur l'accueil et dans Avantages, pas sur chaque page */
+body[data-sec="location"] .main .xp-card,body[data-sec="suivi"] .main .xp-card{display:none}
+@media (max-width:860px){
+  .main .ul-chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 0;scrollbar-width:none;max-width:100%}
+  .main .ul-chips::-webkit-scrollbar{display:none}
+  .main .ul-chips>*{flex:none}
+  .main .ul-chip{font-size:14px;padding:10px 14px}
+  .ov-modes.n3 button svg{display:none}
+  .ov-modes.n3 button{padding:0 4px}
+  body[data-sec="gestion"] .main .list-row .btn-row{display:grid!important;grid-template-columns:1fr 1fr;width:100%}
+  body[data-sec="location"] .main .btn-row{flex-direction:row}
+  body[data-sec="location"] .main .btn-row .btn{width:auto;flex:1 1 auto}
+  .ov-tiles .ov-tile:first-child:nth-last-child(odd){grid-column:1/3}
+  .db-short kbd{display:none}
+}
+@media (max-width:380px){.ov-modes button{font-size:14px;gap:6px;padding:0 5px}.ov-modes button svg{width:16px;height:16px}}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -2693,7 +2809,7 @@ let state = {
   authError: "",
   authNotice: "",
   sidebarOpen: false,
-  navOpenGroups: { 'gestion-group': false, 'missions-group': false, 'commercial-group': false },
+  navLast: {}, // Lot 71 : dernière page consultée dans chaque onglet
   modal: null,
   bookingError: "",
   answerError: "",
@@ -2774,7 +2890,7 @@ function registerServiceWorker(){
 // cohérent avec ce que le client voit déjà dans l'app une fois ouverte.
 function totalUnreadBadgeCount(u){
   if(!u || u.is_master) return 0;
-  return clientNavDef().reduce((sum, item) => sum + (typeof item.badge === 'function' ? (item.badge(u) || 0) : 0), 0);
+  return clientNavDef().reduce((sum, item) => sum + navCount(item, u), 0);
 }
 function updateAppBadge(u){
   if(!('setAppBadge' in navigator)) return;
@@ -5551,7 +5667,7 @@ async function toggleMasterAccess(username){
   if(!p || username === state.session?.username) return;
   const give = !p.is_master;
   const msg = give
-    ? `Donner l'accès ADMIN à ${clientDisplayName(p)} (${username}) ?\n\nCe compte aura exactement les mêmes droits que toi : réservations, finances, contrats, utilisateurs, documents, calendriers… À ne faire que pour un membre de l'équipe.`
+    ? `Donner l'accès ADMIN à ${clientDisplayName(p)} (${username}) ?\n\nCe compte aura exactement les mêmes droits que toi : réservations, contrats, utilisateurs, documents, calendriers… À ne faire que pour un membre de l'équipe.`
     : `Retirer l'accès admin à ${clientDisplayName(p)} (${username}) ?\n\nIl redeviendra un compte client classique.`;
   if(!confirm(msg)) return;
   const { data, error } = await sb.from('profiles').update({ is_master: give }).eq('username', username).select().single();
@@ -5985,7 +6101,7 @@ window.confirmGenerateContract = async (e, username) => {
   const p = state.profiles.find(x => x.username === username);
   const missingClient = ['nom','prenom','adresse','telephone','numero_cni'].filter(f => !p[f]);
   if(missingClient.length){
-    errEl.innerHTML = `<div class="msg msg-error">Impossible de générer : fiche client incomplète (${missingClient.join(', ')}). Complétez-la (onglet Utilisateurs) avant de générer le contrat.</div>`;
+    errEl.innerHTML = `<div class="msg msg-error">Impossible de générer : fiche client incomplète (${missingClient.join(', ')}). Complétez-la (Clients › Comptes) avant de générer le contrat.</div>`;
     return;
   }
   // Confirmation (toute action ayant une répercussion sur un client) : régénérer écrase le contrat
@@ -6536,102 +6652,205 @@ window.codePadPress = (d) => {
 };
 
 /* ---------- Sidebar / nav ---------- */
-// Structure de nav data-driven : chaque entrée master peut porter un "badge" (compteur de
-// notification) et/ou un "sub" (sous-onglets repliables). Les ids des sous-onglets sont ceux
-// utilisés par le routeur (state.view) ; les ids de groupe ("gestion-group", "missions-group")
-// ne sont JAMAIS des vues elles-mêmes, seulement des repères de rangement dans le menu.
+/* ===== Lot 71 : l'appli rangée en 6 onglets, chacun avec sa couleur et son logo =====
+   Un onglet principal -> des sous-onglets (en haut de la page, sur mobile comme sur PC) -> et, quand deux
+   pages parlaient du même sujet (créer / valider une mission, stock / catalogue...), une seule page avec un
+   interrupteur (« modes »). Les identifiants de vue (state.view) restent ceux d'avant : liens, notifications
+   et recherche continuent de fonctionner. */
+const ovIco = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const OVI = {
+  home: ovIco('<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>'),
+  agenda: ovIco('<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/><path d="M7.5 13.500h3M13.5 13.500h3M7.5 17h3"/>'),
+  suivi: ovIco('<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>'),
+  cle: ovIco('<circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.200M16 7l3 3M13.5 9.500l2 2"/>'),
+  clients: ovIco('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.600c2.1.8 3.5 2.7 3.5 5.4"/>'),
+  gestion: ovIco('<path d="M4 21v-6M4 11V3M12 21v-9M12 8V3M20 21v-4M20 13V3M1.5 15h5M9.5 8h5M17.5 17h5"/>'),
+  resa: ovIco('<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/><path d="m8.5 15 2.3 2.3 4.7-4.6"/>'),
+  contrat: ovIco('<path d="M14 2.500H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path d="M14 2.500v5h5"/><path d="M8.5 17c1.5-3 2.5-3 3 0 .8-1.5 2-1.5 4 0"/>'),
+  jvn: ovIco('<circle cx="7" cy="14.5" r="4"/><circle cx="17" cy="14.5" r="4"/><path d="M11 14.500h2M7 10.500V6.500h3v3M17 10.500V6.500h-3v3M10 7.500h4"/>'),
+  boite: ovIco('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+  vitrine: ovIco('<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>'),
+  compte: ovIco('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'),
+  proprio: ovIco('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="12" cy="12" r="2"/><path d="M12 14v4M12 16.500h1.8"/>'),
+  messages: ovIco('<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.500h8M8 12h5"/>'),
+  canal: ovIco('<path d="M3 10v4l11 5V5z"/><path d="M14 8.500a4 4 0 0 1 0 7M6.5 15.500V19a1.5 1.5 0 0 0 3 0v-2"/>'),
+  panier: ovIco('<path d="M2.5 3.500h3l2.3 11.500h10.400l2.3-8H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'),
+  missions: ovIco('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'),
+  modele: ovIco('<path d="M8 7V4.5a2 2 0 0 1 2-2h7l3.5 3.500V15a2 2 0 0 1-2 2H16"/><rect x="3.5" y="7" width="12.5" height="14.5" rx="2"/><path d="M7 12h5.500M7 16h3.5"/>'),
+  valider: ovIco('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.700L16 9.5"/>'),
+  creer: ovIco('<path d="M4 20h4L19.5 8.500a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/>'),
+  cadeau: ovIco('<path d="M20 12v9H4v-9M2.5 7h19v5h-19zM12 21V7"/><path d="M12 7C10 3 5 3 5 6s4 3 7 1ZM12 7c2-4 7-4 7-1s-4 3-7 1Z"/>'),
+  avent: ovIco('<path d="M12 2.5 7.5 8h2.200L5.5 13.500h3L4 19h16l-4.5-5.500h3L14.3 8h2.200zM12 19v3"/>'),
+  reduc: ovIco('<path d="M20.6 13.4 13.4 20.600a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.600a2 2 0 0 1 0 2.800z"/><circle cx="7.5" cy="7.5" r="1.4"/>'),
+  parc: ovIco('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+};
+// Libellés des nouveaux regroupements côté client, dans les 5 langues de l'appli.
+const OVN = {
+  louer: { fr: 'Louer', en: 'Rent', es: 'Alquilar', it: 'Noleggio', de: 'Mieten' },
+  avantages: { fr: 'Avantages', en: 'Perks', es: 'Ventajas', it: 'Vantaggi', de: 'Vorteile' },
+  compte: { fr: 'Compte', en: 'Account', es: 'Cuenta', it: 'Account', de: 'Konto' },
+};
+const ovn = k => OVN[k][effectiveLang()] || OVN[k].en;
+
+const NAVB = {
+  resa: () => state.bookings.filter(b => b.status === 'demande').length,
+  contrats: () => state.contracts.filter(c => c.signed_at && c.signed_seen_by_master === false).length + state.contracts.filter(c => contractIsStaleFor(c.username)).length,
+  proprio: () => state.owner_contracts.filter(oc => oc.signed_at && oc.signed_seen_by_master === false).length,
+  conv: () => state.messages.filter(m => !m.sender_is_master && !m.seen_by_master).length,
+  canaux: () => { const u = currentProfile(); return u ? channelsForUser(u.username).reduce((s, c) => s + channelUnreadCount(c.id, u.username), 0) : 0; },
+  missions: () => state.completions.filter(c => c.status === 'attente').length,
+  gagner: () => state.redemptions.filter(r => r.status === 'attente').length,
+};
 function masterNavDef(){
   return [
-    { id: "dashboard", label: "Tableau de bord", shortLabel: "Tableau" },
-    // Lot 63 : calendrier de l'équipe (Lamar, Le H et les utilisateurs ajoutés).
-    { id: "agenda", label: "Calendrier", shortLabel: "Agenda", icon: "agenda", badge: () => calPendingInvitesCount() },
-    // Lot 68 : suivi clientèle (dossiers, paires, pièces, paiements, appels à passer).
-    { id: "suivi", label: "Suivi clientèle", shortLabel: "Suivi", icon: "suivi", badge: () => (window.ovSuivi ? ovSuivi.badge() : 0) },
-    // Les DEUX systèmes de contrat (location vs propriétaire) sont volontairement regroupés et
-    // nommés en miroir ("Contrats de location" / "Contrats propriétaire") juste après
-    // "Réservations", pour qu'on ne les confonde plus : l'un gère le client qui loue, l'autre le
-    // tiers qui met du matériel en location via la Plateforme (mandat de gestion, reversement).
-    { id: "gestion-group", label: "Gestion", icon: "gestion",
-      badge: () => state.bookings.filter(b => b.status === 'demande').length
-        + state.contracts.filter(c => c.signed_at && c.signed_seen_by_master === false).length
-        + state.owner_contracts.filter(oc => oc.signed_at && oc.signed_seen_by_master === false).length,
-      sub: [
-        { id: "gestion", label: "Réservations", badge: () => state.bookings.filter(b => b.status === 'demande').length },
-        { id: "contrats", label: "Contrats de location", badge: () => state.contracts.filter(c => c.signed_at && c.signed_seen_by_master === false).length + state.contracts.filter(c => contractIsStaleFor(c.username)).length },
-        { id: "gestion-proprietaires", label: "Contrats propriétaire", badge: () => state.owner_contracts.filter(oc => oc.signed_at && oc.signed_seen_by_master === false).length },
-        { id: "stock", label: "Stock" },
-        { id: "catalogue", label: "Catalogue" },
-      ] },
-    // Lot 37 : "Utilisateurs" passe en groupe avec deux sous-onglets — "Comptes" (liste existante,
-    // inchangée) et "Suivi réservation" (nouveau : où les clients s'arrêtent dans le parcours de
-    // réservation). La pastille reprend le nombre de paniers abandonnés NON ENCORE VUS (et non le
-    // total) — elle se vide à l'ouverture de l'onglet, voir markFunnelAbandonedSeen dans goto().
-    { id: "utilisateurs-group", label: "Utilisateurs", shortLabel: "Clients", icon: "utilisateurs",
-      badge: () => funnelUnseenAbandonedCount(),
-      sub: [
-        { id: "utilisateurs", label: "Comptes" },
-        { id: "utilisateurs-suivi", label: "Suivi réservation", badge: () => funnelUnseenAbandonedCount() },
-      ] },
-    { id: "finances", label: "Finances", icon: "finances" },
-    // Lot 67 : groupe « Commercial » (Entreprises, Tâches) retiré du menu à la demande de l'équipe ;
-    // les pages et les données restent en place (aucune suppression).
-    // Lot 39 : "Messages" devient un groupe avec deux sous-onglets — "Conversations" (fils privés
-    // 1-à-1, inchangé) et "Canaux" (nouveau : fils de groupe pour donner les mêmes directives à
-    // plusieurs clients concernés par une même opération). La pastille du groupe additionne les deux.
-    { id: "messages-group", label: "Messages", icon: "messages",
-      badge: () => {
-        const privateUnread = state.messages.filter(m => !m.sender_is_master && !m.seen_by_master).length;
-        const u = currentProfile();
-        const channelsUnread = u ? channelsForUser(u.username).reduce((sum, c) => sum + channelUnreadCount(c.id, u.username), 0) : 0;
-        return privateUnread + channelsUnread;
-      },
-      sub: [
-        { id: "messages", label: "Conversations", badge: () => state.messages.filter(m => !m.sender_is_master && !m.seen_by_master).length },
-        { id: "canaux", label: "Canaux", badge: () => {
-          const u = currentProfile();
-          return u ? channelsForUser(u.username).reduce((sum, c) => sum + channelUnreadCount(c.id, u.username), 0) : 0;
-        } },
-      ] },
-    { id: "missions-group", label: "Missions", icon: "missions",
-      badge: () => state.completions.filter(c => c.status === 'attente').length,
-      sub: [
-        { id: "missions-validation", label: "Validation", badge: () => state.completions.filter(c => c.status === 'attente').length },
-        { id: "missions-creation", label: "Création" },
-      ] },
-    { id: "recompenses", label: "À gagner", badge: () => state.redemptions.filter(r => r.status === 'attente').length },
-    { id: "avent-master", label: "Calendrier Avent", shortLabel: "Avent", icon: "avent" },
+    { id: 'dashboard', label: 'Accueil', icon: 'home', sec: 'accueil' },
+    { id: 'agenda', label: 'Calendrier', shortLabel: 'Agenda', icon: 'agenda', sec: 'agenda', badge: () => calPendingInvitesCount() },
+    { id: 'suivi', label: 'Suivi clientèle', shortLabel: 'Suivi', icon: 'suivi', sec: 'suivi', badge: () => (window.ovSuivi ? ovSuivi.badge() : 0) },
+    { id: 'sec-location', label: 'Location', icon: 'cle', sec: 'location', sub: [
+      { id: 'gestion', label: 'Réservations', icon: 'resa', badge: NAVB.resa },
+      // Les deux contrats (client qui loue / propriétaire qui confie son matériel) : une page, deux modes.
+      { id: 'contrats', label: 'Contrats', icon: 'contrat', modes: [
+        { id: 'contrats', label: 'Clients', icon: 'compte', badge: NAVB.contrats },
+        { id: 'gestion-proprietaires', label: 'Propriétaires', icon: 'proprio', badge: NAVB.proprio },
+        { id: 'contrats-modeles', label: 'Modèles', icon: 'modele' } ] },
+      { id: 'stock', label: 'Matériel', icon: 'jvn', modes: [
+        { id: 'stock', label: 'Stock', icon: 'boite' },
+        { id: 'catalogue', label: 'Catalogue', icon: 'vitrine' } ] } ] },
+    { id: 'sec-clients', label: 'Clients', icon: 'clients', sec: 'clients', sub: [
+      { id: 'utilisateurs', label: 'Comptes', icon: 'compte' },
+      { id: 'messages', label: 'Messages', icon: 'messages', modes: [
+        { id: 'messages', label: 'Conversations', icon: 'messages', badge: NAVB.conv },
+        { id: 'canaux', label: 'Canaux', icon: 'canal', badge: NAVB.canaux } ] },
+      { id: 'utilisateurs-suivi', label: 'Paniers', icon: 'panier', badge: () => funnelUnseenAbandonedCount() } ] },
+    { id: 'sec-gestion', label: 'Gestion', icon: 'gestion', sec: 'gestion', sub: [
+      { id: 'missions-validation', label: 'Missions', icon: 'missions', modes: [
+        { id: 'missions-validation', label: 'À valider', icon: 'valider', badge: NAVB.missions },
+        { id: 'missions-creation', label: 'Créer et modifier', icon: 'creer' } ] },
+      { id: 'recompenses-demandes', label: 'À gagner', icon: 'cadeau', modes: [
+        { id: 'recompenses-demandes', label: 'À valider', icon: 'valider', badge: NAVB.gagner },
+        { id: 'recompenses', label: 'Créer et modifier', icon: 'creer' } ] },
+      { id: 'avent-master', label: 'Avent', icon: 'avent' } ] },
   ];
 }
 function clientNavDef(){
-  const u = currentProfile();
-  const items = [
-    { id: "accueil", label: t('nav.accueil') },
-    ...(advClientTabVisible() ? [{ id: "avent", label: tx("Calendrier de l'Avent", 'Advent calendar'), shortLabel: tx('Avent', 'Advent'), icon: "avent", badge: () => advBadge() }] : []),
-    // Lot 67 : calendrier de l'Avent désactivé -> les coupons gagnés restent dans « Mes réductions ».
-    ...(redTabVisible() ? [{ id: "reductions", label: tx('Mes réductions', 'My discounts'), shortLabel: tx('Réductions', 'Discounts'), icon: "reductions", badge: () => redBadge() }] : []),
-    { id: "catalogue", label: t('nav.catalogue'), shortLabel: t('nav.catalogue.short') },
-    { id: "planning", label: t('nav.planning'), shortLabel: t('nav.planning.short') },
-    { id: "messages", label: t('nav.messages'), icon: "messages",
-      badge: (u) => state.messages.filter(m => m.username === u.username && m.sender_is_master && !m.seen_by_client).length },
-    { id: "missions", label: t('nav.missions'), badge: (u) => state.completions.filter(c => c.username === u.username && c.status !== 'attente' && c.client_seen === false).length },
-    { id: "recompenses", label: t('nav.recompenses'), badge: (u) => state.redemptions.filter(r => r.username === u.username && r.status !== 'attente' && r.client_seen === false).length },
-    // "Mes contrats" regroupe le Contrat de Location ET, si un Contrat Propriétaire lui a été
-    // envoyé, ce dernier aussi (voir renderContratClient) — pas d'onglet séparé, et surtout pas
-    // de mention "Propriétaire" pour un compte qui n'a jamais reçu ce contrat, même si is_owner
-    // est vrai (ce drapeau sert seulement en coulisses, côté master).
-    { id: "contrat", label: t('nav.contrat'), shortLabel: t('nav.contrat.short'), badge: (u) => {
-      const c = state.contracts.find(x => x.username === u.username);
-      const oc = state.owner_contracts.find(x => x.username === u.username);
-      return ((c && !c.signed_at) ? 1 : 0) + ((oc && !oc.signed_at) ? 1 : 0);
-    } },
+  const u = currentProfile(), me = u ? u.username : '';
+  const linkedCal = u && !u.is_master && (state.calendars || []).some(c => (c.owner_username || '').toLowerCase() === u.username.toLowerCase());
+  const one = (it) => it.sub.length === 1 ? { ...it.sub[0], sec: it.sec } : it;
+  return [
+    { id: 'accueil', label: t('nav.accueil'), icon: 'home', sec: 'accueil' },
+    { id: 'sec-louer', label: ovn('louer'), icon: 'cle', sec: 'location', sub: [
+      { id: 'catalogue', label: t('nav.catalogue'), icon: 'jvn' },
+      { id: 'planning', label: t('nav.planning'), shortLabel: t('nav.planning.short'), icon: 'resa' },
+      // Le contrat propriétaire éventuel s'affiche dans cette même page (voir renderContratClient).
+      { id: 'contrat', label: t('nav.contrat'), shortLabel: t('nav.contrat.short'), icon: 'contrat', badge: () => {
+        const c = state.contracts.find(x => x.username === me), oc = state.owner_contracts.find(x => x.username === me);
+        return ((c && !c.signed_at) ? 1 : 0) + ((oc && !oc.signed_at) ? 1 : 0); } },
+      // Lot 51 : espace des propriétaires, seulement pour un compte marqué Propriétaire.
+      ...(u && u.is_owner && !u.is_master ? [{ id: 'mon-parc', label: 'Mon parc', shortLabel: 'Parc', icon: 'parc' }] : []) ] },
+    { id: 'sec-avantages', label: ovn('avantages'), icon: 'cadeau', sec: 'gestion', sub: [
+      { id: 'missions', label: t('nav.missions'), icon: 'missions', badge: () => state.completions.filter(c => c.username === me && c.status !== 'attente' && c.client_seen === false).length },
+      { id: 'recompenses', label: t('nav.recompenses'), icon: 'cadeau', badge: () => state.redemptions.filter(r => r.username === me && r.status !== 'attente' && r.client_seen === false).length },
+      ...(advClientTabVisible() ? [{ id: 'avent', label: tx("Calendrier de l'Avent", 'Advent calendar'), shortLabel: tx('Avent', 'Advent'), icon: 'avent', badge: () => advBadge() }] : []),
+      ...(redTabVisible() ? [{ id: 'reductions', label: tx('Mes réductions', 'My discounts'), shortLabel: tx('Réductions', 'Discounts'), icon: 'reduc', badge: () => redBadge() }] : []) ] },
+    { id: 'messages', label: t('nav.messages'), icon: 'messages', sec: 'clients', badge: () => state.messages.filter(m => m.username === me && m.sender_is_master && !m.seen_by_client).length },
+    one({ id: 'sec-compte', label: ovn('compte'), icon: 'compte', sec: 'suivi', sub: [
+      { id: 'profil', label: t('nav.profil'), shortLabel: t('nav.profil.short'), icon: 'compte' },
+      ...(linkedCal ? [{ id: 'agenda', label: tx('Calendrier', 'Calendar'), icon: 'agenda', badge: () => calPendingInvitesCount() }] : []) ] }),
   ];
-  // Lot 51 : espace des propriétaires (visibilité sur les revenus de leurs exemplaires). Jamais affiché
-  // pour un compte qui n'est pas marqué Propriétaire par le master.
-  if(u && u.is_owner && !u.is_master) items.push({ id: "mon-parc", label: "Mon parc", shortLabel: "Parc" });
-  // Lot 63 : onglet Calendrier visible uniquement si l'équipe a lié un calendrier à ce compte.
-  if(u && !u.is_master && (state.calendars || []).some(c => (c.owner_username || '').toLowerCase() === u.username.toLowerCase())) items.push({ id: "agenda", label: tx('Calendrier', 'Calendar'), shortLabel: tx('Agenda', 'Calendar'), icon: "agenda", badge: () => calPendingInvitesCount() });
-  items.push({ id: "profil", label: t('nav.profil'), shortLabel: t('nav.profil.short') });
-  return items;
+}
+/* --- Lecture de la structure --- */
+const navSubViews = s => s.modes ? s.modes.map(m => m.id) : [s.id];
+const navViews = it => it.sub ? it.sub.flatMap(navSubViews) : [it.id];
+const navCount = (n, u) => n.modes ? n.modes.reduce((a, m) => a + navCount(m, u), 0) : n.sub ? n.sub.reduce((a, s) => a + navCount(s, u), 0) : (n.badge ? (n.badge(u) || 0) : 0);
+const navDefFor = () => { const u = currentProfile(); return u && u.is_master ? masterNavDef() : clientNavDef(); };
+// Un onglet rouvre la dernière page consultée dedans (mémoire de la session seulement).
+window.navOpen = (id) => {
+  const def = navDefFor(), it = def.find(x => x.id === id); if(!it) return;
+  const last = (state.navLast || {})[id], views = navViews(it);
+  goto(views.includes(last) && state.view !== last ? last : views[0]);
+};
+window.navOpenSub = (id) => {
+  for(const it of navDefFor()) for(const s of (it.sub || [])) if(s.id === id){ const last = (state.navLast || {})['s:' + id], v = navSubViews(s); goto(v.includes(last) ? last : v[0]); return; }
+};
+function navRemember(){
+  const m = state.navLast = state.navLast || {};
+  navDefFor().forEach(it => { if(!navViews(it).includes(state.view)) return; m[it.id] = state.view; (it.sub || []).forEach(s => { if(navSubViews(s).includes(state.view)) m['s:' + s.id] = state.view; }); });
+}
+const navBadge = (n, cls) => n > 0 ? `<span class="${cls}">${n > 99 ? '99+' : n}</span>` : '';
+
+/* --- En-tête de page : sous-onglets, logo et couleur de l'onglet, interrupteur de mode --- */
+function navSubTabsHtml(){
+  const u = currentProfile(), it = navDefFor().find(x => navViews(x).includes(state.view));
+  if(!it || !it.sub || it.sub.length < 2) return '';
+  return `<nav class="ov-subs n${it.sub.length}" aria-label="${esc(it.label)}">${it.sub.map(s => { const on = navSubViews(s).includes(state.view);
+    return `<button type="button" class="${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''} onclick="navOpenSub('${s.id}')">${OVI[s.icon] || ''}<span class="lg">${esc(s.label)}</span><span class="sm">${esc(s.shortLabel || s.label)}</span>${navBadge(navCount(s, u), 'ov-nb')}</button>`; }).join('')}</nav>`;
+}
+function navDecorate(){
+  const u = currentProfile(), main = document.querySelector('#app .main'); if(!u || !main) return;
+  const it = navDefFor().find(x => navViews(x).includes(state.view)); if(!it) return;
+  const sub = (it.sub || []).find(s => navSubViews(s).includes(state.view));
+  const mode = sub && sub.modes && sub.modes.find(m => m.id === state.view);
+  const head = main.querySelector('.topbar, .db-top, .adv-mhead');
+  if(head && !head.querySelector('.ov-ico')){
+    const first = head.firstElementChild, w = document.createElement('div'), ic = document.createElement('span');
+    w.className = 'ov-ht'; ic.className = 'ov-ico'; ic.innerHTML = OVI[(sub || it).icon] || '';
+    head.insertBefore(w, first); w.append(ic, first); head.classList.add('ov-head');
+  }
+  if(mode){
+    const m = document.createElement('div'); m.className = 'ov-modes n' + sub.modes.length; m.setAttribute('role', 'group'); m.setAttribute('aria-label', sub.label);
+    m.innerHTML = sub.modes.map(x => `<button type="button" class="${x.id === state.view ? 'on' : ''}" aria-pressed="${x.id === state.view}" onclick="goto('${x.id}')">${OVI[x.icon] || ''}<span>${esc(x.label)}</span>${navBadge(navCount(x, u), 'ov-nb')}</button>`).join('');
+    if(head) head.after(m); else { const s = main.querySelector('.ov-subs'); s ? s.after(m) : main.prepend(m); }
+  }
+}
+/* --- Accueil de l'équipe : une tuile par onglet, avec ce qui attend --- */
+function homeTilesHtml(){
+  const u = currentProfile(), today = todayStr(), d = new Date();
+  const moves = (state.bookings || []).filter(b => ['accepte', 'loue'].includes(b.status) && (b.start_date === today || b.end_date === today)).length;
+  const s = n => n > 1 ? 's' : '';
+  const info = {
+    agenda: n => n ? n + ' invitation' + s(n) : d.toLocaleDateString('fr-FR', { weekday: 'long' }),
+    suivi: n => n ? n + ' à traiter' : 'tout est à jour',
+    'sec-location': n => n ? n + ' à traiter' : moves ? moves + ' mouvement' + s(moves) + " aujourd'hui" : 'rien en attente',
+    'sec-clients': n => n ? n + ' à voir' : 'rien à voir',
+    'sec-gestion': n => n ? n + ' à valider' : 'rien à valider',
+  };
+  return `<div class="ov-tiles">${navFor(true).filter(it => info[it.id]).map(it => { const n = navCount(it, u), cal = it.id === 'agenda', wait = it.id === 'suivi' && !(window.ovSuivi && ovSuivi.ready());
+    return `<button type="button" class="ov-tile sx-${it.sec} ${n ? 'hot' : cal ? 'cal' : ''}" onclick="navOpen('${it.id}')"><span class="ic">${OVI[it.icon]}</span><span class="tl">${esc(cal ? it.label : it.shortLabel || it.label)}</span><b>${cal ? d.getDate() : wait ? '…' : n}</b><span class="ts">${esc(wait ? 'chargement' : info[it.id](n))}</span></button>`; }).join('')}</div>`;
+}
+
+/* --- Contrats › Modèles : les documents vierges, séparés de la liste des contrats des clients --- */
+function renderContratsModeles(){
+  return `
+    <div class="topbar"><div><h1>Contrats</h1><div class="desc">Les documents vierges et communs à tous.</div></div></div>
+    <div class="panel">
+      <div class="section-title">Contrats vierges, visibles par l'équipe seulement</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">${platformDocRowHtml('contrat_locataire_type', 'Contrat de location')}${platformDocRowHtml('contrat_proprietaire_type', 'Contrat propriétaire')}</div>
+    </div>
+    <div class="panel">
+      <div class="section-title">Documents que tous les clients voient dans leur profil</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">${platformDocRowHtml('cgu', "Conditions générales d'utilisation (CGU)")}${platformDocRowHtml('vetuste', "Grille d'usure et de vétusté")}</div>
+    </div>`;
+}
+
+/* --- À gagner › À valider : les demandes d'échange, sorties des fiches récompenses --- */
+function redemptionRowHtml(r){
+  const p = state.profiles.find(x => x.username === r.username), w = state.rewards.find(x => x.id === r.reward_id), wait = r.status === 'attente';
+  return `<div class="list-row ov-dem">
+    <div class="ov-dem-t"><span class="ov-ic2">${OVI.cadeau}</span><div style="min-width:0;flex:1;"><div class="t-title">${esc(w ? w.name : 'Récompense supprimée')}</div><div class="t-desc">${esc(p ? clientDisplayName(p) : r.username)} · le ${fmtDate(r.requested_at)}${w ? ' · ' + w.xp_cost + ' XP' : ''}</div></div>
+      ${wait ? '' : statusPillHtml(r.status === 'validee' ? 'accepte' : 'refuse')}</div>
+    ${r.status === 'validee' ? `<div class="t-desc">${r.shipping_address ? 'Envoyer à : ' + esc(r.shipping_address) : "En attente de l'adresse du client"}</div>` : ''}
+    ${wait ? `<div class="btn-row" style="display:flex;gap:8px;"><button class="btn btn-primary btn-sm" onclick="validateRedemption('${r.id}')">Valider</button><button class="btn btn-ghost btn-sm" onclick="rejectRedemption('${r.id}')">Refuser</button></div>` : ''}
+  </div>`;
+}
+function renderRecompensesDemandes(){
+  const all = state.redemptions.filter(r => state.rewards.some(w => w.id === r.reward_id)), by = (a, b) => (b.requested_at || '').localeCompare(a.requested_at || '');
+  const wait = all.filter(r => r.status === 'attente').sort((a, b) => by(b, a)), past = all.filter(r => r.status !== 'attente').sort(by).slice(0, 20), orphans = orphanRedemptions();
+  const list = a => `<div style="display:flex;flex-direction:column;gap:10px;">${a.join('')}</div>`;
+  return `
+    <div class="topbar"><div><h1>À gagner</h1><div class="desc">Les récompenses demandées par les clients.</div></div></div>
+    ${wait.length ? list(wait.map(redemptionRowHtml)) : '<div class="empty">Aucune demande en attente.</div>'}
+    ${past.length ? `<div class="section-title" style="margin-top:28px;">Déjà traitées</div>${list(past.map(redemptionRowHtml))}` : ''}
+    ${orphans.length ? `<div class="section-title" style="margin-top:28px;">Demandes liées à une récompense supprimée</div>${list(orphans.map(orphanRedemptionRowHtml))}` : ''}`;
 }
 // Ordre des onglets du master, personnalisable en glissant-déposant. Enregistré sur le profil
 // master en base (colonne nav_order, Lot 8) pour retrouver le même ordre à la prochaine
@@ -6676,25 +6895,9 @@ function navFor(isMaster){
   return getMasterNavOrder().map(id => byId[id]).filter(Boolean);
 }
 function navItemHtml(item, u, isMaster){
-  const badgeCount = item.badge ? item.badge(u) : 0;
-  const badgeHtml = badgeCount>0 ? `<span class="badge-dot">${badgeCount>99?'99+':badgeCount}</span>` : '';
-  const dragAttrs = isMaster ? ` draggable="true" data-nav-id="${item.id}" ondragstart="navDragStart(event,'${item.id}')" ondragend="navDragEnd(event)"` : '';
-  if(item.sub){
-    const isOpen = !!state.navOpenGroups[item.id];
-    const isSubActive = item.sub.some(s => s.id === state.view);
-    return `
-      <div class="nav-group" ondragover="navDragOver(event)" ondragleave="navDragLeave(event)" ondrop="navDrop(event,'${item.id}')">
-        <button type="button"${dragAttrs} class="${isSubActive?'active':''}" onclick="toggleNavGroup('${item.id}')">${iconFor(item.icon || item.id)}<span>${esc(item.label)}</span>${badgeHtml}<span class="nav-chevron ${isOpen?'open':''}">›</span></button>
-        <div class="nav-sub ${isOpen?'open':''}">
-          ${item.sub.map(s => {
-            const subBadge = s.badge ? s.badge(u) : 0;
-            const subBadgeHtml = subBadge>0 ? `<span class="badge-dot">${subBadge>99?'99+':subBadge}</span>` : '';
-            return `<button type="button" class="${state.view===s.id?'active':''}" onclick="goto('${s.id}')"><span>${esc(s.label)}</span>${subBadgeHtml}</button>`;
-          }).join('')}
-        </div>
-      </div>`;
-  }
-  return `<button type="button"${dragAttrs} class="${state.view===item.id?'active':''}" onclick="goto('${item.id}')" ondragover="navDragOver(event)" ondragleave="navDragLeave(event)" ondrop="navDrop(event,'${item.id}')">${iconFor(item.icon || item.id)}<span>${esc(item.label)}</span>${badgeHtml}</button>`;
+  const dragAttrs = isMaster ? ` draggable="true" data-nav-id="${item.id}" ondragstart="navDragStart(event,'${item.id}')" ondragend="navDragEnd(event)" ondragover="navDragOver(event)" ondragleave="navDragLeave(event)" ondrop="navDrop(event,'${item.id}')"` : '';
+  const on = navViews(item).includes(state.view);
+  return `<button type="button"${dragAttrs} class="nv sx-${item.sec} ${on ? 'active' : ''}" ${on ? 'aria-current="page"' : ''} onclick="navOpen('${item.id}')"><span class="nvi">${OVI[item.icon] || ''}</span><span>${esc(item.label)}</span>${navBadge(navCount(item, u), 'badge-dot')}</button>`;
 }
 // Lot 64 : invitations de calendrier en attente pour MES calendriers (lié à mon e-mail ; pour un compte
 // équipe, aussi les calendriers sans compte qu'il gère) — pastille de l'onglet Calendrier.
@@ -6732,21 +6935,13 @@ function renderSidebar(){
 }
 
 // Barre de navigation mobile (icônes en bas d'écran, client + master) : reprend exactement les
-// mêmes entrées/badges que la sidebar (navFor), donc toujours synchronisée avec elle. Un onglet
-// "groupe" (Gestion, Missions côté master) pointe vers son premier sous-onglet au tap ; les autres
-// sous-onglets restent accessibles via le menu ☰ complet, qui reste disponible tel quel.
+// mêmes entrées/badges que la sidebar (navFor), donc toujours synchronisée avec elle. Lot 71 : un
+// onglet rouvre sa dernière page ; ses sous-onglets sont en haut de la page (navSubTabsHtml).
 function renderBottomNav(){
   const u = currentProfile();
   const isMaster = u.is_master;
-  const items = navFor(isMaster).map(item => {
-    const targetId = item.sub ? item.sub[0].id : item.id;
-    const active = item.sub ? item.sub.some(s => s.id === state.view) : state.view === item.id;
-    const badgeCount = item.badge ? item.badge(u) : 0;
-    const badgeHtml = badgeCount>0 ? `<span class="bn-badge">${badgeCount>99?'99+':badgeCount}</span>` : '';
-    return `<button type="button" class="${active?'active':''}" onclick="goto('${targetId}')">${iconFor(item.icon || item.id)}<span class="bn-label">${esc(item.shortLabel || item.label)}</span>${badgeHtml}</button>`;
-  }).join('');
-  // Lot 51 : au-delà de 8 onglets (propriétaire), seul l'onglet actif garde son libellé, pour éviter les textes tronqués.
-  return `<div class="bottom-nav${navFor(isMaster).length > 8 ? ' dense' : ''}">${items}</div>`;
+  const items = navFor(isMaster).map(item => `<button type="button" class="sx-${item.sec} ${navViews(item).includes(state.view) ? 'active' : ''}" onclick="navOpen('${item.id}')">${OVI[item.icon] || ''}<span class="bn-label">${esc(item.shortLabel || item.label)}</span>${navBadge(navCount(item, u), 'bn-badge')}</button>`).join('');
+  return `<div class="bottom-nav">${items}</div>`;
 }
 
 /* ---------- Accueil (client) ---------- */
@@ -6831,7 +7026,7 @@ function renderCatalogue(){
   }).join("");
   return `
     <div class="topbar">
-      <div><h1>${esc(t('catalogue.title'))}</h1><div class="desc">${u.is_master ? "Gérez le matériel disponible à la location." : esc(t('catalogue.desc.client'))}</div></div>
+      <div><h1>${u.is_master ? 'Matériel' : esc(t('catalogue.title'))}</h1><div class="desc">${u.is_master ? "Les fiches que voient les clients." : esc(t('catalogue.desc.client'))}</div></div>
       ${xpBarHtml(u)}
     </div>
     ${u.is_master ? `<button class="btn btn-primary btn-sm" style="width:auto;margin-bottom:18px;" onclick="openNewItemModal()">+ Ajouter un matériel</button>` : ''}
@@ -6870,10 +7065,16 @@ function renderMesReservations(){
 }
 
 /* ---------- Gestion location (équipe) ---------- */
+// Lot 71 : filtres d'encaissement (remplacent l'onglet Finances), mêmes règles que les chiffres de l'accueil.
+const GESTION_MONEY = {
+  unpaid: b => FIN_RENTAL_STATUSES.includes(b.status) && !b.paid,
+  overdue: b => FIN_RENTAL_STATUSES.includes(b.status) && !b.paid && (b.status === 'retourne' || (b.end_date && b.end_date < todayStr())),
+  paid: b => FIN_RENTAL_STATUSES.includes(b.status) && !!b.paid && String(finPaidDate(b)).slice(0, 7) === todayStr().slice(0, 7),
+};
 function gestionFilteredSorted(){
   const q = (state.gestionSearch||'').trim().toLowerCase();
   let list = state.bookings.filter(b => {
-    if(state.gestionFilter === 'todo' ? !gbNeedsAction(b) : (state.gestionFilter !== 'all' && b.status !== state.gestionFilter)) return false;
+    if(GESTION_MONEY[state.gestionFilter] ? !GESTION_MONEY[state.gestionFilter](b) : state.gestionFilter === 'todo' ? !gbNeedsAction(b) : (state.gestionFilter !== 'all' && b.status !== state.gestionFilter)) return false;
     if(!q) return true;
     const p = state.profiles.find(x => x.username === b.username);
     const item = state.items.find(i => i.id === b.item_id);
@@ -7252,8 +7453,8 @@ function renderGestionLocation(){
   const totalCount = groups.reduce((sum, g) => sum + g.bookings.length, 0);
   return `
     <div class="topbar">
-      <div><h1>Gestion location</h1><div class="desc">Recherchez, filtrez et faites avancer chaque location : demande → acceptée → louée → retournée.</div></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openClosuresModal()" title="Plages de dates où aucune demande de location n'est possible">Fermetures de location</button><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openBookingOpsModal()" title="Noms des opérations par date">Opérations</button><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openBookingCalendarModal()" title="Calendrier des locations">${tacticalIconSvg('calendar',{size:16})} Calendrier</button></div>
+      <div><h1>Réservations</h1><div class="desc">Demande, acceptée, louée, retournée.</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openClosuresModal()" title="Plages de dates où aucune demande de location n'est possible">Fermetures de location</button><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openBookingOpsModal()" title="Noms des opérations par date">Opérations</button><button type="button" class="btn btn-ghost" style="width:auto;" onclick="openBookingCalendarModal()" >${tacticalIconSvg('calendar',{size:16})} Vue calendrier</button></div>
     </div>
     <div class="filter-bar">
       <input type="text" placeholder="Rechercher un client, un matériel, une opération..." value="${esc(state.gestionSearch)}" oninput="onGestionSearch(this.value)">
@@ -7529,7 +7730,7 @@ function dashboardAlertsHtml(){
   const items = [
     { count: state.bookings.filter(b => b.status === 'demande').length, label: 'Demande(s) de location', sub: 'à accepter ou refuser', icon: 'clock', color: 'var(--amber)', soft: 'var(--amber-soft)', view: 'gestion' },
     { count: state.completions.filter(c => c.status === 'attente').length, label: 'Mission(s) à valider', sub: 'soumises par des clients', icon: 'check-circle', color: 'var(--blue)', soft: 'var(--blue-soft)', view: 'missions-validation' },
-    { count: state.redemptions.filter(r => r.status === 'attente').length, label: 'Récompense(s) à traiter', sub: "demande(s) d'échange", icon: 'medal', color: 'var(--violet)', soft: 'var(--violet-soft)', view: 'recompenses' },
+    { count: state.redemptions.filter(r => r.status === 'attente').length, label: 'Récompense(s) à traiter', sub: "demande(s) d'échange", icon: 'medal', color: 'var(--violet)', soft: 'var(--violet-soft)', view: 'recompenses-demandes' },
     { count: state.contracts.filter(c => c.signed_at && c.signed_seen_by_master === false).length, label: 'Contrat(s) de location signé(s)', sub: 'non consultés', icon: 'signature-pen', color: 'var(--accent)', soft: 'var(--accent-soft)', view: 'contrats' },
     { count: state.owner_contracts.filter(oc => oc.signed_at && oc.signed_seen_by_master === false).length, label: 'Contrat(s) propriétaire signé(s)', sub: 'non consultés', icon: 'house', color: 'var(--blue)', soft: 'var(--blue-soft)', view: 'gestion-proprietaires' },
   ].filter(x => x.count > 0);
@@ -7676,8 +7877,8 @@ function renderMissions(){
       <div><h1>${esc(t('missions.title'))}</h1><div class="desc">${isMaster ? "Créez des missions, regroupez-les par thème, et validez les soumissions des clients." : esc(t('missions.desc.client'))}</div></div>
       ${xpBarHtml(u)}
     </div>
-    <div class="panel" style="border-left:3px solid var(--accent);margin-bottom:22px;padding:16px 20px;display:flex;align-items:center;gap:12px;">
-      <span style="font-size:20px;line-height:1;flex-shrink:0;">🌙</span>
+    <div class="panel" style="margin-bottom:22px;padding:14px 16px;display:flex;align-items:center;gap:13px;">
+      <span class="ov-ic2">${OVI.missions}</span>
       <div style="font-size:13.5px;color:var(--text-dim);line-height:1.55;">${esc(t('missions.launchNotice'))}</div>
     </div>
     ${isMaster ? `<div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
@@ -7762,7 +7963,7 @@ function renderMissionsCreation(){
 
   return `
     <div class="topbar">
-      <div><h1>Missions — Création</h1><div class="desc">Créez des missions, regroupez-les par thème. La validation des soumissions se fait dans le sous-onglet « Validation ».</div></div>
+      <div><h1>Missions</h1><div class="desc">Créez les missions et rangez-les par groupe.</div></div>
       <button type="button" class="btn btn-ghost" style="width:auto;" onclick="openTasksCalendarModal()" title="Calendrier des rendez-vous">${tacticalIconSvg('calendar',{size:16})} Calendrier des rendez-vous</button>
     </div>
     <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
@@ -7843,7 +8044,7 @@ function renderMissionsValidation(){
   const pending = validationFilteredPending();
   const recent = validationFilteredRecent();
   return `
-    <div class="topbar"><div><h1>Missions — Validation${allPendingCount ? ` (${allPendingCount})` : ''}</h1><div class="desc">Passez en revue chaque soumission de client et créditez l'XP. La création des missions se fait dans le sous-onglet « Création ».</div></div></div>
+    <div class="topbar"><div><h1>Missions</h1><div class="desc">Vérifiez les missions envoyées par les clients, puis créditez l'XP.</div></div></div>
     <div class="filter-bar">
       <input type="text" placeholder="Rechercher un client par nom..." value="${esc(state.validationSearch)}" oninput="onValidationSearch(this.value)">
     </div>
@@ -7862,7 +8063,6 @@ function rewardCardHtml(r, isMaster, u){
   const myRedemption = !isMaster ? myActiveRedemption(r.id, u.username) : null;
   const available = !isMaster ? u.xp - totalXpSpentOrPending(u.username) : 0;
   const canAfford = !isMaster && available >= r.xp_cost;
-  const allRedemptions = isMaster ? state.redemptions.filter(x => x.reward_id === r.id).sort((a,b)=>(b.requested_at||'').localeCompare(a.requested_at||'')) : [];
   let clientBlock = '';
   if(!isMaster){
     if(!myRedemption){
@@ -7887,15 +8087,6 @@ function rewardCardHtml(r, isMaster, u){
       <h3>${esc(trField(r,'name'))}</h3>
       ${r.description ? `<div class="card-desc">${esc(trField(r,'description'))}</div>` : ''}
       ${clientBlock}
-      ${isMaster && allRedemptions.length ? `<div>${allRedemptions.map(rd => `
-        <div class="submission-row" style="flex-direction:column;align-items:stretch;gap:4px;">
-          <div style="display:flex;justify-content:space-between;"><span>${esc(rd.username)}</span><span>${fmtDate(rd.requested_at)}</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            ${statusPillHtml(rd.status === 'attente' ? 'demande' : rd.status === 'validee' ? 'accepte' : 'refuse')}
-            ${rd.status === 'attente' ? `<div class="btn-row" style="display:flex;gap:6px;"><button class="btn btn-primary btn-sm" onclick="validateRedemption('${rd.id}')">Valider</button><button class="btn btn-ghost btn-sm" onclick="rejectRedemption('${rd.id}')">Refuser</button></div>` : ''}
-          </div>
-          ${rd.status === 'validee' ? `<div style="font-size:12px;color:var(--text-dim);">${rd.shipping_address ? `Adresse : ${esc(rd.shipping_address)}` : "En attente de l'adresse du client"}</div>` : ''}
-        </div>`).join("")}</div>` : ''}
       ${isMaster ? `<div class="card-foot"><button class="btn btn-ghost btn-sm" style="flex:1;" onclick="openEditRewardModal('${r.id}')">Modifier</button><button class="btn btn-danger btn-sm" style="flex:1;" onclick="deleteReward('${r.id}')">Supprimer</button></div>` : ''}
     </div>`;
 }
@@ -7913,19 +8104,14 @@ function renderRecompenses(){
   const rewards = state.rewards.slice().sort((a,b) => a.xp_cost - b.xp_cost);
   const cards = rewards.map(r => rewardCardHtml(r, isMaster, u)).join("");
   const available = !isMaster ? u.xp - totalXpSpentOrPending(u.username) : 0;
-  const orphans = isMaster ? orphanRedemptions() : [];
   return `
     <div class="topbar">
-      <div><h1>${esc(t('recompenses.title'))}</h1><div class="desc">${isMaster ? "Créez des récompenses échangeables contre de l'XP et validez les demandes d'échange." : esc(t('recompenses.desc.client'))}</div></div>
+      <div><h1>${esc(t('recompenses.title'))}</h1><div class="desc">${isMaster ? "Ce que les clients peuvent obtenir avec leur XP." : esc(t('recompenses.desc.client'))}</div></div>
       ${xpBarHtml(u)}
     </div>
     ${!isMaster ? `<div class="panel" style="margin-bottom:18px;"><div class="section-title" style="margin-bottom:0;">${esc(t('recompenses.available'))}<strong style="color:var(--accent);">${available}</strong></div></div>` : ''}
     ${isMaster ? `<button class="btn btn-primary btn-sm" style="width:auto;margin-bottom:18px;" onclick="openNewRewardModal()">+ Créer une récompense</button>` : ''}
     ${rewards.length ? `<div class="grid">${cards}</div>` : `<div class="empty">${esc(t('recompenses.empty'))}</div>`}
-    ${orphans.length ? `
-      <div class="section-title" style="margin-top:26px;">Demandes liées à une récompense supprimée</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">${orphans.map(orphanRedemptionRowHtml).join("")}</div>
-    ` : ''}
   `;
 }
 
@@ -8059,7 +8245,7 @@ function refreshUsersView(){
 function renderUtilisateurs(){
   const list = usersFilteredSorted();
   return `
-    <div class="topbar"><div><h1>Utilisateurs</h1><div class="desc">Tous les comptes Owls Vision. <span id="users-count">${usersCountText(list.length)}</span></div></div>
+    <div class="topbar"><div><h1>Comptes</h1><div class="desc">Tous les comptes Owls Vision. <span id="users-count">${usersCountText(list.length)}</span></div></div>
       <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openNewManualUserModal()">+ Créer un utilisateur</button>
     </div>
     <div class="filter-bar">
@@ -8250,7 +8436,7 @@ function renderUtilisateursFunnel(){
   const base = counts.modelCount || 1;
   const pct = (n) => Math.round(n / base * 100);
   return `
-    <div class="topbar"><div><h1>Suivi réservation</h1><div class="desc">Les clients qui ont commencé une réservation sans l'envoyer. Un seul panier par client, le plus récent en premier.</div></div></div>
+    <div class="topbar"><div><h1>Paniers</h1><div class="desc">Clients qui ont commencé une réservation sans l'envoyer.</div></div></div>
 
     <div class="panel" style="margin-bottom:18px;">
       <h2 class="ul-h2">À relancer <span class="status-pill pending">${relance.length}</span></h2>
@@ -8565,7 +8751,7 @@ function renderChannelsMaster(){
   const selMembers = sel ? channelMemberProfiles(sel.id).filter(p => p.username !== u.username) : [];
   const msgs = sel ? state.channelMessages.filter(m => m.channel_id === sel.id) : [];
   return `
-    <div class="topbar"><div><h1>Canaux</h1><div class="desc">Regroupez les clients concernés par une même opération pour leur donner des directives en direct, à tous à la fois.</div></div></div>
+    <div class="topbar"><div><h1>Messages</h1><div class="desc">Un fil commun pour tous les clients d'une opération.</div></div></div>
     <div class="chat-wrap ${state.channelsMobileOpen?'thread-open':''} ${sel?'has-detail':''}">
       <div class="chat-list-pane">
         <div style="padding:12px 12px 0;"><button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="openNewChannelModal()">+ Nouveau canal</button></div>
@@ -9573,7 +9759,7 @@ window.finSetSalesFilter = (f) => { state.finSalesFilter = f; finRefreshInner();
 let ovPal = { open: false, q: '', idx: 0, results: [] };
 function ovPaletteIndex(){
   const out = [];
-  navFor(true).forEach(it => (it.sub || [it]).forEach(s => out.push({ kind: 'Page', icon: 'doc', label: s.label, sub: it.sub ? it.label : '', hay: (s.label + ' ' + it.label).toLowerCase(), run: () => goto(s.id) })));
+  navFor(true).forEach(it => (it.sub || [it]).forEach(s => (s.modes || [s]).forEach(m => out.push({ kind: 'Page', icon: 'doc', label: s.modes ? s.label + ' : ' + m.label : s.label, sub: it.sub ? it.label : '', hay: (m.label + ' ' + s.label + ' ' + it.label).toLowerCase(), run: () => goto(m.id) }))));
   state.profiles.filter(p => !p.is_master).forEach(p => {
     const name = clientDisplayName(p) || p.username;
     out.push({ kind: 'Client', icon: 'id-badge', label: name, sub: p.username + (p.telephone ? ' · ' + p.telephone : ''), hay: [name, p.username, p.telephone, p.ville, p.nom, p.prenom].filter(Boolean).join(' ').toLowerCase(),
@@ -9641,11 +9827,11 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Réservations : filtre de statut en pastilles avec compteurs ---------- */
-const GESTION_STATUS_CHIPS = [['all', 'Toutes'], ['todo', 'À traiter'], ['demande', 'Demandes'], ['accepte', 'Acceptées'], ['loue', 'En cours'], ['retourne', 'Retournées'], ['refuse', 'Refusées']];
+const GESTION_STATUS_CHIPS = [['all', 'Toutes'], ['todo', 'À traiter'], ['demande', 'Demandes'], ['accepte', 'Acceptées'], ['loue', 'En cours'], ['retourne', 'Retournées'], ['unpaid', 'À encaisser'], ['overdue', 'Paiement en retard'], ['paid', 'Payées ce mois-ci'], ['refuse', 'Refusées']];
 function gestionChipsHtml(){
   return `<div class="ul-chips">${GESTION_STATUS_CHIPS.map(([f, label]) => {
-    const n = f === 'all' ? state.bookings.length : f === 'todo' ? state.bookings.filter(gbNeedsAction).length : state.bookings.filter(b => b.status === f).length;
-    if(f === 'refuse' && !n && state.gestionFilter !== 'refuse') return '';
+    const n = f === 'all' ? state.bookings.length : GESTION_MONEY[f] ? state.bookings.filter(GESTION_MONEY[f]).length : f === 'todo' ? state.bookings.filter(gbNeedsAction).length : state.bookings.filter(b => b.status === f).length;
+    if((f === 'refuse' || f === 'overdue' || f === 'paid') && state.gestionFilter !== f && (!n || f === 'paid')) return '';
     return `<button type="button" class="ul-chip ${state.gestionFilter === f ? 'on' : ''}" onclick="onGestionFilter('${f}')">${label} <b>${n}</b></button>`;
   }).join('')}</div>`;
 }
@@ -9687,7 +9873,7 @@ function stockGridHtml(){
 }
 function renderGestionStock(){
   return `
-    <div class="topbar"><div><h1>Stock</h1><div class="desc">Chaque matériel avec sa disponibilité du jour, ses locations et l'argent qu'il a généré. Cliquez sur « réservations » pour voir son historique.</div></div>
+    <div class="topbar"><div><h1>Matériel</h1><div class="desc">Disponibilité du jour, locations et argent généré.</div></div>
       <div class="sk-top-act">${unitsEnabled() ? '<button class="btn btn-ghost btn-sm" style="width:auto;" onclick="openMergeItems()">Fusionner des fiches</button>' : ''}<button class="btn btn-primary btn-sm" style="width:auto;" onclick="openNewItemModal()">+ Ajouter un matériel</button></div>
     </div>
     ${unitsBannerHtml()}
@@ -9706,7 +9892,7 @@ function dashboardMoneyHtml(){
   const prev = state.financePeriod; state.financePeriod = null; finEnsurePeriod();
   const t = finRentalsTotals(rows);
   state.financePeriod = prev;
-  const card = (cls, label, value, sub, view) => `<button type="button" class="dash-money ${cls}" onclick="finSetView('locations');goto('finances')"><span class="dm-l">${label}</span><span class="dm-v">${value}</span><span class="dm-s">${sub}</span></button>`;
+  const card = (cls, label, value, sub, view) => `<button type="button" class="dash-money ${cls}" onclick="dashGo('gestion','unpaid')"><span class="dm-l">${label}</span><span class="dm-v">${value}</span><span class="dm-s">${sub}</span></button>`;
   return `<div class="dash-money-row">
     ${card('good', 'Encaissé ce mois-ci', finFmtEUR(t.paid), `${t.paidRows.length} location${t.paidRows.length > 1 ? 's' : ''} payée${t.paidRows.length > 1 ? 's' : ''}`)}
     ${card('', 'À encaisser', finFmtEUR(t.due), `${t.dueN} réservation${t.dueN > 1 ? 's' : ''}`)}
@@ -9720,7 +9906,6 @@ function dashboardShortcutsHtml(){
     ${b('+ Matériel', 'openNewItemModal()')}
     ${b('+ Utilisateur', 'openNewManualUserModal()')}
     ${b('Calendrier', 'openBookingCalendarModal()')}
-    ${b('Argent des locations', "finSetView('locations');goto('finances')")}
   </div>`;
 }
 window.dashGo = (view, filter) => {
@@ -10278,7 +10463,7 @@ function unitsModalHtml(m){
       <div class="field"><label>Propriétaire</label><select id="un-add-owner">${unitOwnerOptionsHtml('')}</select></div>
       <button type="button" class="btn btn-ghost" style="width:auto;" onclick="unitsAdd('${esc(item.id)}')">+ Ajouter</button>
     </div>
-    <div class="un-note">Le taux laissé vide utilise le taux par défaut (${finOwnerPct()} %, modifiable dans Finances). Le reversement ne se déclenche que quand la location est marquée <b>payée</b>.</div>
+    <div class="un-note">Le taux laissé vide utilise le taux par défaut (${finOwnerPct()} %, modifiable dans Location › Contrats › Propriétaires). Le reversement ne se déclenche que quand la location est marquée <b>payée</b>.</div>
     <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Fermer</button><button class="btn btn-primary" onclick="unitsSaveAll('${esc(item.id)}')">Enregistrer les modifications</button></div>
   </div></div>`;
 }
@@ -10685,9 +10870,9 @@ function renderGestionProprietaires(){
       </div>`;
   }).join("");
   return `
-    <div class="topbar"><div><h1>Propriétaires</h1><div class="desc">Ce que vous devez reverser à chacun et son contrat de mandat.</div></div></div>
+    <div class="topbar"><div><h1>Contrats</h1><div class="desc">Ce que vous devez à chaque propriétaire, et son contrat.</div></div></div>
     ${owners.length ? ownersBalancesPanelHtml(owners, { settings: true }) : ''}
-    ${!owners.length ? `<div class="empty">Aucun compte Propriétaire pour le moment — ouvrez la fiche d'un utilisateur (onglet Utilisateurs) et utilisez le bouton "Marquer Propriétaire" pour en désigner un.</div>` : `<div class="section-title" style="margin:18px 0 8px;">Contrats</div><div style="display:flex;flex-direction:column;gap:10px;">${rows}</div>`}
+    ${!owners.length ? `<div class="empty">Aucun compte Propriétaire pour le moment — ouvrez la fiche d'un utilisateur (Clients › Comptes) et utilisez le bouton "Marquer Propriétaire" pour en désigner un.</div>` : `<div class="section-title" style="margin:18px 0 8px;">Contrats</div><div style="display:flex;flex-direction:column;gap:10px;">${rows}</div>`}
   `;
 }
 
@@ -10836,12 +11021,12 @@ function dbKpiStripHtml(){
   state.financePeriod = prev;
   const nDem = state.bookings.filter(b => b.status === 'demande').length;
   const nActive = state.bookings.filter(b => ['accepte', 'loue'].includes(b.status)).length;
-  const money = (cls, l, v, s) => `<button type="button" class="dash-money db-kpi ${cls}" onclick="finSetView('locations');goto('finances')"><span class="dm-l">${l}</span><span class="dm-v">${v}</span><span class="dm-s">${s}</span></button>`;
+  const money = (cls, l, v, s, f) => `<button type="button" class="dash-money db-kpi ${cls}" onclick="dashGo('gestion','${f}')"><span class="dm-l">${l}</span><span class="dm-v">${v}</span><span class="dm-s">${s}</span></button>`;
   const tile = (cls, l, v, s, go, f) => `<button type="button" class="db-kpi db-tile ${cls}" onclick="dashGo('${go}'${f ? `,'${f}'` : ''})"><span class="dm-l">${l}</span><span class="dm-v">${v}</span><span class="dm-s">${s}</span></button>`;
   return `<div class="db-kpis">
-    ${money('good', 'Encaissé ce mois-ci', finFmtEUR(t.paid), `${t.paidRows.length} location${t.paidRows.length > 1 ? 's' : ''} payée${t.paidRows.length > 1 ? 's' : ''}`)}
-    ${money('', 'À encaisser', finFmtEUR(t.due), `${t.dueN} réservation${t.dueN > 1 ? 's' : ''}`)}
-    ${money(t.overdueN ? 'warn' : 'dim', 'En retard', finFmtEUR(t.overdue), t.overdueN ? `${t.overdueN} à relancer` : 'rien en retard')}
+    ${money('good', 'Encaissé ce mois-ci', finFmtEUR(t.paid), `${t.paidRows.length} location${t.paidRows.length > 1 ? 's' : ''} payée${t.paidRows.length > 1 ? 's' : ''}`, 'paid')}
+    ${money('', 'À encaisser', finFmtEUR(t.due), `${t.dueN} réservation${t.dueN > 1 ? 's' : ''}`, 'unpaid')}
+    ${money(t.overdueN ? 'warn' : 'dim', 'En retard', finFmtEUR(t.overdue), t.overdueN ? `${t.overdueN} à relancer` : 'rien en retard', 'overdue')}
     ${tile(nDem ? 'warn' : 'dim', 'Demandes', nDem, nDem ? 'à traiter' : 'aucune en attente', 'gestion', 'demande')}
     ${tile('', 'En cours', nActive, 'louées ou acceptées', 'gestion', 'loue')}
   </div>`;
@@ -10857,15 +11042,16 @@ function dbStatusHtml(){
 }
 function dbShortcutsHtml(){
   const b = (label, js, primary) => `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-sm" style="width:auto;" onclick="${js}">${label}</button>`;
-  return `<div class="db-short">${b('Rechercher <kbd>Ctrl K</kbd>', 'ovPaletteOpen()', true)}${b('+ Matériel', 'openNewItemModal()')}${b('+ Utilisateur', 'openNewManualUserModal()')}${b('Calendrier', 'openBookingCalendarModal()')}</div>`;
+  return `<div class="db-short">${b('Rechercher <kbd>Ctrl K</kbd>', 'ovPaletteOpen()', true)}${b('+ Matériel', 'openNewItemModal()')}${b('+ Utilisateur', 'openNewManualUserModal()')}</div>`;
 }
 function renderDashboard(){
   const totalXp = state.profiles.filter(p => !p.is_master).reduce((s, c) => s + (c.xp || 0), 0);
   const day = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   return `<div class="db">
-    <div class="db-top"><div><h1>Tableau de bord</h1><div class="db-date">${esc(day)}</div></div>${dbShortcutsHtml()}</div>
-    <div class="db-heroes">${dbHeroAccountsHtml()}${dbHeroBookingsHtml()}</div>
+    <div class="db-top"><div><h1>Accueil</h1><div class="db-date">${esc(day)}</div></div>${dbShortcutsHtml()}</div>
+    ${homeTilesHtml()}
     ${dbKpiStripHtml()}
+    <div class="db-heroes">${dbHeroAccountsHtml()}${dbHeroBookingsHtml()}</div>
     <div class="db-grid3">
       <div class="db-card"><h3>À traiter</h3>${dashboardAlertsHtml()}</div>
       <div class="db-card"><h3>Statut des locations</h3>${dbStatusHtml()}</div>
@@ -11731,23 +11917,7 @@ function renderContratsAdmin(){
   const list = contratsFilteredSorted();
   const sortKey = state.contratsSort || 'client_asc';
   return `
-    <div class="topbar"><div><h1>Contrats de location</h1><div class="desc">Le contrat entre OwlsVision et chaque <strong>client qui loue</strong> du matériel. Générez-le en un clic (fiche client + réservation) — il le consulte et le signe depuis son mobile. Vous cherchez le contrat des Propriétaires qui mettent du matériel en location ? C'est <a href="#" onclick="goto('gestion-proprietaires');return false;" style="color:var(--accent);">par ici, dans Contrats propriétaire</a>.</div></div></div>
-    <div class="panel">
-      <div class="section-title">Contrats type (référence interne)</div>
-      <div class="desc" style="margin-bottom:12px;">Spécimens vierges des deux contrats, à consulter à tout moment — visibles uniquement par vous (l'équipe), jamais par un client.</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        ${platformDocRowHtml('contrat_locataire_type', 'Contrat type — Locataire')}
-        ${platformDocRowHtml('contrat_proprietaire_type', 'Contrat type — Propriétaire')}
-      </div>
-    </div>
-    <div class="panel">
-      <div class="section-title">Documents de la plateforme (CGU et Annexe vétusté)</div>
-      <div class="desc" style="margin-bottom:12px;">Ces documents sont communs à tous les clients — visibles depuis leur fiche "Mon profil" une fois déposés ici.</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        ${platformDocRowHtml('cgu', "Conditions générales d'utilisation (CGU)")}
-        ${platformDocRowHtml('vetuste', "Annexe — Grille d'usure et de vétusté")}
-      </div>
-    </div>
+    <div class="topbar"><div><h1>Contrats</h1><div class="desc">Contrats signés par les clients qui louent.</div></div></div>
     <div class="filter-bar" style="margin-bottom:16px;">
       <input type="text" placeholder="Rechercher un client..." value="${esc(state.contratsSearch)}" oninput="onContratsSearch(this.value)">
       <select onchange="onContratsSort(this.value)">
@@ -12343,7 +12513,7 @@ function renderModal(){
       return `
       <div class="modal-bg" onclick="closeModalBg(event)"><div class="modal">
         <h3>Contrat propriétaire — ${esc(clientDisplayName(p))}</h3>
-        <div class="msg msg-info">Ce compte n'est pas encore marqué comme Propriétaire. Utilisez le bouton "Marquer Propriétaire" depuis sa fiche (onglet Utilisateurs), puis revenez ici pour éditer et envoyer son contrat.</div>
+        <div class="msg msg-info">Ce compte n'est pas encore marqué comme Propriétaire. Utilisez le bouton "Marquer Propriétaire" depuis sa fiche (Clients › Comptes), puis revenez ici pour éditer et envoyer son contrat.</div>
         <div class="modal-actions">
           <button class="btn btn-ghost" onclick="closeModal()">Fermer</button>
           <button class="btn btn-primary" onclick="closeModal(); openMarkAsOwnerModal('${esc(m.username)}');">Marquer comme Propriétaire</button>
@@ -12623,7 +12793,7 @@ function renderModal(){
       ` : ''}
       <div class="section-title" style="margin-top:6px;">Propriétaire</div>
       ${p.is_owner ? `
-      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.55;margin-bottom:8px;">Matériel rattaché : ${esc(ownerUnitsText(p.username) || state.items.filter(i => i.owner_username === p.username).map(i => i.name).join(', ') || 'aucun')}. Édition et envoi du contrat : onglet Gestion → Gestion propriétaire.</div>
+      <div style="font-size:12.5px;color:var(--text-dim);line-height:1.55;margin-bottom:8px;">Matériel rattaché : ${esc(ownerUnitsText(p.username) || state.items.filter(i => i.owner_username === p.username).map(i => i.name).join(', ') || 'aucun')}. Édition et envoi du contrat : Location › Contrats › Propriétaires.</div>
       <button class="btn btn-ghost btn-sm" onclick="closeModal(); openMarkAsOwnerModal('${esc(p.username)}');">Modifier ses informations Propriétaire</button>
       ` : `
       <div style="font-size:12.5px;color:var(--text-dim);line-height:1.55;margin-bottom:8px;">Ce compte n'est pas Propriétaire.</div>
@@ -15906,11 +16076,11 @@ function block(title, arr, n, color, help){
 }
 function viewTodo(){
   const B = todoBlocks(), done = doneToday(), now = new Date();
-  if(!DOSSIERS.length) return `<div class="pagehead"><h1>À faire</h1></div><div class="empty"><b>Aucun dossier pour l'instant</b>Créez le premier avec « + Nouveau » : client, type, matériel et date promise suffisent.</div>`;
   const unis = UNIK.map(u => { const a = DOSSIERS.filter(d => uniOf(d.type) === u && !isOver(d)), hot = a.filter(d => (classify(d) || {}).b === 'late').length;
     return `<button type="button" class="uni u-${u}" data-a="goto" data-v="${u}"><span class="uico">${UICON[u]}</span><span class="un">${UNI[u].label}</span><b>${a.length}</b><span class="us ${hot ? 'red' : ''}">${hot ? hot + ' urgent' + (hot > 1 ? 's' : '') : 'en cours'}</span></button>`; }).join('');
   return `<div class="pagehead"><h1>À faire</h1><span class="small">${JOURS[now.getDay()]} ${now.getDate()} ${MOISL[now.getMonth()]}</span></div>
     <div class="unis">${unis}</div>
+    ${!DOSSIERS.length ? `<div class="empty"><b>Aucun dossier enregistré pour l'instant</b>Créez le premier avec « + Nouveau » : il se range tout seul dans Ventes, Atelier ou Occasion selon son type.</div>` : ''}
     <div class="list">${block('En retard ou bloqué', B.late, B.late.length, 'red', 'le plus urgent')}${block('À appeler', B.call, B.call.length, 'org', "aujourd'hui")}${block('Arrivées et envois prévus', B.move, B.move.length, '', '3 prochains jours')}
     ${done.length ? `<details class="done"><summary>Traités aujourd'hui (${done.length})</summary><div class="cards" style="margin-top:8px">${done.map(d => card(d, null, { noBtn: true })).join('')}</div></details>` : ''}</div>`;
 }
@@ -16763,6 +16933,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
       if(!loaded) load();
       if(!U.form) render();
     },
+    ready(){ return loaded || !!setupError; },
     preload(){ if(!loaded && !loading) load(); },
     busy(){ return !!(U.form || U.edit); },
     badge,
@@ -16788,7 +16959,7 @@ function render(){
   // le client ne voit que l'écran de complétion, aucun autre onglet.
   if(!u.is_master && !isProfileComplete(u)){ app.innerHTML = renderProfileGate(u); return; }
   if(!u.is_master && state.view === 'avent' && !advClientTabVisible() && redTabVisible()) state.view = 'reductions';
-  const allowed = navFor(u.is_master).flatMap(item => item.sub ? item.sub.map(s => s.id) : [item.id]);
+  const allowed = navFor(u.is_master).flatMap(navViews);
   if(u.is_master && state.parcPreview) allowed.push('mon-parc'); // aperçu « Mon parc » d'un propriétaire (master)
   if(!allowed.includes(state.view)) state.view = allowed[0];
 
@@ -16811,6 +16982,8 @@ function render(){
   else if(state.view === "messages") content = u.is_master ? renderMessagesMaster() : renderMessagesClient();
   else if(state.view === "canaux") content = renderChannelsMaster();
   else if(state.view === "contrats") content = renderContratsAdmin();
+  else if(state.view === "contrats-modeles") content = renderContratsModeles();
+  else if(state.view === "recompenses-demandes") content = renderRecompensesDemandes();
   else if(state.view === "contrat") content = renderContratClient();
   else if(state.view === "gestion-proprietaires") content = renderGestionProprietaires();
   else if(state.view === "mon-parc") content = renderMonParc();
@@ -16821,6 +16994,9 @@ function render(){
   else if(state.view === "agenda") content = `<div id="ov-cal-slot" class="ovcal-slot"></div>`;
   else if(state.view === "suivi") content = `<div id="ov-sc-slot"></div>`;
 
+  navRemember();
+  const __sec = navDefFor().find(x => navViews(x).includes(state.view));
+  document.body.dataset.sec = __sec ? __sec.sec : 'accueil';
   const __drafts = ovDraftSave();
   app.innerHTML = `
     <div class="shell">
@@ -16831,12 +17007,14 @@ function render(){
           <img src="${LOGO}" alt="Owls Vision">
           <div style="font-family:var(--font-disp);font-weight:700;letter-spacing:0.01em;">OWLS<span style="color:var(--accent)">VISION</span></div>
         </div>
+        ${navSubTabsHtml()}
         ${content}
       </div>
     </div>
     ${state.sidebarOpen ? '' : renderBottomNav()}
     ${renderModal()}
   `;
+  navDecorate();
   if(state.view === "agenda") ovCal.mount(document.getElementById('ov-cal-slot'));
   if(state.view === "suivi") ovSuivi.mount(document.getElementById('ov-sc-slot'));
   animateXpTotal();
@@ -16940,8 +17118,6 @@ window.goto = (view) => {
   state.view = view; state.sidebarOpen = false; state.profileSaved = false;
   if(view !== 'mon-parc'){ state.parcPreview = null; state.parcSel = null; }
   else if(!state.parcPreview){ state.parcAnimDone = false; const me = currentProfile(); if(me && me.is_owner && !me.is_master) loadOwnerParc(null, true); }
-  const owningGroup = masterNavDef().find(item => item.sub && item.sub.some(s => s.id === view));
-  if(owningGroup) state.navOpenGroups[owningGroup.id] = true;
   const u = currentProfile();
   if(u && !u.is_master && view === 'avent') advOnEnterClient();
   if(u && u.is_master && view === 'avent-master'){ ADV.lastLoad = 0; advLoad(true); }
@@ -16969,7 +17145,6 @@ window.goto = (view) => {
   }
   render();
 };
-window.toggleNavGroup = (id) => { state.navOpenGroups[id] = !state.navOpenGroups[id]; render(); };
 let draggedNavId = null;
 window.navDragStart = (e, id) => {
   draggedNavId = id;
