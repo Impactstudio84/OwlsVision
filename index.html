@@ -1457,6 +1457,8 @@ body[data-sec="location"] .main .xp-card,body[data-sec="suivi"] .main .xp-card{d
   .db-short kbd{display:none}
 }
 @media (max-width:380px){.ov-modes button{font-size:14px;gap:6px;padding:0 5px}.ov-modes button svg{width:16px;height:16px}}
+
+.gb-ed{color:var(--text)}@media (max-width:860px){.gb-act .icon-btn{width:44px;height:44px}}.gb-ed svg{width:18px;height:18px}.gb-ed.del{color:var(--danger);border-color:rgba(255,107,87,.35)}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -6677,6 +6679,7 @@ const OVI = {
   panier: ovIco('<path d="M2.5 3.500h3l2.3 11.500h10.400l2.3-8H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'),
   missions: ovIco('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'),
   modele: ovIco('<path d="M8 7V4.5a2 2 0 0 1 2-2h7l3.5 3.500V15a2 2 0 0 1-2 2H16"/><rect x="3.5" y="7" width="12.5" height="14.5" rx="2"/><path d="M7 12h5.500M7 16h3.5"/>'),
+  corbeille: ovIco('<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/>'),
   valider: ovIco('<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.700L16 9.5"/>'),
   creer: ovIco('<path d="M4 20h4L19.5 8.500a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/>'),
   cadeau: ovIco('<path d="M20 12v9H4v-9M2.5 7h19v5h-19zM12 21V7"/><path d="M12 7C10 3 5 3 5 6s4 3 7 1ZM12 7c2-4 7-4 7-1s-4 3-7 1Z"/>'),
@@ -6915,7 +6918,7 @@ function renderSidebar(){
   <div class="sidebar ${state.sidebarOpen?'open':''}">
     <div class="side-brand">
       <img src="${LOGO}" alt="logo">
-      <div><div class="name">OWLS<span>VISION</span></div><div class="sub">OPS &amp; LOCATION</div></div>
+      <div><div class="name">OWLS<span>VISION</span></div><div class="sub">OPS &amp; LOCATION · v73</div></div>
     </div>
     ${isMaster ? `<button type="button" class="side-search" onclick="ovPaletteOpen()"><span>${tacticalIconSvg('reticle',{size:15})}Rechercher</span><kbd>Ctrl K</kbd></button>` : ''}
     <div class="nav ${isMaster?'nav-draggable':''}">${items}</div>
@@ -10638,7 +10641,6 @@ function gestionCardHtml(b){
       ${confirmed && !inv ? `<button type="button" onclick="${close}toggleInvoiceManual('${esc(b.id)}')">${b.invoice_manual ? 'Annuler « facture envoyée »' : 'Facture déjà envoyée'}</button>` : ''}
       ${confirmed && !signed ? `<button type="button" onclick="${close}toggleContractWaived('${esc(b.id)}')">${waived ? 'Exiger un contrat' : 'Gérer sans contrat'}</button>` : ''}
       ${confirmed && !signed && !waived ? `<button type="button" onclick="${close}waiveAllForClient('${u}')">Sans contrat : tout ce client</button>` : ''}
-      <button type="button" class="danger" onclick="${close}cancelBooking('${b.id}')">Supprimer la réservation</button>
     </div></details>`;
   const price = amount ? (source === 'estime' ? '≈ ' : '') + finFmtEUR2(amount) : '—';
   return `
@@ -10654,10 +10656,55 @@ function gestionCardHtml(b){
       ${gbUnitChipHtml(b, item)}
       ${gbOpChipHtml(b)}
       ${steps}
-      <div class="gb-act">${main.join('')}${menu}</div>
+      <div class="gb-act">${main.join('')}<button type="button" class="icon-btn gb-ed" onclick="openBookingEdit('${esc(b.id)}')" title="Modifier la réservation" aria-label="Modifier la réservation">${OVI.creer}</button><button type="button" class="icon-btn gb-ed del" onclick="cancelBooking('${esc(b.id)}')" title="Supprimer la réservation" aria-label="Supprimer la réservation">${OVI.corbeille}</button>${menu}</div>
     </div>`;
 }
 
+/* ----- Lot 73 : modifier une réservation (matériel, dates, opération) ----- */
+window.openBookingEdit = (id) => { state.modal = { type: 'bookingEdit', id, error: '' }; render(); };
+function bookingEditModalHtml(m){
+  const b = state.bookings.find(x => x.id === m.id); if(!b) return '';
+  const v = m.v || { item: b.item_id, start: b.start_date, end: b.end_date, op: b.operation_name || '' };
+  const c = state.contracts.find(x => x.username === b.username), inv = state.invoices.some(x => x.booking_id === b.id);
+  const known = [...new Set((state.bookingOperations || []).map(o => o.name))];
+  return `<div class="modal-bg" onclick="closeModalBg(event)"><div class="modal">
+    <h3>Modifier la réservation</h3>
+    <div class="desc" style="margin:-8px 0 16px;color:var(--text-dim);">${esc(clientDisplayName(state.profiles.find(p => p.username === b.username)) || b.username)}</div>
+    ${m.error ? `<div class="msg msg-error">${esc(m.error)}</div>` : ''}
+    <div class="field"><label for="be-item">Matériel</label><select id="be-item">${state.items.map(i => `<option value="${esc(i.id)}" ${i.id === v.item ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</select></div>
+    <div class="row"><div class="field"><label for="be-start">Début</label><input type="date" id="be-start" value="${esc(v.start)}"></div><div class="field"><label for="be-end">Fin</label><input type="date" id="be-end" value="${esc(v.end)}"></div></div>
+    <div class="field"><label for="be-op">Opération</label><input id="be-op" list="be-ops" maxlength="120" value="${esc(v.op)}" placeholder="Facultatif"><datalist id="be-ops">${known.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
+    ${(c && c.signed_at) || inv ? `<div class="msg msg-info">${c && c.signed_at ? 'Un contrat est déjà signé' : ''}${c && c.signed_at && inv ? ' et une facture existe' : inv ? 'Une facture existe déjà' : ''} : si vous changez le matériel ou les dates, refaites-${c && c.signed_at && inv ? 'les' : c && c.signed_at ? 'le' : 'la'} ensuite.</div>` : ''}
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Annuler</button><button class="btn btn-primary" onclick="saveBookingEdit('${esc(b.id)}')">Enregistrer</button></div>
+  </div></div>`;
+}
+let bookingEditBusy = false;
+window.saveBookingEdit = async (id) => {
+  const b = state.bookings.find(x => x.id === id), g = k => document.getElementById('be-' + k).value.trim(); if(!b || bookingEditBusy) return;
+  const v = { item: g('item'), start: g('start'), end: g('end'), op: g('op').replace(/\s+/g, ' ') }, item = state.items.find(i => String(i.id) === v.item);
+  const fail = t => { state.modal = { type: 'bookingEdit', id, error: t, v }; render(); };
+  if(!item) return fail('Choisissez un matériel.');
+  if(!v.start || !v.end || v.start > v.end) return fail('La date de fin doit être après la date de début.');
+  const moved = item.id !== b.item_id || v.start !== b.start_date || v.end !== b.end_date;
+  if(moved && ['demande', 'accepte', 'loue'].includes(b.status)){
+    const others = state.bookings.filter(x => x.id !== b.id && x.item_id === item.id && ['demande', 'accepte', 'loue'].includes(x.status) && overlaps(x.start_date, x.end_date, v.start, v.end)).length;
+    if(others >= item.qty) return fail(`Plus aucun « ${item.name} » libre sur ces dates (${item.qty} en stock).`);
+  }
+  const p = {};
+  if(item.id !== b.item_id) p.item_id = item.id;
+  if(v.start !== b.start_date) p.start_date = v.start;
+  if(v.end !== b.end_date) p.end_date = v.end;
+  if(v.op !== (b.operation_name || '')){ p.operation_name = v.op || null; p.operation_other = !!v.op && !(state.bookingOperations || []).some(o => o.name.toLowerCase() === v.op.toLowerCase()); }
+  // L'exemplaire choisi ne suit que s'il est du même modèle et libre sur les nouvelles dates
+  if(moved && b.unit_id && (p.item_id || !freeUnitsFor(item.id, v.start, v.end, b.id).some(u => u.id === b.unit_id))) p.unit_id = null;
+  if(!Object.keys(p).length){ closeModal(); return; }
+  bookingEditBusy = true;
+  try{
+    const { data, error } = await sb.from('bookings').update(p).eq('id', id).select().single();
+    if(error) return fail('Non enregistré : ' + error.message);
+    Object.assign(b, p, data || {}); state.modal = null; render();
+  } finally { bookingEditBusy = false; }
+};
 function gbUnitChipHtml(b, item){
   if(!unitsEnabled() || !item || !itemHasUnits(item.id) || !unitsOf(item.id).length) return '';
   const id = esc(b.id);
@@ -12243,6 +12290,7 @@ function renderModal(){
   if(m.type === "tasksCalendar"){
     return tasksCalendarModalHtml();
   }
+  if(m.type === "bookingEdit") return bookingEditModalHtml(m);
   if(m.type === "bookingCalendar"){
     return bookingCalendarModalHtml();
   }
@@ -15843,6 +15891,25 @@ h2 .edw{font-family:var(--body);font-size:16px;font-weight:400}
 .dh1 .id .val{white-space:nowrap}.dh1 .id .val::after{content:none}
 .scroot:not(.pc) .addrow{flex-wrap:wrap}.scroot:not(.pc) .addrow input{flex:1 1 100%}.scroot:not(.pc) .addrow select{flex:1}
 .dhead .dos-mat button.val::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;background:var(--faint);-webkit-mask:var(--pen) center/contain no-repeat;mask:var(--pen) center/contain no-repeat}
+
+/* ===== lot 73 : Modifier / Supprimer ===== */
+.eds{display:inline-flex;gap:6px;flex:none;margin-left:auto}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--bd2);background:var(--s2);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ib svg{width:20px;height:20px}
+.ib:hover{background:var(--s3)}
+.ib.del{color:var(--red);border-color:rgba(255,107,87,.35)}
+.ib.del:hover{background:var(--red-s)}
+.edb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.edb svg,.btn.dang svg{width:18px;height:18px}
+.btn.dang{background:var(--red);border-color:var(--red);color:#1a0603}
+.btn.warn{color:var(--red);border-color:rgba(255,107,87,.4)}
+.delwho{display:grid;gap:2px;background:var(--s2);border-radius:14px;padding:13px 15px}
+.delwho b{font-size:18px}.delwho span{color:var(--dim)}
+.stick{position:sticky;bottom:calc(-20px - var(--sab));background:var(--s1);padding:12px 0 calc(16px + var(--sab));border-top:1px solid var(--bd);z-index:2}
+.card .l4{align-items:center}.card .l4 .sp{flex:1}
+.col .card .eds{margin-left:0}
+.scroot:not(.pc) .card .l4b .btn{order:2}.scroot:not(.pc) .card .l4b .eds{order:3}
+.part .pt{flex-wrap:wrap}.part .pt>.val{flex:1 1 calc(100% - 110px)}.part .pt .eds{order:1;margin:0}.part .pt .tag{order:2}.part .pt>.edw{flex:1 1 100%}
 `;
 
 /* ===== Données fictives (les 12 dossiers d'origine) — tout reste en mémoire ===== */
@@ -16154,7 +16221,7 @@ function pairCard(p){
   const wt = !w ? { t: 'Garantie à la livraison', c: '' } : w.left < 0 ? { t: 'Garantie tubes expirée', c: '' } : w.left <= 60 ? { t: 'Garantie tubes : fin ' + inN(w.tubesEnd), c: 'org' } : { t: 'Tubes garantis jusqu\'au ' + fd(w.tubesEnd), c: '' };
   return `<article class="card ${U.pair === p.id && isPC() ? 'sel' : ''}" data-pair="${p.id}" tabindex="0"><div class="l1"><b>${esc(p.model)}${p.kind ? ' · ' + esc(p.kind) : ''}</b><span>${esc(cOf(p.owners[p.owners.length - 1]).name)}</span></div>
     <div class="l2">${esc(p.tubes)}</div><div class="l3 ${p.snL ? '' : 'org'}">${p.snL ? 'N° ' + esc(p.snL) + (p.snR ? ' · ' + esc(p.snR) : '') : 'Numéro de série à saisir'}</div>
-    <div class="l4">${tag(wt)}${tag({ t: 'Entretien offert : ' + p.offert, c: p.offert === 'disponible' && p.delivered ? 'org' : '' })}<span>${ds.length} dossier${ds.length > 1 ? 's' : ''}</span></div></article>`;
+    <div class="l4">${tag(wt)}${tag({ t: 'Entretien offert : ' + p.offert, c: p.offert === 'disponible' && p.delivered ? 'org' : '' })}<span>${ds.length} dossier${ds.length > 1 ? 's' : ''}</span><span class="sp"></span>${eds('pair', p.id)}</div></article>`;
 }
 function viewPairs(){
   return `<div class="pagehead"><h1>Paires</h1><span class="small">${PAIRS.length}</span></div><p class="small" style="margin:-6px 2px 10px">Tapez un numéro de série dans la recherche en haut pour la retrouver tout de suite.</p><div class="cards">${PAIRS.map(pairCard).join('')}</div>`;
@@ -16250,7 +16317,7 @@ function viewNumbers(){
       <div class="l1"><b>${esc(cl.name)}</b><span class="${dateLate(d) ? 'red' : dateSoon(d) ? 'org' : ''}">${esc(pr)}</span></div>
       <div class="l2">${typeChip(d)}<span class="mat">${esc(d.mat)}</span></div>
       <div class="l3">${lv ? '<i class="dotlv"></i>' : ''}${esc(reason)}</div>
-      <div class="l4b"><span class="tag solid ${st.c}">${esc(st.t)}</span>${facts(d).map(x => tag(x)).join('')}<span class="sp"></span>${opts.noBtn ? '' : actionBtn(d, c)}</div>
+      <div class="l4b"><span class="tag solid ${st.c}">${esc(st.t)}</span>${facts(d).map(x => tag(x)).join('')}<span class="sp"></span>${opts.noBtn ? '' : actionBtn(d, c)}${eds('dossier', d.id)}</div>
     </article>`;
   }
 
@@ -16289,7 +16356,7 @@ function viewNumbers(){
       if(U.state !== 'actifs') sorted.reverse();
       h += `<div class="cards">${sorted.map(d => card(d, classify(d))).join('') || `<div class="empty"><b>Aucun dossier ici</b>${U.stage !== 'all' ? 'Touchez « Toutes » pour tout voir.' : 'Créez-en un avec « + Nouveau ».'}</div>`}</div>`;
     }
-    h += `<div class="minilinks" style="margin-top:14px">${U.state !== 'actifs' ? `<button class="link" data-a="fstate" data-v="actifs">← Dossiers en cours</button>` : ''}${U.state !== 'termines' ? `<button class="link" data-a="fstate" data-v="termines">Terminés (${term})</button>` : ''}${U.state !== 'annules' && canc ? `<button class="link" data-a="fstate" data-v="annules">Annulés (${canc})</button>` : ''}</div>`;
+    h += `<div class="minilinks" style="margin-top:14px">${U.state !== 'actifs' ? `<button class="link" data-a="fstate" data-v="actifs">← Dossiers en cours</button>` : ''}${U.state !== 'termines' ? `<button class="link" data-a="fstate" data-v="termines">Terminés (${term})</button>` : ''}${U.state !== 'annules' && canc ? `<button class="link" data-a="fstate" data-v="annules">Annulés (${canc})</button>` : ''}<button class="link" data-a="trash">Corbeille</button></div>`;
     return h;
   }
 
@@ -16351,7 +16418,7 @@ function viewNumbers(){
       o[f] = KIND[f] === 'number' ? num(v) : (v || (KIND[f] === 'date' ? null : ''));
       if(k[0] === 'dep' && f === 'sold' && o.sold && !o.since) o.since = TODAY;
       log(d, ({ wish: 'Prix souhaité', floor: 'Prix plancher', comm: 'Commission', sold: 'Prix de vente', end: 'Fin du dépôt', reprise: 'Valeur de reprise', removed: 'Pièce retirée', added: 'Pièce ajoutée', fate: 'Devenir de la pièce reprise' }[f] || f) + ' : ' + (v || '—')); return true; }
-    if(k[0] === 'l'){ const d = byId(k[1]), l = d.lines.find(x => x.id === k[2]), f = k[3]; if(f === 'label' && !v) return no('Pour enlever la pièce, touchez « Retirer ».'); if(f === 'recv' && v && !l.ordered) l.ordered = v; if(f === 'ordered' && !v) l.recv = null; const wasL = l.label;
+    if(k[0] === 'l'){ const d = byId(k[1]), l = d.lines.find(x => x.id === k[2]), f = k[3]; if(f === 'label' && !v) return no('Pour enlever la pièce, touchez « Supprimer ».'); if(f === 'recv' && v && !l.ordered) l.ordered = v; if(f === 'ordered' && !v) l.recv = null; const wasL = l.label;
       l[f] = f === 'cost' ? num(v) : (v || (KIND[f] === 'date' ? null : ''));
       log(d, `${wasL} : ${({ ordered: 'commandée le', recv: 'reçue le', label: 'nom', supplier: 'fournisseur', cost: 'prix d\'achat', eta: 'réception prévue', track: 'suivi' }[f])} → ${v || '—'}`);
       if(f === 'eta' && v && d.promised && v > d.promised) toast('Attention : la pièce arrive après la date promise.');
@@ -16361,7 +16428,7 @@ function viewNumbers(){
       if(!v && ['name', 'prenom', 'nom'].includes(f)) return no('Le nom ne peut pas être vide.');
       if(c.account && f !== 'ig') saveProfile(c, f, v); else { c[f] = v; saveClient(c); }
       if(cur && cur.client === c.id) log(cur, 'Client : ' + ({ prenom: 'prénom', name: 'nom', phone: 'téléphone', email: 'e-mail', ig: 'Instagram' }[f]) + (was ? ' ' + was : '') + ' → ' + (v || '—')); return true; }
-    if(k[0] === 'y'){ const d = byId(k[1]), y = d.payments.find(x => x.id === k[2]); if(!v) return no('Pour l\'enlever, touchez « Retirer ».'); if(k[3] === 'amt' && !num(v)) return no('Montant non valable.'); editPay(d, y, { [k[3]]: k[3] === 'amt' ? num(v) : v }); return true; }
+    if(k[0] === 'y'){ const d = byId(k[1]), y = d.payments.find(x => x.id === k[2]); if(!v) return no('Pour l\'enlever, touchez « Supprimer ».'); if(k[3] === 'amt' && !num(v)) return no('Montant non valable.'); editPay(d, y, { [k[3]]: k[3] === 'amt' ? num(v) : v }); return true; }
     if(k[0] === 'h'){ const d = byId(k[1]), h = d.hist.find(x => x.id === k[2]), pre = (h.t.match(EXCH) || ['Note : '])[0]; voidExch(d, h); if(v){ log(d, (/ : $/.test(pre) ? pre : pre + ' : ') + v); d.hist[d.hist.length - 1].at = h.at; } return true; }
     if(k[0] === 'doc'){ const d = byId(k[1]); if(v) d.docs[k[2]] = v; else delete d.docs[k[2]]; log(d, `Document « ${(docsOf(d).find(x => x[0] === k[2]) || [0, k[2]])[1]} » : ${v ? fd(v) : 'pas fait'}`); return true; }
     if(k[0] === 'k'){ k[2] = k.slice(2).join('|'); const d = byId(k[1]); if(v && v in d.checklist) return no('Ce point existe déjà.'); d.checklist = Object.fromEntries(Object.entries(d.checklist).filter(([x]) => v || x !== k[2]).map(([x, y]) => [x === k[2] ? v : x, y])); log(d, v ? `Contrôle « ${k[2]} » renommé « ${v} »` : `Contrôle « ${k[2]} » retiré`); return true; }
@@ -16439,7 +16506,7 @@ function viewNumbers(){
     const nn = noteCount(d), dl = docsOf(d), dn = dl.filter(([k]) => d.docs[k]).length;
     x.push(['notes', nn ? nn + ' échange' + (nn > 1 ? 's' : '') : 'Aucun', '']);
     x.push(['docs', `${dn} sur ${dl.length} faits`, dn === dl.length ? 'grn' : '']);
-    x.push(['info', 'Type, prix, colis, bloquer', '']);
+    x.push(['info', 'Dates, colis, bloquer', '']);
     x.push(['hist', d.hist.length + ' ligne' + (d.hist.length > 1 ? 's' : ''), '']);
     return x;
   }
@@ -16525,7 +16592,8 @@ function viewNumbers(){
       <div class="dh1"><span class="ubadge">${TICON[d.type]}${TYPES[d.type]}</span><span class="uname">${UNI[u].label}</span><span class="id">${ef('d|' + d.id + '|ref', esc(d.ref))}</span></div>
       <h2>${U.edit === 'c|' + cl.id + '|prenom' ? ef('c|' + cl.id + '|prenom', '') : U.edit === 'c|' + cl.id + '|nom' ? ef('c|' + cl.id + '|nom', '') : cl.account ? `<button type="button" class="val hn" data-a="sub" data-v="client" data-id="${d.id}">${esc(cl.name)}</button>` : ef('c|' + cl.id + '|name', esc(cl.name), { cls: 'hn' })}</h2>
       <div class="dos-mat">${ef('d|' + d.id + '|mat', esc(d.mat))}</div>
-      <div class="row3">${cl.phone ? `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>` : `<button class="btn pri" data-a="addphone" data-id="${d.id}">Ajouter le numéro</button>`}<button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter</button></div>
+      <div class="row3">${cl.phone ? `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>` : `<button class="btn pri" data-a="addphone" data-id="${d.id}">+ Numéro</button>`}<button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter</button></div>
+      ${edb('dossier', d.id)}
     </div>
     ${d.cancelled ? `<div class="banner" style="background:var(--s2)">Dossier annulé, conservé dans l'historique</div>` : ''}
     ${d.blocked ? `<div class="banner red"><span>Bloqué : ${ef('d|' + d.id + '|blocked', esc(d.blocked))}</span><button class="btn" data-a="unblock" data-id="${d.id}">Débloquer</button></div>` : c && c.lv ? `<div class="banner ${c.lv}">${esc(c.s)}</div>` : ''}
@@ -16545,7 +16613,7 @@ function viewNumbers(){
     const id = d.id, cl = cOf(d.client), p = pOf(d.pair) || {};
     if(k === 'money') return `<div class="bignum">${eur(paid(d))} payés sur <b>${eur(d.price)}</b>${rest(d) > 0 ? ` · reste ${eur(rest(d))}` : ''}</div>
       ${F(fr('Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: d.offert ? 'Offert' : d.warranty ? 'Sous garantie' : 'À fixer' }))}
-      ${d.payments.map(x => `<div class="li yp">${ef('y|' + id + '|' + x.id + '|amt', eur(x.amt))}${ef('y|' + id + '|' + x.id + '|how', esc(x.how))}${ef('y|' + id + '|' + x.id + '|at', fd(x.at))}<button class="link red" data-a="paydel" data-id="${id}" data-l="${x.id}">Retirer</button></div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
+      ${d.payments.map(x => `<div class="li yp">${ef('y|' + id + '|' + x.id + '|amt', eur(x.amt))}${ef('y|' + id + '|' + x.id + '|how', esc(x.how))}${ef('y|' + id + '|' + x.id + '|at', fd(x.at))}${eds('pay', id, x.id)}</div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
       ${payRow(d)}<div class="small">${costMissing(d) ? 'Marge : renseignez le prix d\'achat de chaque pièce pour la calculer.' : 'Marge estimée : ' + eur(margin(d)) + '.'}</div>`;
     if(k === 'parts') return `${d.lines.map(l => partRow(d, l)).join('') || '<div class="small">Aucune pièce.</div>'}
       <div class="addrow"><input id="line-new" placeholder="Ajouter une pièce, par exemple : tube droit NNVT 1800" aria-label="Nouvelle pièce"><button class="btn" data-a="lineadd" data-id="${id}">Ajouter</button></div>`;
@@ -16554,7 +16622,7 @@ function viewNumbers(){
       ${cl.account ? '<div class="small">Relié à son compte : le prénom, le nom et le téléphone changent aussi dans Clients › Comptes. L\'e-mail est son identifiant de connexion, il reste fixe.</div>' : ''}
       <div class="minilinks"><button class="link" data-a="who" data-v="client" data-k="${id}">Changer de client</button>${cl.account ? `<button class="link" data-a="unlink" data-id="${id}">Détacher du compte</button>` : `<button class="link" data-a="link" data-id="${id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${id}">Tous ses dossiers</button></div>`;
     if(k === 'notes') return `<div class="addrow"><input id="note-new" placeholder="Ajouter une note, puis Entrée" aria-label="Nouvelle note"><button class="btn" data-a="noteadd" data-id="${id}">Ajouter</button></div>
-      ${exchanges(d).reverse().map(h => { const pre = (h.t.match(EXCH) || [''])[0].replace(/ : $/, '') || 'Note'; return `<div class="li nx"><div><div class="s">${esc(pre)} · ${esc(h.by)} · ${fd(h.at)}</div>${ef('h|' + id + '|' + h.id + '|text', esc(h.t.replace(EXCH, '')), { emptyText: 'Ajouter un détail' })}</div><button class="link red" data-a="exdel" data-id="${id}" data-l="${h.id}">Retirer</button></div>`; }).join('') || '<div class="small">Aucun échange noté.</div>'}`;
+      ${exchanges(d).reverse().map(h => { const pre = (h.t.match(EXCH) || [''])[0].replace(/ : $/, '') || 'Note'; return `<div class="li nx"><div><div class="s">${esc(pre)} · ${esc(h.by)} · ${fd(h.at)}</div>${ef('h|' + id + '|' + h.id + '|text', esc(h.t.replace(EXCH, '')), { emptyText: 'Ajouter un détail' })}</div>${eds('exch', id, h.id)}</div>`; }).join('') || '<div class="small">Aucun échange noté.</div>'}`;
     if(k === 'docs') return docsOf(d).map(([kk, l]) => docToggle(d, kk, l)).join('') + '<div class="small">Les PDF signés arrivent dans un prochain lot.</div>';
     if(k === 'hist') return `<div class="small">Le journal garde une trace de chaque changement, avec son auteur. C'est la seule partie qui ne se modifie pas.</div>` + d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(histText(h.t))}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('');
     if(k === 'info') return `${F(fr('Type', 'd|' + id + '|type', esc(TYPES[d.type]))
@@ -16564,7 +16632,7 @@ function viewNumbers(){
         + fr('Suivi par', 'd|' + id + '|assignee', esc(d.assignee || ''), { emptyText: 'Personne' })
         + (uniOf(d.type) !== 'occasion' ? fr('Numéro de suivi du colis', 'd|' + id + '|track', esc(d.track), { emptyText: 'Aucun' }) : '')
         + fr('Dernier contact', 'd|' + id + '|lastContact', d.lastContact ? esc(ago(d.lastContact)) : '', { emptyText: 'Jamais' }) + fr(`Étape « ${esc(d.stage)} » depuis`, 'd|' + id + '|stageAt', fdl(d.stageAt)) + fr('Créé le', 'd|' + id + '|created', fdl(d.created)) + fr('Numéro de dossier', 'd|' + id + '|ref', esc(d.ref)))}
-      <div class="minilinks">${d.cancelled ? `<button class="link" data-a="uncancel" data-id="${id}">Réactiver le dossier</button>` : `${d.blocked ? '' : U.edit === 'd|' + id + '|blocked' ? `<span class="fl">Raison du blocage</span>${ef('d|' + id + '|blocked', '', { ph: 'Par exemple : en attente du fournisseur' })}` : `<button class="link" data-edit="d|${id}|blocked">Bloquer le dossier</button>`}<button class="link red" data-a="cancel" data-id="${id}">Annuler le dossier</button>`}</div>`;
+      <div class="minilinks">${d.cancelled ? `<button class="link" data-a="uncancel" data-id="${id}">Réactiver le dossier</button>` : `${d.blocked ? '' : U.edit === 'd|' + id + '|blocked' ? `<span class="fl">Raison du blocage</span>${ef('d|' + id + '|blocked', '', { ph: 'Par exemple : en attente du fournisseur' })}` : `<button class="link" data-edit="d|${id}|blocked">Bloquer le dossier</button>`}<button class="link red" data-a="cancel" data-id="${id}">Marquer comme annulé</button>`}</div>`;
     return typeBody(d);
   }
   function typeBody(d){
@@ -16584,14 +16652,14 @@ function viewNumbers(){
   function partRow(d, l){
     const st = l.stock ? { t: 'Stock', c: 'grn', a: false } : l.recv ? { t: 'Reçue le ' + fd(l.recv), c: 'grn', a: false } : l.ordered ? (l.eta && l.eta < TODAY ? { t: 'En retard', c: 'red', a: 'Marquer reçue' } : { t: 'Commandée', c: '', a: 'Marquer reçue' }) : { t: 'À commander', c: 'org', a: 'Marquer commandée' };
     const k = 'l|' + d.id + '|' + l.id + '|';
-    return `<div class="part"><div class="pt">${ef(k + 'label', esc(l.label))}<span class="tag ${st.c}">${esc(st.t)}</span></div>
+    return `<div class="part"><div class="pt">${ef(k + 'label', esc(l.label))}<span class="tag ${st.c}">${esc(st.t)}</span>${eds('line', d.id, l.id)}</div>
       <div class="fields compact">${l.stock ? frRo('Origine', 'Pris dans le stock, réservé à ce client') : fr('Fournisseur', k + 'supplier', esc(l.supplier))}${fr('Prix d\'achat', k + 'cost', eur(l.cost), { zeroOk: l.stock })}
       ${l.stock || l.recv ? '' : fr('Réception prévue', k + 'eta', l.eta ? `<span class="${l.eta < TODAY ? 'red' : ''}">${fdl(l.eta)}</span>` : '', { emptyText: l.ordered ? 'À saisir' : 'Pas commandée' })}
       ${l.stock ? '' : fr('Commandée le', k + 'ordered', l.ordered ? fdl(l.ordered) : '', { emptyText: 'Pas commandée' }) + (l.ordered ? fr('Reçue le', k + 'recv', l.recv ? fdl(l.recv) : '', { emptyText: 'Pas reçue' }) : '')}${l.stock ? '' : fr('Suivi du colis', k + 'track', esc(l.track), { emptyText: 'Aucun' })}</div>
-      <div class="minilinks">${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}${l.stock ? `<button class="link" data-a="unstock" data-id="${d.id}" data-l="${l.id}">Finalement, à commander</button>` : !l.ordered ? `<button class="link" data-a="stock" data-id="${d.id}" data-l="${l.id}">Prendre dans le stock</button>` : ''}<button class="link red" data-a="linedel" data-id="${d.id}" data-l="${l.id}">Retirer</button></div></div>`;
+      <div class="minilinks">${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}${l.stock ? `<button class="link" data-a="unstock" data-id="${d.id}" data-l="${l.id}">Finalement, à commander</button>` : !l.ordered ? `<button class="link" data-a="stock" data-id="${d.id}" data-l="${l.id}">Prendre dans le stock</button>` : ''}</div></div>`;
   }
   function pairFields(p){
-    if(!p || !p.id) return '<div class="small">Aucune paire liée.</div>';
+    if(!p || !p.id) return `<div class="small">Aucune paire liée à ce dossier.</div>${U.sub ? `<button class="btn" data-a="addpair" data-id="${U.subFor}">Ajouter une paire</button>` : ''}`;
     const w = warranty(p), k = 'p|' + p.id + '|';
     return `<div class="fields">${fr('Modèle', k + 'model', esc(p.model))}${fr('Type', k + 'kind', esc(p.kind), { kind: 'select' })}${fr('Housing', k + 'housing', esc(p.housing))}${fr('Tubes', k + 'tubes', esc(p.tubes))}${fr('FOM', k + 'fom', esc(p.fom))}${fr('Phosphore', k + 'phos', esc(p.phos))}
       ${fr('N° de série gauche (ou unique)', k + 'snL', esc(p.snL))}${p.kind === 'Mono' ? '' : fr('N° de série droit', k + 'snR', esc(p.snR))}${fr('Accessoires', k + 'acc', esc(p.acc), { emptyText: 'Aucun' })}
@@ -16602,7 +16670,7 @@ function viewNumbers(){
   function pairHtml(p){
     if(!p) return '';
     const ds = DOSSIERS.filter(d => d.pair === p.id);
-    return `<div class="dos"><div class="dos-top"><div class="dos-name"><h2>${ef('p|' + p.id + '|model', esc(p.model), { cls: 'hn', emptyText: 'Modèle à saisir' })}</h2><span class="id">${esc(p.kind)}</span></div><div class="dos-mat">${esc(p.tubes)}</div></div>
+    return `<div class="dos"><div class="dos-top"><div class="dos-name"><h2>${ef('p|' + p.id + '|model', esc(p.model), { cls: 'hn', emptyText: 'Modèle à saisir' })}</h2><span class="id">${esc(p.kind)}</span></div><div class="dos-mat">${esc(p.tubes)}</div>${edb('pair', p.id)}</div>
       ${sect('sc-pfields', 'Fiche de la paire', '', pairFields(p))}
       ${sect('sc-phist', 'Dossiers de cette paire', ds.length + '', ds.map(d => `<div class="li" data-open="${d.id}" style="cursor:pointer"><div><div class="t">${TYPES[d.type]} · ${esc(cOf(d.client).name)}</div><div class="s">${esc(d.ref)} · ${esc(d.stage)}</div></div><div class="r s">${fd(d.created)}</div></div>`).join(''))}
       ${sect('sc-pmore', 'À venir', '', '<div class="small">Photos (stockage privé) et étiquette QR à coller sur la boîte : prochain lot.</div>')}</div>`;
@@ -16663,10 +16731,107 @@ function download(name, rows){
 }
 
 
+  /* ---------- Lot 73 : « Modifier » et « Supprimer », les mêmes boutons partout ---------- */
+  const IPEN = ico('<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/>'), ITRASH = ico('<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/>');
+  // Petits boutons (cartes, lignes) et boutons avec texte (en-têtes)
+  const eds = (kind, id, sub = '') => { const at = `data-k="${kind}" data-id="${id}" data-l="${sub}"`; return `<span class="eds"><button type="button" class="ib" data-a="medit" ${at} aria-label="Modifier" title="Modifier">${IPEN}</button><button type="button" class="ib del" data-a="mdel" ${at} aria-label="Supprimer" title="Supprimer">${ITRASH}</button></span>`; };
+  const edb = (kind, id) => `<div class="edb"><button type="button" class="btn" data-a="medit" data-k="${kind}" data-id="${id}">${IPEN}Modifier</button><button type="button" class="btn warn" data-a="mdel" data-k="${kind}" data-id="${id}">${ITRASH}Supprimer</button></div>`;
+
+  function editFields(kind, id, sub){
+    if(kind === 'dossier'){ const d = byId(id), c = cOf(d.client), cc = 'c|' + c.id + '|', dd = 'd|' + id + '|';
+      return ['Modifier le dossier', [...(c.account ? [[cc + 'prenom', 'Prénom'], [cc + 'nom', 'Nom']] : [[cc + 'name', 'Nom du client']]), [cc + 'phone', 'Téléphone'], ...(c.account ? [] : [[cc + 'email', 'E-mail']]),
+        [dd + 'mat', 'Matériel'], [dd + 'type', 'Type de dossier'],
+        ...(d.type === 'depot' ? [['dep|' + id + '|wish', 'Prix souhaité'], ['dep|' + id + '|floor', 'Prix plancher'], ['dep|' + id + '|comm', 'Commission (%)'], ['dep|' + id + '|end', 'Fin du dépôt']] : [[dd + 'price', d.type === 'reprise' ? "Montant de l'offre" : 'Prix total']]),
+        ...(uniOf(d.type) === 'occasion' ? [] : [[dd + 'promised', 'Date promise']]), ...(d.type === 'sav' ? [[dd + 'issue', 'Panne décrite']] : []), [dd + 'assignee', 'Suivi par'], [dd + 'ref', 'Numéro de dossier']]]; }
+    if(kind === 'pair'){ const k = 'p|' + id + '|'; return ['Modifier la paire', [[k + 'model', 'Modèle'], [k + 'kind', 'Type'], [k + 'housing', 'Housing'], [k + 'tubes', 'Tubes'], [k + 'fom', 'FOM'], [k + 'phos', 'Phosphore'], [k + 'snL', 'N° de série gauche (ou unique)'], [k + 'snR', 'N° de série droit'], [k + 'acc', 'Accessoires'], [k + 'delivered', 'Livrée le']]]; }
+    if(kind === 'line'){ const k = 'l|' + id + '|' + sub + '|'; return ['Modifier la pièce', [[k + 'label', 'Pièce'], [k + 'supplier', 'Fournisseur'], [k + 'cost', "Prix d'achat"], [k + 'ordered', 'Commandée le'], [k + 'eta', 'Réception prévue'], [k + 'recv', 'Reçue le'], [k + 'track', 'Suivi du colis']]]; }
+    if(kind === 'pay'){ const k = 'y|' + id + '|' + sub + '|'; return ['Modifier le paiement', [[k + 'amt', 'Montant'], [k + 'how', 'Moyen de paiement'], [k + 'at', 'Date']]]; }
+    if(kind === 'exch') return ['Modifier le texte', [['h|' + id + '|' + sub + '|text', 'Texte']]];
+    return ['', []];
+  }
+  function editForm(kind, id, sub){
+    const [title, fs] = editFields(kind, id, sub);
+    openSheet(title, fs.map(([key, label], i) => { const f = key.split('|').pop(), t = f === 'kind' ? 'select' : KIND[f] || 'text', raw = rawOf(key), at = `id="me${i}" data-key="${esc(key)}"`;
+      return `<div class="f"><label for="me${i}">${label}</label>${t === 'select' ? `<select ${at}>${selectOpts(key).map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(raw) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>` : t === 'textarea' ? `<textarea ${at}>${esc(raw)}</textarea>` : `<input ${at} type="${t === 'date' ? 'date' : 'text'}" ${t === 'number' ? 'inputmode="decimal"' : ''} value="${esc(raw)}">`}</div>`; }).join('')
+      + `<div class="row2 stick"><button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="msave">Enregistrer</button></div>`, { me: kind, id, sub });
+  }
+  function editSave(){
+    const { me, id, sub } = U.form, inputs = [...sroot.querySelectorAll('#sh-b [data-key]')], was = U.sel;
+    const must = { name: 'Le nom', prenom: 'Le prénom', nom: 'Le nom', mat: 'Le matériel', label: 'Le nom de la pièce', ref: 'Le numéro de dossier', amt: 'Le montant', at: 'La date' };
+    for(const el of inputs){ const f = el.dataset.key.split('|').pop(); if(must[f] && !el.value.trim()){ el.focus(); toast(must[f] + ' ne peut pas être vide.'); return; } }
+    if(me === 'dossier' || me === 'line' || me === 'pay' || me === 'exch') U.sel = id;
+    if(me === 'pay'){ const d = byId(id), y = d.payments.find(x => x.id === sub), v = f => inputs.find(e => e.dataset.key.endsWith('|' + f)).value, n = { amt: num(v('amt')), how: v('how'), at: v('at') };
+      if(!n.amt){ toast('Montant non valable.'); return; }
+      if(n.amt !== y.amt || n.how !== y.how || n.at !== y.at) editPay(d, y, n); }
+    else inputs.forEach(el => { const raw = rawOf(el.dataset.key), f = el.dataset.key.split('|').pop(); if(KIND[f] === 'number' ? num(el.value) !== num(raw) : el.value.trim() !== String(raw)) applyEdit(el.dataset.key, el.value); });
+    if(!U.sub && !$('#full').classList.contains('show') && !isPC()) U.sel = was;
+    closeSheet(); toast('Modifications enregistrées'); render();
+  }
+
+  /* --- Supprimer : tout part dans la corbeille, d'où l'on peut le remettre --- */
+  function delAsk(kind, id, sub){
+    const d = kind === 'pair' ? null : byId(id);
+    if(kind === 'line'){ const l = d.lines.find(x => x.id === sub), k = d.lines.indexOf(l); if(!l) return; d.lines.splice(k, 1); (d._gone = d._gone || []).push(l); log(d, 'Pièce supprimée : ' + l.label);
+      toast(`${l.label} : supprimée`, () => { d._gone = (d._gone || []).filter(x => x !== l); d.lines.splice(k, 0, l); log(d, 'Pièce remise : ' + l.label); render(); }); render(); return; }
+    if(kind === 'pay'){ const y = d.payments.find(x => x.id === sub); if(!y) return; voidPay(d, y); log(d, `Paiement supprimé : ${eur(y.amt)} (${y.how.toLowerCase()}, ${fd(y.at)})`); toast(`${eur(y.amt)} supprimés`, () => { addPay(d, y.amt, y.how, y.at); render(); }); render(); return; }
+    if(kind === 'exch'){ const h = d.hist.find(x => x.id === sub); if(!h) return; voidExch(d, h); toast('Supprimé', () => { log(d, h.t); render(); }); render(); return; }
+    const yes = t => `<div class="row2"><button class="btn" data-a="close">Garder</button><button class="btn dang" data-a="mdelok" data-k="${kind}" data-id="${id}">${ITRASH}${t}</button></div>`;
+    if(kind === 'dossier') openSheet('Supprimer ce dossier ?', `<div class="delwho"><b>${esc(cOf(d.client).name)}</b><span>${TYPES[d.type]} · ${esc(d.mat)}</span></div>${paid(d) > 0 ? `<div class="warnbox">${eur(paid(d))} déjà encaissés : ils ne compteront plus dans « Chiffres ».</div>` : ''}<p class="small" style="margin:0">Il part dans la corbeille. Vous pourrez le remettre.</p>${yes('Supprimer')}`);
+    else { const p = pOf(id), n = DOSSIERS.filter(x => x.pair === id).length; openSheet('Supprimer cette paire ?', `<div class="delwho"><b>${esc(p.model || 'Paire')}</b><span>${esc(p.snL || 'sans numéro de série')}</span></div>${n ? `<div class="warnbox">${n > 1 ? n + ' dossiers utilisent' : '1 dossier utilise'} cette paire : ${n > 1 ? 'ils restent' : 'il reste'}, mais sans ses numéros de série ni ses garanties.</div>` : ''}<p class="small" style="margin:0">Elle part dans la corbeille. Vous pourrez la remettre.</p>${yes('Supprimer')}`); }
+  }
+  async function setArchived(table, ids, at){
+    ids = ids.filter(Boolean); if(!ids.length) return;
+    const { data, error } = await sb.from(table).update({ archived_at: at }).in('id', ids).select();
+    if(error) throw error; if(!data || !data.length) throw new Error('modification refusée par la base');
+  }
+  async function delOk(kind, id){
+    const now = new Date().toISOString(); if(U.form) U.form.busy = true;
+    savingCount++;
+    try{
+      if(kind === 'pair'){ await setArchived('sc_pairs', [id], now); PAIRS = PAIRS.filter(p => p.id !== id); if(U.pair === id) U.pair = null; closeSheet(); closeFull(); toast('Paire supprimée', () => untrash('pair', id)); }
+      else { const d = byId(id), c = cOf(d.client), alone = x => x !== d;
+        d._dirty = false; log(d, 'Dossier supprimé (corbeille)'); d._dirty = false; await persist(d);
+        await setArchived('sc_dossiers', [id], now);
+        // La paire et la fiche créées pour ce seul dossier partent avec lui
+        const pr = d.pair && pOf(d.pair) && !DOSSIERS.some(x => alone(x) && x.pair === d.pair) ? d.pair : null;
+        const cl = !c.account && c.id && !DOSSIERS.some(x => alone(x) && (x.client === c.id || (x.depot && x.depot.buyer === c.id))) && !PAIRS.some(p => p.id !== pr && p.owners.includes(c.id)) ? c.id : null;
+        await setArchived('sc_pairs', [pr], now); await setArchived('sc_clients', [cl], now);
+        DOSSIERS = DOSSIERS.filter(alone); if(pr) PAIRS = PAIRS.filter(p => p.id !== pr); if(cl) CLIENTS = CLIENTS.filter(x => x.id !== cl);
+        if(U.sel === id){ U.sel = null; U.sub = null; } U.edit = null;
+        closeSheet(); closeFull(); toast(`Dossier de ${c.name} supprimé`, () => untrash('dossier', id)); }
+      render();
+    }catch(err){ if(U.form) U.form.busy = false; toast('Suppression impossible : ' + ((err && err.message) || err)); pendingReload = true; }
+    finally{ savingCount--; if(savingCount === 0 && pendingReload && !U.form){ pendingReload = false; load(); } }
+  }
+  async function untrash(kind, id){
+    try{
+      if(kind === 'pair') await setArchived('sc_pairs', [id], null);
+      else { const { data, error } = await sb.from('sc_dossiers').select('*').eq('id', id).maybeSingle(); if(error || !data) throw error || new Error('dossier introuvable');
+        // On remet d'abord la fiche et la paire, pour que le dossier revienne entier
+        for(const [t, x] of [['sc_clients', data.client_id], ['sc_pairs', data.pair_id], ['sc_dossiers', id]]) await setArchived(t, [x], null); }
+      closeSheet(); toast(kind === 'pair' ? 'Paire remise' : 'Dossier remis'); await load();
+    }catch(err){ toast('Impossible de le remettre : ' + ((err && err.message) || err)); }
+  }
+  async function trashSheet(){
+    openSheet('Corbeille', '<div class="empty">Chargement…</div>', { trash: true });
+    const arch = t => sb.from(t).select('*').not('archived_at', 'is', null).order('archived_at', { ascending: false }).limit(200);
+    const [ds, ps, cl] = await Promise.all([arch('sc_dossiers'), arch('sc_pairs'), sb.from('sc_clients').select('*')]);
+    if(!U.form || !U.form.trash) return;
+    const err = ds.error || ps.error || cl.error; if(err){ $('#sh-b').innerHTML = `<div class="empty">${esc(err.message)}</div>`; return; }
+    const who = i => { const r = (cl.data || []).find(x => x.id === i); return r ? mapClient(r).name : 'Client'; }, used = new Set(ds.data.map(d => d.pair_id)), pairs = ps.data.filter(p => !used.has(p.id));
+    const row = (k, i, t, s, at) => `<div class="li"><div><div class="t">${esc(t)}</div><div class="s">${esc(s)} · supprimé le ${fd(localDate(at))}</div></div><button class="btn" data-a="untrash" data-k="${k}" data-id="${i}">Remettre</button></div>`;
+    $('#sh-b').innerHTML = ds.data.map(d => row('dossier', d.id, who(d.client_id), `${TYPES[d.type]} · ${d.material}`, d.archived_at)).join('') + pairs.map(p => row('pair', p.id, p.model || 'Paire', 'Paire ' + (p.sn_left || 'sans numéro'), p.archived_at)).join('') || '<div class="empty"><b>La corbeille est vide</b></div>';
+  }
+  async function addPair(d){
+    const c = d.mat.split(' · '), p = { id: uuid(), kind: '', model: c[0], housing: c[0], tubes: c[1] || '', fom: '', phos: '', snL: '', snR: '', acc: '', owners: [d.client], delivered: null, offert: 'disponible' };
+    const { error } = await sb.from('sc_pairs').insert(pRow(p)); if(error){ toast('Paire non créée : ' + error.message); return; }
+    PAIRS.push(p); d.pair = p.id; log(d, 'Paire ajoutée'); render();
+  }
+
   function bind(){
 sroot.addEventListener('click', e => {
   const t = e.target;
-  const nb = t.closest('[data-tab]'); if(nb){ const v = nb.dataset.tab; if(v === 'more'){ openSheet('Plus', `<div class="menu"><button data-a="goto" data-v="paires">Paires <small>numéros de série, garanties</small></button><button data-a="goto" data-v="fournisseurs">Fournisseurs <small>pièces et délais</small></button><button data-a="goto" data-v="chiffres">Chiffres <small>encaissé, dû, marges</small></button><button data-a="settings">Réglages <small>vous êtes ${esc(SET.me)}</small></button></div>`); return; }
+  const nb = t.closest('[data-tab]'); if(nb){ const v = nb.dataset.tab; if(v === 'more'){ openSheet('Plus', `<div class="menu"><button data-a="goto" data-v="paires">Paires <small>numéros de série, garanties</small></button><button data-a="goto" data-v="fournisseurs">Fournisseurs <small>pièces et délais</small></button><button data-a="goto" data-v="chiffres">Chiffres <small>encaissé, dû, marges</small></button><button data-a="trash">Corbeille <small>dossiers et paires supprimés</small></button><button data-a="settings">Réglages <small>vous êtes ${esc(SET.me)}</small></button></div>`); return; }
     if(UNI[v]){ U.stage = 'all'; U.utype = 'all'; U.state = 'actifs'; }
     U.tab = v; U.q = ''; $('#q').value = ''; closeFull(); render(); scrollTo(0, 0); return; }
   // puces des formulaires
@@ -16709,9 +16874,13 @@ sroot.addEventListener('click', e => {
       case 'whoset': whoSave(a.dataset.c); return;
       case 'whonew': whoSave(null, $('#wq').value.trim()); return;
       case 'unlink': unlink(d); return;
-      case 'paydel': { const y = d.payments.find(x => x.id === a.dataset.l); if(!y) return; voidPay(d, y); log(d, `Paiement retiré : ${eur(y.amt)} (${y.how.toLowerCase()}, ${fd(y.at)})`); toast(`${eur(y.amt)} retirés`, () => { addPay(d, y.amt, y.how, y.at); render(); }); render(); return; }
-      case 'exdel': { const h = d.hist.find(x => x.id === a.dataset.l); if(!h) return; voidExch(d, h); toast('Échange retiré', () => { log(d, h.t); render(); }); render(); return; }
-      case 'linedel': { const l = d.lines.find(x => x.id === a.dataset.l), k = d.lines.indexOf(l); if(!l) return; d.lines.splice(k, 1); (d._gone = d._gone || []).push(l); log(d, 'Pièce retirée : ' + l.label); toast(`${l.label} : retirée`, () => { d._gone = (d._gone || []).filter(x => x !== l); d.lines.splice(k, 0, l); log(d, 'Pièce remise : ' + l.label); render(); }); render(); return; }
+      case 'medit': e.stopPropagation(); if(U.edit) saveEdit(); editForm(a.dataset.k, a.dataset.id, a.dataset.l); return;
+      case 'msave': editSave(); return;
+      case 'mdel': e.stopPropagation(); U.edit = null; delAsk(a.dataset.k, a.dataset.id, a.dataset.l); return;
+      case 'mdelok': if(U.form && U.form.busy) return; delOk(a.dataset.k, a.dataset.id); return;
+      case 'trash': trashSheet(); return;
+      case 'untrash': a.disabled = true; untrash(a.dataset.k, a.dataset.id); return;
+      case 'addpair': addPair(d); return;
       case 'unstock': { const l = d.lines.find(x => x.id === a.dataset.l); l.stock = false; if(l.supplier === 'Stock') l.supplier = ''; log(d, l.label + ' : à commander (plus prise dans le stock)'); render(); return; }
       case 'chkadd': { const v = $('#chk-new').value.trim(); if(!v || v in d.checklist){ $('#chk-new').focus(); return; } d.checklist[v] = false; log(d, 'Point de contrôle ajouté : ' + v); render(); return; }
       case 'offert': { const p = pOf(a.dataset.p); p.offert = p.offert === 'disponible' ? 'utilisé' : 'disponible'; p._dirty = true; const cur = U.sel && byId(U.sel); if(cur) log(cur, 'Entretien offert : ' + p.offert); render(); return; }
@@ -16733,7 +16902,7 @@ sroot.addEventListener('click', e => {
       case 'block': openSheet('Bloquer le dossier', `<div class="f"><label for="br">Raison (obligatoire)</label><input id="br" placeholder="Par exemple : en attente de la réponse du fournisseur"></div><button class="btn pri big" data-a="blocksave" data-id="${d.id}">Bloquer</button>`); setTimeout(() => $('#br').focus(), 60); return;
       case 'blocksave': { const r = $('#br').value.trim(); if(!r){ $('#br').focus(); $('#br').placeholder = 'La raison est obligatoire'; return; } d.blocked = r; log(d, 'Bloqué : ' + r); closeSheet(); render(); return; }
       case 'unblock': e.stopPropagation(); log(d, 'Débloqué (était : ' + d.blocked + ')'); d.blocked = null; closeSheet(); toast('Dossier débloqué'); render(); return;
-      case 'cancel': openSheet('Annuler le dossier ?', `<p style="margin:0">Il reste consultable dans « Dossiers », filtre « Annulés ». Rien n'est supprimé.</p><button class="btn warn big" data-a="cancelok" data-id="${d.id}">Oui, annuler le dossier</button><button class="btn big" data-a="close">Non</button>`); return;
+      case 'cancel': openSheet('Marquer comme annulé ?', `<p style="margin:0">Le client ne donne pas suite : le dossier reste visible dans « Annulés ». Pour l'enlever, utilisez « Supprimer ».</p><button class="btn warn big" data-a="cancelok" data-id="${d.id}">Marquer comme annulé</button><button class="btn big" data-a="close">Non</button>`); return;
       case 'cancelok': d.cancelled = true; log(d, 'Dossier annulé'); closeSheet(); render(); return;
       case 'uncancel': d.cancelled = false; log(d, 'Dossier réactivé'); closeSheet(); render(); return;
       case 'postpone': openSheet('Reporter la date promise', `${d.promised ? `<p class="small" style="margin:0">Date actuelle : ${fdl(d.promised)}. L'ancienne date reste dans l'historique${d.promHist.length ? ' (' + d.promHist.length + ' report' + (d.promHist.length > 1 ? 's' : '') + ' déjà)' : ''}.</p>` : ''}<div class="f"><label for="pd">Nouvelle date</label><input type="date" id="pd" value="${D(7)}"></div><div class="f"><label for="pw">Raison</label><input id="pw" placeholder="Par exemple : retard du fournisseur"></div><label class="check"><input type="checkbox" id="pc" checked>Ajouter le client aux appels d'aujourd'hui</label><button class="btn pri big" data-a="postsave" data-id="${d.id}">Enregistrer la nouvelle date</button>`); return;
