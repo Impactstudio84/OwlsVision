@@ -15542,6 +15542,112 @@ textarea.edi{min-height:100px;resize:vertical}
 .addrow select{flex:0 1 150px}
 .addrow .btn{flex:none}
 .pc .sct{scroll-margin-top:120px}
+
+/* ===== lot 70 : 3 métiers, chacun sa couleur ===== */
+:host{--uv:#6f9bff;--uv-s:rgba(111,155,255,.14);--ua:#c08cff;--ua-s:rgba(192,140,255,.14);--uo:#35d6c4;--uo-s:rgba(53,214,196,.13)}
+.u-ventes{--u:var(--uv);--u-s:var(--uv-s)}.u-atelier{--u:var(--ua);--u-s:var(--ua-s)}.u-occasion{--u:var(--uo);--u-s:var(--uo-s)}
+svg{width:18px;height:18px;flex:none}
+.tabs button.ut{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px}
+.tabs button.ut svg{display:none;width:17px;height:17px;color:var(--u)}
+.tabs button.ut::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;height:3px;border-radius:3px;background:var(--u);opacity:.55}
+.tabs button.ut.on{background:var(--u-s);color:var(--u)}
+.tabs button.ut.on::after{opacity:1}
+.pc .tabs button.ut{padding:9px 14px}.pc .tabs button.ut svg{display:block}
+
+/* carte : bande de couleur du métier + pastille du type */
+.card[class*="u-"]{box-shadow:inset 5px 0 0 var(--u);padding-left:18px}
+.card .l2{display:flex;align-items:center;gap:8px}
+.card .l2 .mat{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tchip{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--u-s);color:var(--u);font-weight:700;font-size:14px;border-radius:8px;padding:2px 8px 2px 6px}
+.tchip svg{width:15px;height:15px}
+.card .l3{display:flex;align-items:center;gap:7px}
+.dotlv{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.card.lv-red .l3,.card.lv-org .l3{font-weight:700}
+.card .l4b .tag{font-size:14px}
+
+/* accueil : les 3 métiers en un coup d'œil */
+.unis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.uni{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:left;border:1px solid var(--bd);background:var(--s1);border-radius:16px;padding:12px;box-shadow:inset 0 4px 0 var(--u)}
+.uni .uico{grid-row:1;color:var(--u);display:flex}.uni .uico svg{width:20px;height:20px}
+.uni .un{grid-row:1;font-weight:700;font-size:15px;color:var(--u)}
+.uni b{grid-column:1/3;font-family:var(--disp);font-size:32px;line-height:1.1;margin-top:4px}
+.uni .us{grid-column:1/3;font-size:14px;color:var(--dim)}
+.uni:hover{border-color:var(--bd2)}
+
+/* écran d'un métier */
+.unihead{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}
+.unihead .uico{width:46px;height:46px;border-radius:14px;background:var(--u-s);color:var(--u);display:flex;align-items:center;justify-content:center;flex:none}
+.unihead .uico svg{width:24px;height:24px}
+.unihead h1{font-size:28px;color:var(--u);line-height:1.05}
+.seg button{display:inline-flex;align-items:center;gap:6px}
+.seg button svg{width:15px;height:15px}
+.pipe{display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px}
+.pipe::-webkit-scrollbar{display:none}
+.pipe button{flex:none;display:grid;gap:0;justify-items:start;min-width:86px;text-align:left;border:1px solid var(--bd);background:var(--s1);border-radius:12px;padding:8px 11px}
+.pipe button b{font-family:var(--disp);font-size:24px;line-height:1.05}
+.pipe button span{font-size:14px;color:var(--dim);white-space:nowrap}
+.pipe button .hot{font-style:normal;font-size:14px;color:var(--red);font-weight:600;white-space:nowrap}
+.pipe button.zero{opacity:.5}
+.pipe button.on{background:var(--u-s);border-color:var(--u);opacity:1}
+.pipe button.on b,.pipe button.on span{color:var(--u)}
+.pipe .arr{align-self:center;color:var(--faint);font-size:18px}
+
+/* dossier : en-tête aux couleurs du métier */
+.dhead{background:var(--u-s);border:1px solid var(--bd);border-top:4px solid var(--u);border-radius:16px;padding:12px 14px 14px;margin-top:10px}
+.pc .pane .dhead{margin-top:18px}
+.dh1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ubadge{display:inline-flex;align-items:center;gap:7px;background:var(--u);color:var(--ink);font-weight:800;font-size:16px;border-radius:10px;padding:5px 11px 5px 9px;font-family:var(--disp);letter-spacing:.02em}
+.ubadge svg{width:18px;height:18px}
+.ubadge.sm{font-size:14px;padding:3px 9px 3px 7px}.ubadge.sm svg{width:15px;height:15px}
+.uname{font-size:14px;color:var(--u);font-weight:600}
+.dh1 .id{margin-left:auto;font-size:14px;color:var(--faint);font-weight:600}
+.dhead h2{font-size:26px;line-height:1.1;margin:10px 0 2px}
+.dhead .dos-mat{margin:0 0 12px}
+.dhead .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dos > .banner{margin-top:10px}
+.dos > .steps{margin:14px 0 0}
+.steps button.cur{background:var(--u);border-color:var(--u);color:var(--ink)}
+.steps button.past{color:var(--u);border-color:transparent;background:var(--u-s)}
+.now{margin-top:10px;border:1px solid var(--bd2);border-radius:16px;padding:14px;display:grid;gap:8px;background:var(--s1)}
+.pc .pane .now{background:var(--s2)}
+.nowk{font-size:14px;color:var(--u);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.now h3{font-size:22px;line-height:1.15}
+.now .unext{margin-top:4px;background:var(--u);border-color:var(--u);color:var(--ink)}
+.bignum{font-size:16px;color:var(--dim)}.bignum b{font-family:var(--disp);font-size:28px;color:var(--tx);margin-left:6px}
+.okline{color:var(--grn);font-weight:600}
+.plist{display:grid;gap:0}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.pm .t{font-weight:600}.pm .s{font-size:14px;color:var(--dim)}
+.pm .btn{min-height:40px;padding:0 12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.key{border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:grid;gap:0;background:var(--s1)}
+.kl{font-size:14px;color:var(--dim)}
+.key .val{justify-self:start;text-align:left;margin:0 0 0 -8px;padding:4px 8px;font-size:16px}
+.key .edw{flex-direction:column;align-items:stretch}
+.key .edw .edi{width:100%}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.tile{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:center;text-align:left;border:1px solid var(--bd);background:var(--s1);border-radius:14px;padding:11px 12px;min-height:64px}
+.tile:hover{border-color:var(--bd2)}
+.tile .ti{grid-row:1/3;width:34px;height:34px;border-radius:10px;background:var(--s3);color:var(--u);display:flex;align-items:center;justify-content:center}
+.tile .tt{font-weight:700;font-size:15px}
+.tile .ts{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile:first-child{border-color:var(--u);background:var(--u-s)}
+.pc .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subh{display:flex;align-items:center;gap:12px;padding:14px 0 12px;border-bottom:1px solid var(--bd)}
+.subt h2{font-size:24px;line-height:1.1;margin:6px 0 2px}
+.subb{display:grid;gap:8px;padding:12px 0 22px}
+/* nouveau dossier : le type choisi par métier */
+.tpick{display:grid;grid-template-columns:1fr;gap:8px}
+.tgrp{display:grid;grid-template-columns:96px 1fr 1fr;gap:6px;align-items:center}
+.tgl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--u)}
+.tgrp button{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--tx)}
+.tgrp button svg{width:16px;height:16px;color:var(--u)}
+.tgrp button.on{background:var(--u);border-color:var(--u);color:var(--ink)}
+.tgrp button.on svg{color:var(--ink)}
+@media (max-width:420px){ .keys .kl{font-size:14px} .uni b{font-size:28px} }
+.key{align-content:start}
+.key .val{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% + 8px)}
 `;
 
 /* ===== Données fictives (les 12 dossiers d'origine) — tout reste en mémoire ===== */
@@ -15749,7 +15855,7 @@ function search(q){
 }
 
 /* ===== Affichage ===== */
-const U = { tab: 'todo', sel: null, dtab: 'pieces', type: 'all', state: 'actifs', dview: 'list', q: '', pair: null, form: null, edit: null };
+const U = { tab: 'todo', sel: null, sub: null, subFor: null, utype: 'all', stage: 'all', type: 'all', state: 'actifs', dview: 'list', q: '', pair: null, form: null, edit: null };
 const $ = s => sroot.querySelector(s);
 const isPC = () => !!(wrap && wrap.classList.contains('pc'));
 const SVG = {
@@ -15761,38 +15867,11 @@ const SVG = {
 let toastT, undoFn;
 function toast(t, undo){ undoFn = undo || null; $('#toast-t').textContent = t; $('#toast-u').style.display = undo ? '' : 'none'; $('#toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('show'), 5000); }
 
-/* ---------- carte ---------- */
-function actionBtn(d, c){
-  const cl = cOf(d.client), nx = flow(d)[flow(d).indexOf(d.stage) + 1];
-  const a = c ? c.a : (d.blocked ? 'unblock' : nx && !isOver(d) ? 'step' : 'open');
-  if(a === 'call') return `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>`;
-  if(a === 'msg') return `<button class="btn pri" data-a="msg" data-id="${d.id}">Envoyer un message</button>`;
-  if(a === 'unblock') return `<button class="btn pri" data-a="unblock" data-id="${d.id}">Débloquer</button>`;
-  if(a === 'postpone') return `<button class="btn pri" data-a="editdate" data-id="${d.id}">Changer la date</button>`;
-  if(a === 'order') return `<button class="btn pri" data-a="opentab" data-tab="sc-parts" data-id="${d.id}">Commander les pièces</button>`;
-  if(a === 'recv') return `<button class="btn pri" data-a="recv" data-id="${d.id}" data-l="${c.line}">Marquer reçue</button>`;
-  if(a === 'step'){ const to = (c && c.to) || nx; return to ? `<button class="btn pri" data-a="step" data-id="${d.id}" data-to="${esc(to)}">${esc((c && c.label) || 'Passer à : ' + to)}</button>` : ''; }
-  return `<button class="btn pri" data-a="open" data-id="${d.id}">Ouvrir</button>`;
-}
-function card(d, c, opts = {}){
-  const cl = cOf(d.client), nx = flow(d)[flow(d).indexOf(d.stage) + 1];
-  const reason = c ? c.s : d.cancelled ? 'Dossier annulé' : isOver(d) ? 'Terminé' : d.blocked ? 'Bloqué : ' + d.blocked : nx ? 'Prochaine étape : ' + nx : '';
-  const lv = c ? c.lv : (dateLate(d) || d.blocked ? 'red' : '');
-  const pr = d.promised ? (shipped(d) || isOver(d) ? fd(d.promised) : 'Prévu le ' + fd(d.promised)) : d.type === 'depot' ? (d.depot && d.depot.end ? 'Dépôt jusqu\'au ' + fd(d.depot.end) : '') : 'Pas de date';
-  const st = stageTag(d), money = d.type !== 'depot' && d.price && rest(d) > 0 && !isOver(d) ? 'reste ' + eur(rest(d)) : '';
-  return `<article class="card lv-${lv} ${U.sel === d.id && isPC() ? 'sel' : ''}" data-open="${d.id}" tabindex="0">
-    <div class="l1"><b>${esc(cl.name)}</b><span class="${dateLate(d) ? 'red' : dateSoon(d) ? 'org' : ''}">${esc(pr)}</span></div>
-    <div class="l2">${esc(d.mat)} · ${TYPES[d.type]}</div>
-    <div class="l3 ${!c && isOver(d) && !d.cancelled ? 'grn' : ''}">${esc(reason)}</div>
-    <div class="l4b"><span class="tag solid ${st.c}">${esc(st.t)}</span>${money ? `<span class="small">${money}</span>` : ''}<span class="sp"></span>${opts.noBtn ? '' : actionBtn(d, c)}</div>
-  </article>`;
-}
-
 /* ---------- écrans ---------- */
 function render(){
   if(!sroot) return;
   refreshToday(); flush();
-  sroot.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === U.tab || (!['todo', 'dossiers', 'paires'].includes(U.tab) && b.dataset.tab === 'more')));
+  sroot.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === U.tab || (!['todo', 'ventes', 'atelier', 'occasion', 'paires'].includes(U.tab) && b.dataset.tab === 'more')));
   $('#who').textContent = 'Vous : ' + SET.me;
   if(setupError || !loaded){
     $('#cols').className = 'cols wide'; $('#pane').style.display = 'none';
@@ -15802,7 +15881,8 @@ function render(){
   let left = '', wide = false;
   if(U.q.trim()) left = viewSearch();
   else if(U.tab === 'todo') left = viewTodo();
-  else if(U.tab === 'dossiers'){ left = viewDossiers(); wide = U.dview === 'cols' && isPC(); }
+  else if(UNI[U.tab]){ left = viewUni(U.tab); wide = U.dview === 'cols' && isPC() && U.state === 'actifs'; }
+  else if(U.tab === 'dossiers'){ U.tab = 'ventes'; left = viewUni('ventes'); }
   else if(U.tab === 'paires') left = viewPairs();
   else if(U.tab === 'fournisseurs'){ left = viewSuppliers(); wide = true; }
   else if(U.tab === 'chiffres'){ left = viewNumbers(); wide = true; }
@@ -15818,6 +15898,7 @@ function render(){
     if($('#full').dataset.kind === 'pair') $('#full-b').innerHTML = pairHtml(pOf($('#full').dataset.id));
     else { const d = byId($('#full').dataset.id); if(d) $('#full-b').innerHTML = dossierHtml(d); }
   }
+  const bk = $('#full .back button'); if(bk) bk.textContent = U.sub && $('#full').dataset.kind !== 'pair' ? '← Dossier' : '← Retour';
 }
 function block(title, arr, n, color, help){
   return `<section><div class="blockh"><h2>${title}</h2><span class="n ${n ? color : ''}">${n}</span><small>${help}</small></div>
@@ -15826,7 +15907,10 @@ function block(title, arr, n, color, help){
 function viewTodo(){
   const B = todoBlocks(), done = doneToday(), now = new Date();
   if(!DOSSIERS.length) return `<div class="pagehead"><h1>À faire</h1></div><div class="empty"><b>Aucun dossier pour l'instant</b>Créez le premier avec « + Nouveau » : client, type, matériel et date promise suffisent.</div>`;
+  const unis = UNIK.map(u => { const a = DOSSIERS.filter(d => uniOf(d.type) === u && !isOver(d)), hot = a.filter(d => (classify(d) || {}).b === 'late').length;
+    return `<button type="button" class="uni u-${u}" data-a="goto" data-v="${u}"><span class="uico">${UICON[u]}</span><span class="un">${UNI[u].label}</span><b>${a.length}</b><span class="us ${hot ? 'red' : ''}">${hot ? hot + ' urgent' + (hot > 1 ? 's' : '') : 'en cours'}</span></button>`; }).join('');
   return `<div class="pagehead"><h1>À faire</h1><span class="small">${JOURS[now.getDay()]} ${now.getDate()} ${MOISL[now.getMonth()]}</span></div>
+    <div class="unis">${unis}</div>
     <div class="list">${block('En retard ou bloqué', B.late, B.late.length, 'red', 'le plus urgent')}${block('À appeler', B.call, B.call.length, 'org', "aujourd'hui")}${block('Arrivées et envois prévus', B.move, B.move.length, '', '3 prochains jours')}
     ${done.length ? `<details class="done"><summary>Traités aujourd'hui (${done.length})</summary><div class="cards" style="margin-top:8px">${done.map(d => card(d, null, { noBtn: true })).join('')}</div></details>` : ''}</div>`;
 }
@@ -15893,6 +15977,112 @@ function viewNumbers(){
     <div class="menu"><button data-a="csv">Exporter tous les dossiers (CSV) <small>tableur</small></button><button data-a="registre">Exporter le registre des objets d'occasion <small>CSV</small></button><button data-a="import">Importer des dossiers (CSV) <small>dans la vraie appli</small></button></div>`;
 }
 
+
+  /* ---------- 3 métiers, chacun avec sa couleur, son icône et son écran ---------- */
+  const UNI = {
+    ventes: { label: 'Ventes', types: ['achat', 'upgrade'], help: 'Commandes à monter et à envoyer' },
+    atelier: { label: 'Atelier', types: ['entretien', 'sav'], help: 'Paires reçues à entretenir ou réparer' },
+    occasion: { label: 'Occasion', types: ['depot', 'reprise'], help: 'Dépôts-ventes et reprises' },
+  };
+  const UNIK = Object.keys(UNI);
+  const uniOf = t => t === 'achat' || t === 'upgrade' ? 'ventes' : t === 'entretien' || t === 'sav' ? 'atelier' : 'occasion';
+  const ico = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const TICON = {
+    achat: ico('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>'),
+    upgrade: ico('<circle cx="12" cy="12" r="9"/><path d="m8 12 4-4 4 4M12 16V8"/>'),
+    entretien: ico('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/>'),
+    sav: ico('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'),
+    depot: ico('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
+    reprise: ico('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'),
+  };
+  const UICON = { ventes: TICON.achat, atelier: TICON.sav, occasion: TICON.depot };
+  const typeChip = d => `<span class="tchip">${TICON[d.type]}${TYPES[d.type]}</span>`;
+
+  // Les informations qui comptent pour ce métier (2 au maximum sur la carte)
+  function facts(d){
+    const f = [], u = uniOf(d.type);
+    if(isOver(d)) return f;
+    if(u === 'ventes'){
+      if(d.lines.length){ const pt = partsTag(d), n = recvCount(d); f.push({ t: `Pièces ${n}/${d.lines.length}`, c: lateLines(d).length ? 'red' : n === d.lines.length ? 'grn' : '' }); }
+      else f.push({ t: 'Pièces à lister', c: 'org' });
+      f.push(!d.price ? { t: 'Prix à fixer', c: 'org' } : rest(d) > 0 ? { t: 'Reste ' + eur(rest(d)), c: '' } : { t: 'Payé', c: 'grn' });
+    } else if(u === 'atelier'){
+      if(d.type === 'sav') f.push(d.warranty ? { t: 'Sous garantie', c: 'grn' } : d.devis ? (d.devis.ok ? { t: 'Devis accepté', c: 'grn' } : { t: 'Devis ' + eur(d.devis.amt) + ' en attente', c: 'org' }) : { t: 'Devis à faire', c: '' });
+      else if(d.checklist){ const n = Object.values(d.checklist).filter(Boolean).length; f.push({ t: `Contrôle ${n}/${Object.keys(d.checklist).length}`, c: '' }); if(d.offert) f.push({ t: 'Offert', c: 'grn' }); }
+      if(f.length < 2) f.push({ t: `À l'atelier depuis ${Math.max(0, days(TODAY, d.created))} j`, c: days(TODAY, d.created) > 21 ? 'org' : '' });
+    } else if(d.type === 'depot' && d.depot){
+      const x = d.depot;
+      if(['Vendu'].includes(d.stage)) f.push({ t: 'Vendeur à payer ' + eur(netSeller(d)), c: 'red' });
+      else { f.push(x.wish ? { t: 'Prix ' + eur(x.wish), c: '' } : { t: 'Prix à fixer', c: 'org' }); if(x.since) f.push({ t: `En vente depuis ${days(TODAY, x.since)} j`, c: days(TODAY, x.since) >= 30 ? 'org' : '' }); }
+    } else if(d.type === 'reprise') f.push(d.price ? { t: 'Offre ' + eur(d.price), c: '' } : { t: 'Offre à faire', c: 'org' });
+    return f.slice(0, 2);
+  }
+
+  /* ---------- carte : la bande de couleur et l'icône disent tout de suite de quel métier il s'agit ---------- */
+  function actionBtn(d, c){
+    const cl = cOf(d.client), nx = flow(d)[flow(d).indexOf(d.stage) + 1];
+    const a = c ? c.a : (d.blocked ? 'unblock' : nx && !isOver(d) ? 'step' : 'open');
+    if(a === 'call') return `<a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a>`;
+    if(a === 'msg') return `<button class="btn pri" data-a="msg" data-id="${d.id}">Message</button>`;
+    if(a === 'unblock') return `<button class="btn pri" data-a="unblock" data-id="${d.id}">Débloquer</button>`;
+    if(a === 'postpone') return `<button class="btn pri" data-a="editdate" data-id="${d.id}">Changer la date</button>`;
+    if(a === 'order') return `<button class="btn pri" data-a="opentab" data-tab="parts" data-id="${d.id}">Commander</button>`;
+    if(a === 'recv') return `<button class="btn pri" data-a="recv" data-id="${d.id}" data-l="${c.line}">Marquer reçue</button>`;
+    if(a === 'step'){ const to = (c && c.to) || nx; return to ? `<button class="btn pri" data-a="step" data-id="${d.id}" data-to="${esc(to)}">${esc((c && c.label) || '→ ' + to)}</button>` : ''; }
+    return `<button class="btn pri" data-a="open" data-id="${d.id}">Ouvrir</button>`;
+  }
+  function card(d, c, opts = {}){
+    const cl = cOf(d.client), nx = flow(d)[flow(d).indexOf(d.stage) + 1], u = uniOf(d.type);
+    const reason = c ? c.s : d.cancelled ? 'Dossier annulé' : isOver(d) ? 'Terminé' : d.blocked ? 'Bloqué : ' + d.blocked : nx ? 'Ensuite : ' + nx : '';
+    const lv = c ? c.lv : (dateLate(d) || d.blocked ? 'red' : '');
+    const pr = d.promised && u !== 'occasion' ? (shipped(d) || isOver(d) ? fd(d.promised) : 'Pour le ' + fd(d.promised)) : d.type === 'depot' ? (d.depot && d.depot.end ? 'Dépôt jusqu\'au ' + fd(d.depot.end) : '') : u === 'occasion' ? '' : 'Pas de date';
+    const st = stageTag(d);
+    return `<article class="card u-${u} lv-${lv} ${U.sel === d.id && isPC() ? 'sel' : ''}" data-open="${d.id}" tabindex="0">
+      <div class="l1"><b>${esc(cl.name)}</b><span class="${dateLate(d) ? 'red' : dateSoon(d) ? 'org' : ''}">${esc(pr)}</span></div>
+      <div class="l2">${typeChip(d)}<span class="mat">${esc(d.mat)}</span></div>
+      <div class="l3">${lv ? '<i class="dotlv"></i>' : ''}${esc(reason)}</div>
+      <div class="l4b"><span class="tag solid ${st.c}">${esc(st.t)}</span>${facts(d).map(x => tag(x)).join('')}<span class="sp"></span>${opts.noBtn ? '' : actionBtn(d, c)}</div>
+    </article>`;
+  }
+
+  /* ---------- écran d'un métier : le circuit en haut, les dossiers en dessous ---------- */
+  function uniStages(u){
+    const out = [];
+    UNI[u].types.forEach(t => FLOW[t].forEach(s => { if(s !== 'Terminé' && !out.includes(s)) out.push(s); }));
+    return out;
+  }
+  function uniList(u, withStage = true){
+    return DOSSIERS.filter(d => uniOf(d.type) === u && (U.utype === 'all' || d.type === U.utype)
+      && (U.state === 'actifs' ? !isOver(d) : U.state === 'termines' ? d.stage === 'Terminé' && !d.cancelled : d.cancelled)
+      && (!withStage || U.state !== 'actifs' || U.stage === 'all' || (U.stage === 'Bloqué' ? d.blocked : d.stage === U.stage && !d.blocked)));
+  }
+  function viewUni(u){
+    const D0 = DOSSIERS.filter(d => uniOf(d.type) === u), act = D0.filter(d => !isOver(d));
+    if(U.utype !== 'all' && !UNI[u].types.includes(U.utype)) U.utype = 'all';
+    const base = uniList(u, false), list = uniList(u);
+    const stages = uniStages(u).filter(s => U.utype === 'all' || FLOW[U.utype].includes(s));
+    const cnt = s => base.filter(d => s === 'Bloqué' ? d.blocked : d.stage === s && !d.blocked).length;
+    const hot = s => base.filter(d => (s === 'Bloqué' ? d.blocked : d.stage === s && !d.blocked) && (classify(d) || {}).b === 'late').length;
+    const term = D0.filter(d => d.stage === 'Terminé' && !d.cancelled).length, canc = D0.filter(d => d.cancelled).length;
+    let h = `<div class="unihead u-${u}"><span class="uico">${UICON[u]}</span><div><h1>${UNI[u].label}</h1><div class="small">${UNI[u].help} · ${act.length} en cours</div></div></div>
+      <div class="bar"><div class="seg">${[['all', 'Tous']].concat(UNI[u].types.map(t => [t, TYPES[t]])).map(([k, l]) => `<button data-a="utype" data-v="${k}" class="${U.utype === k ? 'on' : ''}">${k === 'all' ? '' : TICON[k]}${l} <span class="faint">${k === 'all' ? act.length : act.filter(d => d.type === k).length}</span></button>`).join('')}</div>
+      ${isPC() && U.state === 'actifs' ? `<div class="seg" style="margin-left:auto"><button data-a="dview" data-v="list" class="${U.dview === 'list' ? 'on' : ''}">Liste</button><button data-a="dview" data-v="cols" class="${U.dview === 'cols' ? 'on' : ''}">Tableau par étape</button></div>` : ''}</div>`;
+    if(U.state === 'actifs'){
+      const all = [['all', 'Toutes', base.length, 0]].concat(base.some(d => d.blocked) ? [['Bloqué', 'Bloqué', cnt('Bloqué'), cnt('Bloqué')]] : []).concat(stages.map(s => [s, s, cnt(s), hot(s)]));
+      if(!(U.dview === 'cols' && isPC())) h += `<div class="pipe u-${u}" role="list" aria-label="Étapes du circuit">${all.map(([k, l, n, x]) => `<button type="button" role="listitem" data-a="ustage" data-v="${esc(k)}" class="${U.stage === k ? 'on' : ''} ${n ? '' : 'zero'}"><b>${n}</b><span>${esc(l)}</span>${x ? `<i class="hot">${x} urgent${x > 1 ? 's' : ''}</i>` : ''}</button>`).join('<span class="arr" aria-hidden="true">›</span>')}</div>`;
+    } else h += `<p class="small" style="margin:0 2px 10px">${U.state === 'termines' ? 'Dossiers terminés' : 'Dossiers annulés'}, du plus récent au plus ancien.</p>`;
+    if(U.dview === 'cols' && isPC() && U.state === 'actifs'){
+      const cols = (base.some(d => d.blocked) ? ['Bloqué'] : []).concat(stages);
+      h += `<div class="board">${cols.map(s => { const it = base.filter(d => s === 'Bloqué' ? d.blocked : !d.blocked && d.stage === s);
+        return `<section class="col" data-col="${esc(s)}"><h3><b class="${s === 'Bloqué' ? 'red' : ''}">${esc(s)}</b><span>${it.length}</span></h3>${it.map(d => card(d, classify(d))).join('') || '<div class="small" style="padding:6px">Vide</div>'}</section>`; }).join('')}</div>`;
+    } else {
+      const sorted = list.slice().sort((a, b) => { const ca = classify(a), cb = classify(b), r = x => !x ? 3 : x.b === 'late' ? 0 : x.b === 'call' ? 1 : 2; return r(ca) - r(cb) || String(a.promised || '9').localeCompare(String(b.promised || '9')); });
+      if(U.state !== 'actifs') sorted.reverse();
+      h += `<div class="cards">${sorted.map(d => card(d, classify(d))).join('') || `<div class="empty"><b>Aucun dossier ici</b>${U.stage !== 'all' ? 'Touchez « Toutes » pour tout voir.' : 'Créez-en un avec « + Nouveau ».'}</div>`}</div>`;
+    }
+    h += `<div class="minilinks" style="margin-top:14px">${U.state !== 'actifs' ? `<button class="link" data-a="fstate" data-v="actifs">← Dossiers en cours</button>` : ''}${U.state !== 'termines' ? `<button class="link" data-a="fstate" data-v="termines">Terminés (${term})</button>` : ''}${U.state !== 'annules' && canc ? `<button class="link" data-a="fstate" data-v="annules">Annulés (${canc})</button>` : ''}</div>`;
+    return h;
+  }
 
   /* ---------- édition sur place : chaque valeur affichée se touche pour la modifier ---------- */
   // Clés : d|dossier|champ · dep|dossier|champ · up|dossier|champ · l|dossier|pièce|champ · p|paire|champ · c|client|champ
@@ -15983,53 +16173,182 @@ function viewNumbers(){
     if(error) toast('Client non enregistré : ' + error.message);
   }
 
-  /* ---------- dossier ouvert : une seule page, des rubriques, tout se modifie sur place ---------- */
+  /* ---------- dossier ouvert : l'essentiel d'abord, le détail derrière des tuiles ---------- */
   function sect(id, title, summary, body){ return `<section class="sct" id="${id}"><h3>${title}${summary ? `<small>${summary}</small>` : ''}</h3>${body}</section>`; }
+  const SUBS = { money: 'Paiements', parts: 'Pièces', pair: 'Paire', client: 'Client', notes: 'Échanges et notes', docs: 'Documents', info: 'Détails du dossier', hist: 'Historique',
+    sav: 'Panne et devis', check: 'Liste de contrôle', vente: 'Dépôt-vente', upgrade: 'Upgrade', offre: 'Offre de reprise' };
+  const SICON = {
+    money: ico('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),
+    parts: ico('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>'),
+    pair: SVG.pair, client: ico('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+    notes: ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+    docs: ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>'),
+    info: ico('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+    hist: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    sav: TICON.sav, check: ico('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'), vente: TICON.depot, upgrade: TICON.upgrade, offre: TICON.reprise,
+  };
+  function docsOf(d){
+    const u = uniOf(d.type);
+    if(u === 'ventes') return (d.type === 'upgrade' ? [['prise', 'Bon de prise en charge'], ['devis', 'Devis']] : []).concat([['contrat', 'Contrat de vente'], ['facture', 'Facture'], ['restitution', 'Bon de livraison']]);
+    if(u === 'atelier') return [['prise', 'Bon de prise en charge']].concat(d.type === 'sav' ? [['devis', 'Devis']] : []).concat([['restitution', 'Bon de restitution'], ['facture', 'Facture']]);
+    return [['prise', 'Bon de prise en charge'], ['contrat', d.type === 'depot' ? 'Contrat de dépôt-vente' : 'Contrat de rachat'], ['facture', d.type === 'depot' ? 'Facture de vente' : 'Reçu de paiement']];
+  }
+  const noteCount = d => d.hist.filter(h => /^(Appel|Message|Note|Relance)/.test(h.t)).length;
+  function tilesOf(d){
+    const t = d.type, u = uniOf(t), p = pOf(d.pair) || {}, cl = cOf(d.client), x = [];
+    if(t === 'sav') x.push(['sav', d.warranty ? 'Sous garantie' : d.devis ? (d.devis.ok ? 'Devis accepté' : 'Devis ' + eur(d.devis.amt) + ' en attente') : (d.issue ? 'Devis à faire' : 'Panne à décrire'), d.devis && !d.devis.ok ? 'org' : !d.issue ? 'org' : '']);
+    if(t === 'entretien' && d.checklist){ const n = Object.values(d.checklist).filter(Boolean).length, tot = Object.keys(d.checklist).length; x.push(['check', `${n} point${n > 1 ? 's' : ''} sur ${tot}`, n === tot ? 'grn' : '']); }
+    if(t === 'depot' && d.depot) x.push(['vente', d.depot.wish ? 'Net vendeur ' + eur(netSeller(d)) : 'Prix à fixer', d.stage === 'Vendu' ? 'red' : d.depot.wish ? '' : 'org']);
+    if(t === 'upgrade' && d.upgrade) x.push(['upgrade', d.upgrade.added || 'Pièce à préciser', d.upgrade.added ? '' : 'org']);
+    if(t === 'reprise') x.push(['offre', d.price ? eur(d.price) : 'À faire', d.price ? '' : 'org']);
+    if(u !== 'occasion') x.push(['money', d.price ? (rest(d) > 0 ? `${eur(paid(d))} sur ${eur(d.price)}` : 'Tout est payé') : d.warranty ? 'Sous garantie' : d.offert ? 'Offert' : 'Prix à fixer', d.price ? (rest(d) > 0 ? '' : 'grn') : d.warranty || d.offert ? 'grn' : 'org']);
+    if(u !== 'occasion') x.push(['parts', d.lines.length ? `${recvCount(d)} reçue${recvCount(d) > 1 ? 's' : ''} sur ${d.lines.length}` : (u === 'ventes' ? 'À lister' : 'Aucune'), d.lines.length ? (lateLines(d).length ? 'red' : partsTag(d).c) : (u === 'ventes' ? 'org' : '')]);
+    x.push(['pair', p.snL ? 'N° ' + p.snL : 'N° de série à saisir', p.snL ? '' : 'org']);
+    x.push(['client', cl.phone || cl.email || 'Aucun contact', cl.phone || cl.email ? '' : 'org']);
+    const nn = noteCount(d), dl = docsOf(d), dn = dl.filter(([k]) => d.docs[k]).length;
+    x.push(['notes', nn ? nn + ' échange' + (nn > 1 ? 's' : '') : 'Aucun', '']);
+    x.push(['docs', `${dn} sur ${dl.length} faits`, dn === dl.length ? 'grn' : '']);
+    x.push(['info', 'Type, prix, colis, bloquer', '']);
+    x.push(['hist', d.hist.length + ' ligne' + (d.hist.length > 1 ? 's' : ''), '']);
+    return x;
+  }
+  const NEXTLBL = { 'Vendeur payé': "J'ai payé le vendeur", 'Envoyé': 'Colis envoyé', 'Renvoyé': 'Paire renvoyée au client', 'Payée': "J'ai payé le client", 'Acceptée': 'Le client accepte l\'offre', 'Offre envoyée': 'Offre envoyée au client', 'Vendu': 'Paire vendue', 'Terminé': 'Clore le dossier' };
+  function payRow(d){
+    return `<div class="addrow"><input id="pay-amt" inputmode="decimal" placeholder="${rest(d) ? 'Montant (reste ' + eur(rest(d)) + ')' : 'Montant'}" aria-label="Montant du paiement"><select id="pay-how" aria-label="Moyen de paiement">${METHODS.map(m => `<option>${m}</option>`).join('')}</select><button class="btn" data-a="payadd" data-id="${d.id}">Encaisser</button></div>`;
+  }
+  function partsMini(d){
+    return `<div class="plist">${d.lines.map(l => {
+      const st = l.stock ? { t: 'Stock', c: 'grn' } : l.recv ? { t: 'Reçue', c: 'grn' } : l.ordered ? (l.eta && l.eta < TODAY ? { t: 'En retard', c: 'red', a: 'Reçue' } : { t: l.eta ? 'Prévue ' + fd(l.eta) : 'Commandée', c: '', a: 'Reçue' }) : { t: 'À commander', c: 'org', a: 'Commandée' };
+      return `<div class="pm"><div><div class="t">${esc(l.label)}</div><div class="s">${l.stock ? 'Pris dans le stock' : esc(l.supplier || 'Fournisseur à choisir')}</div></div><span class="tag ${st.c}">${esc(st.t)}</span>${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}</div>`; }).join('') || '<div class="small">Aucune pièce listée.</div>'}</div>
+      <div class="minilinks"><button class="link" data-a="sub" data-v="parts" data-id="${d.id}">Ajouter ou modifier une pièce</button></div>`;
+  }
+  function docToggle(d, k, label){ return `<div class="li"><div><div class="t">${label}</div><div class="s">${d.docs[k] ? 'Fait le ' + fd(d.docs[k]) : 'Pas encore fait'}</div></div><button class="btn ${d.docs[k] ? '' : 'pri'}" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : 'Marquer fait'}</button></div>`; }
+  const checks = d => d.checklist ? `<div class="checks">${Object.entries(d.checklist).map(([k, v]) => `<label class="check"><input type="checkbox" data-a="chk" data-id="${d.id}" data-k="${esc(k)}" ${v ? 'checked' : ''}>${esc(k)}</label>`).join('')}</div>` : '';
+  const F = h => `<div class="fields">${h}</div>`;
+  const msgBtn = d => `<button class="btn" data-a="msg" data-id="${d.id}">Préparer le message</button>`;
+
+  // « À faire maintenant » : seulement ce dont l'étape actuelle a besoin
+  function nowSpec(d){
+    const id = d.id, p = pOf(d.pair) || {}, kp = 'p|' + p.id + '|', s = d.stage, t = d.type, u = uniOf(t);
+    const snFields = p.id ? fr('N° de série gauche (ou unique)', kp + 'snL', esc(p.snL)) + (p.kind === 'Mono' ? '' : fr('N° de série droit', kp + 'snR', esc(p.snR))) : '';
+    const track = fr('Numéro de suivi du colis', 'd|' + id + '|track', esc(d.track), { emptyText: 'À saisir' });
+    const restLine = d.price ? (rest(d) > 0 ? `<div class="bignum">Reste à encaisser <b>${eur(rest(d))}</b></div>${payRow(d)}` : '<div class="okline">Tout est payé.</div>') : '';
+    if(d.cancelled) return ['Dossier annulé', `<button class="btn" data-a="uncancel" data-id="${id}">Réactiver le dossier</button>`];
+    if(s === 'Terminé'){ const w = warranty(p); return ['Dossier terminé', w ? F(frRo(`Garantie tubes (${SET.tubeYears} ans)`, w.left < 0 ? 'Expirée' : 'Jusqu\'au ' + fdl(w.tubesEnd)) + frRo('Housing et optiques', 'Garantis à vie')) : '<div class="small">Rien à faire.</div>']; }
+    if(u === 'ventes'){
+      if(s === 'Nouveau') return [t === 'upgrade' ? 'Valider l\'upgrade avec le client' : 'Lancer la commande',
+        F((t === 'upgrade' && d.upgrade ? fr('Pièce retirée', 'up|' + id + '|removed', esc(d.upgrade.removed)) + fr('Pièce ajoutée', 'up|' + id + '|added', esc(d.upgrade.added)) + fr('Valeur de reprise', 'up|' + id + '|reprise', eur(d.upgrade.reprise)) : '')
+          + fr(t === 'upgrade' ? 'Différence à payer' : 'Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }) + fr('Date promise', 'd|' + id + '|promised', d.promised ? fdl(d.promised) : '', { emptyText: 'À fixer' }))
+        + (d.devis && !d.devis.ok ? `<div class="minilinks"><button class="btn" data-a="devisok" data-id="${id}">Accord du client reçu</button></div>` : '')
+        + (d.price && !paid(d) ? `<div class="small" style="margin-top:6px">Acompte reçu ?</div>${payRow(d)}` : '')
+        + `<div class="small" style="margin-top:6px">${d.lines.length ? `${d.lines.length} pièce${d.lines.length > 1 ? 's' : ''} : ${partsTag(d).t.toLowerCase()}.` : 'Aucune pièce listée.'} <button class="link" data-a="sub" data-v="parts" data-id="${id}">Voir les pièces</button></div>`];
+      if(s === 'En attente de pièces') return ['Recevoir les pièces', partsMini(d)];
+      if(s === 'Montage') return ['Monter et noter les numéros de série', F(snFields)];
+      if(s === 'Contrôle') return ['Contrôler, puis encaisser le solde', restLine || F(fr('Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }))];
+      if(s === 'Prêt') return ['Préparer l\'envoi', F(track) + (rest(d) > 0 ? `<div class="warnbox">Il reste ${eur(rest(d))} à encaisser avant l'envoi.</div>${payRow(d)}` : '')];
+      if(s === 'Envoyé') return ['Prévenir le client que c\'est parti', F(track) + `<div class="minilinks">${msgBtn(d)}</div>`];
+    }
+    if(u === 'atelier'){
+      if(s === 'Reçu') return ['Prendre en charge la paire', F((t === 'sav' ? fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' }) : '') + snFields) + docToggle(d, 'prise', 'Bon de prise en charge')];
+      if(s === 'Diagnostic') return t === 'sav' ? ['Diagnostiquer et faire le devis', F(fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' }) + (d.warranty ? frRo('Garantie', 'Sous garantie, rien à payer', 'grn') : fr('Montant du devis', 'd|' + id + '|devisamt', d.devis ? eur(d.devis.amt) : '', { emptyText: 'À faire' })))
+          + `<div class="minilinks">${d.devis && !d.devis.ok && !d.warranty ? `<button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button>` : ''}<button class="link" data-a="warranty" data-id="${id}">${d.warranty ? 'Retirer la garantie' : 'C\'est sous garantie'}</button></div>`]
+        : ['Diagnostiquer', checks(d) + F(fr('Prix de l\'entretien', 'd|' + id + '|price', eur(d.price), { emptyText: d.offert ? 'Offert' : 'À fixer' }))];
+      if(s === 'En cours') return t === 'sav' ? ['Réparer', (d.devis && !d.devis.ok && !d.warranty ? `<div class="warnbox">Le client n'a pas encore donné son accord sur le devis.</div>` : '') + partsMini(d)] : ['Faire l\'entretien', checks(d)];
+      if(s === 'Contrôle') return ['Contrôler, puis encaisser', (t === 'entretien' ? checks(d) : '') + (restLine || (d.warranty || d.offert ? '<div class="okline">Rien à encaisser.</div>' : F(fr('Prix', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }))))];
+      if(s === 'Renvoyé') return ['Prévenir le client du retour', F(track) + `<div class="minilinks">${msgBtn(d)}</div>`];
+    }
+    if(t === 'depot' && d.depot){ const x = d.depot, k = 'dep|' + id + '|';
+      if(s === 'Reçu') return ['Prendre en charge la paire', F(snFields) + docToggle(d, 'prise', 'Bon de prise en charge') + docToggle(d, 'contrat', 'Contrat de dépôt-vente')];
+      if(s === 'Expertisé') return ['Fixer les prix avec le vendeur', F(fr('Prix de vente souhaité', k + 'wish', eur(x.wish)) + fr('Prix plancher', k + 'floor', eur(x.floor)) + fr('Commission', k + 'comm', x.comm + ' %') + frRo('Net vendeur', eur(netSeller(d))))];
+      if(s === 'En vente') return ['En vente', F(frRo('En vente depuis', x.since ? days(TODAY, x.since) + ' jours' : 'aujourd\'hui') + fr('Prix affiché', k + 'wish', eur(x.wish)) + fr('Fin du dépôt', k + 'end', x.end ? fdl(x.end) : ''))
+        + (x.since && days(TODAY, x.since) >= 30 ? `<div class="warnbox">En vente depuis ${days(TODAY, x.since)} jours : proposer au vendeur une baisse vers ${eur(Math.max(x.floor, x.wish * .93))}.</div>` : '')];
+      if(s === 'Réservé') return ['Réservée : finaliser la vente', F(fr('Prix de vente', k + 'sold', eur(x.sold), { emptyText: 'À saisir' }) + frRo('Net vendeur', eur(netSeller(d))))];
+      if(s === 'Vendu') return ['Payer le vendeur', `<div class="bignum">À verser au vendeur <b>${eur(netSeller(d))}</b></div><div class="small">Vendue ${eur(x.sold)}, commission ${x.comm} %.</div>`];
+      if(s === 'Vendeur payé') return ['Clore le dossier', '<div class="okline">Le vendeur est payé.</div>' + docToggle(d, 'facture', 'Facture de vente')];
+    }
+    if(t === 'reprise'){
+      if(s === 'Reçu') return ['Prendre en charge la paire', F(snFields) + docToggle(d, 'prise', 'Bon de prise en charge')];
+      if(s === 'Expertisé') return ['Faire l\'offre de reprise', F(fr('Montant de l\'offre', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }))];
+      if(s === 'Offre envoyée') return ['Obtenir la réponse du client', F(frRo('Offre', eur(d.price)) + fr('Prochaine relance', 'd|' + id + '|next', d.next ? fdl(d.next.at) : '', { emptyText: 'Aucune' }))];
+      if(s === 'Acceptée') return ['Payer le client', `<div class="bignum">À verser au client <b>${eur(d.price)}</b></div>` + docToggle(d, 'contrat', 'Contrat de rachat')];
+      if(s === 'Payée') return ['Clore le dossier', '<div class="okline">Le client est payé. La paire peut passer en occasion certifiée.</div>'];
+    }
+    return ['Étape : ' + s, ''];
+  }
+  function nowHtml(d){
+    const fl = flow(d), i = fl.indexOf(d.stage), nx = fl[i + 1], [title, body] = nowSpec(d);
+    return `<section class="now"><div class="nowk">À faire maintenant · étape ${i + 1} sur ${fl.length}</div><h3>${esc(title)}</h3>${body}
+      ${!isOver(d) && !d.blocked && nx ? `<button class="btn pri big unext" data-a="step" data-id="${d.id}" data-to="${esc(nx)}">${esc(NEXTLBL[nx] || 'Passer à : ' + nx)} →</button>` : ''}</section>`;
+  }
+  function keysHtml(d){
+    const id = d.id, u = uniOf(d.type), late = dateLate(d), soon = dateSoon(d);
+    const k = (l, key, disp, o) => `<div class="key"><span class="kl">${l}</span>${ef(key, disp, o)}</div>`;
+    return `<div class="keys">${u !== 'occasion' ? k('Promis pour', 'd|' + id + '|promised', d.promised ? `<span class="${late ? 'red' : soon ? 'org' : ''}">${fd(d.promised)}</span>` : '', { emptyText: 'À fixer' }) : d.type === 'depot' && d.depot ? k('Fin du dépôt', 'dep|' + id + '|end', d.depot.end ? fd(d.depot.end) : '') : ''}
+      ${k('Relance', 'd|' + id + '|next', d.next ? fd(d.next.at) : '', { emptyText: 'Aucune' })}${k('Suivi par', 'd|' + id + '|assignee', esc(d.assignee || ''), { emptyText: 'Personne' })}</div>`;
+  }
   function dossierHtml(d){
-    const cl = cOf(d.client), fl = flow(d), i = fl.indexOf(d.stage), nx = fl[i + 1], c = classify(d), p = pOf(d.pair) || {};
-    const late = dateLate(d), soon = dateSoon(d), pr = recvCount(d);
-    const jumps = [['sc-pay', 'Paiements'], ['sc-parts', 'Pièces'], ['sc-pair', 'Paire'], ['sc-notes', 'Notes'], ['sc-docs', 'Documents']].filter(x => !(x[0] === 'sc-pay' && d.type === 'depot'));
-    return `<div class="dos" data-dos="${d.id}">
-    <div class="dos-top">
-      <div class="dos-name"><h2>${esc(cl.name)}</h2><span class="id">${esc(d.ref)}</span></div>
-      <div class="dos-mat">${ef('d|' + d.id + '|mat', esc(d.mat))}<span class="dot">·</span>${ef('d|' + d.id + '|type', esc(TYPES[d.type]))}</div>
-      <div class="row3"><a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a><button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter un appel</button></div>
+    if(U.sub && U.subFor === d.id) return subHtml(d, U.sub);
+    const cl = cOf(d.client), fl = flow(d), i = fl.indexOf(d.stage), c = classify(d), u = uniOf(d.type);
+    return `<div class="dos u-${u}" data-dos="${d.id}">
+    <div class="dhead">
+      <div class="dh1"><span class="ubadge">${TICON[d.type]}${TYPES[d.type]}</span><span class="uname">${UNI[u].label}</span><span class="id">${esc(d.ref)}</span></div>
+      <h2>${esc(cl.name)}</h2>
+      <div class="dos-mat">${ef('d|' + d.id + '|mat', esc(d.mat))}</div>
+      <div class="row3"><a class="btn pri" href="tel:${intl(cl.phone)}" data-a="call" data-id="${d.id}">Appeler</a><button class="btn" data-a="msg" data-id="${d.id}">Message</button><button class="btn" data-a="callnote" data-id="${d.id}">Noter</button></div>
     </div>
-    ${d.cancelled ? `<div class="banner" style="background:var(--s2);margin-top:12px">Dossier annulé, conservé dans l'historique · <button class="link" data-a="uncancel" data-id="${d.id}">Réactiver</button></div>` : ''}
-    ${d.blocked ? `<div class="banner red" style="margin-top:12px"><span>Bloqué : ${esc(d.blocked)}</span><button class="btn" data-a="unblock" data-id="${d.id}">Débloquer</button></div>` : c ? `<div class="banner ${c.lv || ''}" style="margin-top:12px;${c.lv ? '' : 'background:var(--s2)'}">${esc(c.s)}</div>` : ''}
-    <section class="sct first">
-      <div class="steps" role="list" aria-label="Étapes : touchez une étape pour y passer">${fl.map((s, k) => `<button type="button" role="listitem" class="${k < i ? 'past' : k === i ? 'cur' + (s === 'Terminé' ? ' done' : '') : ''}" data-a="step" data-id="${d.id}" data-to="${esc(s)}" ${k === i || d.cancelled ? 'disabled' : ''}>${esc(s)}</button>`).join('')}</div>
-      ${!isOver(d) && !d.blocked && nx ? `<button class="btn pri big" data-a="step" data-id="${d.id}" data-to="${esc(nx)}">Passer à : ${esc(nx)}</button>` : ''}
-      <div class="minilinks">${d.cancelled ? '' : d.blocked ? '' : U.edit === 'd|' + d.id + '|blocked' ? `<span class="fl">Raison du blocage</span>${ef('d|' + d.id + '|blocked', '', { ph: 'Par exemple : en attente du fournisseur' })}` : `<button class="link" data-edit="d|${d.id}|blocked">Bloquer le dossier</button>`}${d.cancelled ? '' : `<button class="link red" data-a="cancel" data-id="${d.id}">Annuler le dossier</button>`}</div>
-    </section>
-    <div class="jumps">${jumps.map(([k, l]) => `<button type="button" data-a="jump" data-v="${k}">${l}</button>`).join('')}</div>
-    ${sect('sc-main', 'Dossier', '', `<div class="fields">
-      ${d.type === 'depot' ? '' : fr('Date promise', 'd|' + d.id + '|promised', `<span class="${late ? 'red' : soon ? 'org' : ''}">${d.promised ? fdl(d.promised) + (late ? ', dépassée' : '') : ''}</span>${d.promHist.length ? `<small class="hintv">reportée ${d.promHist.length} fois</small>` : ''}`, { emptyText: 'À fixer' })}
-      ${d.type === 'depot' ? '' : fr('Prix total', 'd|' + d.id + '|price', eur(d.price), { emptyText: d.offert ? 'Offert' : d.warranty ? 'Sous garantie' : 'À fixer' })}
-      ${frRo('Dernier contact', esc(ago(d.lastContact)))}
-      ${fr('Prochaine relance', 'd|' + d.id + '|next', d.next ? fdl(d.next.at) : '', { emptyText: 'Aucune' })}
-      ${d.next ? fr('Motif de la relance', 'd|' + d.id + '|nextwhy', esc(d.next.why)) : ''}
-      ${fr('Suivi par', 'd|' + d.id + '|assignee', esc(d.assignee || ''), { emptyText: 'Personne' })}
-      ${['achat', 'upgrade', 'entretien', 'sav'].includes(d.type) ? fr('Numéro de suivi du colis', 'd|' + d.id + '|track', esc(d.track), { emptyText: 'Aucun' }) : ''}
-      ${frRo('Créé le', fdl(d.created))}</div>`)}
-    ${typeSect(d)}
-    ${sect('sc-client', 'Client', cl.account ? 'compte appli' : 'sans compte appli', `<div class="fields">
-      ${fr('Nom', 'c|' + cl.id + '|name', esc(cl.name), { ro: cl.account })}${fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone), { ro: cl.account })}${fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account })}${fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { ro: false, emptyText: 'Aucun' })}</div>
-      <div class="minilinks">${cl.account ? '<span class="small">Nom, téléphone et e-mail viennent de son compte appli.</span>' : `<button class="link" data-a="link" data-id="${d.id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${d.id}">Tous ses dossiers</button></div>`)}
-    ${d.type === 'depot' ? '' : sect('sc-pay', 'Paiements', `${eur(paid(d))} payés sur ${eur(d.price)}${rest(d) > 0 ? ' · reste ' + eur(rest(d)) : ''}`, `
-      ${d.payments.map(x => `<div class="li"><div><div class="t">${eur(x.amt)}</div><div class="s">${esc(x.how)}</div></div><div class="r s">${fdl(x.at)}</div></div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
-      <div class="addrow"><input id="pay-amt" inputmode="decimal" placeholder="${rest(d) ? 'Montant (reste ' + eur(rest(d)) + ')' : 'Montant'}" aria-label="Montant du paiement"><select id="pay-how" aria-label="Moyen de paiement">${METHODS.map(m => `<option>${m}</option>`).join('')}</select><button class="btn" data-a="payadd" data-id="${d.id}">Ajouter</button></div>
-      <div class="small">Marge estimée : ${eur(margin(d))}. Une erreur se corrige par un montant négatif.</div>`)}
-    ${sect('sc-parts', 'Pièces', d.lines.length ? `${pr} reçue${pr > 1 ? 's' : ''} sur ${d.lines.length} · ${partsTag(d).t.toLowerCase()}` : 'aucune', `
-      ${d.lines.map(l => partRow(d, l)).join('')}
-      <div class="addrow"><input id="line-new" placeholder="Ajouter une pièce, par exemple : tube droit NNVT 1800" aria-label="Nouvelle pièce"><button class="btn" data-a="lineadd" data-id="${d.id}">Ajouter</button></div>`)}
-    ${sect('sc-pair', 'Paire', p.snL ? 'n° ' + esc(p.snL) + (p.snR ? ' · ' + esc(p.snR) : '') : 'numéro de série à saisir', pairFields(p))}
-    ${sect('sc-notes', 'Échanges et notes', '', `<div class="addrow"><input id="note-new" placeholder="Ajouter une note, puis Entrée" aria-label="Nouvelle note"><button class="btn" data-a="noteadd" data-id="${d.id}">Ajouter</button></div>
-      ${d.hist.filter(h => /^(Appel|Message|Note|Relance)/.test(h.t)).slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('') || '<div class="small">Aucun échange noté.</div>'}`)}
-    ${sect('sc-docs', 'Documents', '', [['prise', 'Bon de prise en charge'], ['restitution', 'Bon de restitution'], ['devis', 'Devis'], ['contrat', d.type === 'depot' ? 'Contrat de dépôt-vente' : 'Contrat de vente'], ['facture', 'Facture']].map(([k, l]) => `<div class="li"><div><div class="t">${l}</div><div class="s">${d.docs[k] ? 'Fait le ' + fd(d.docs[k]) : 'Pas encore fait'}</div></div><button class="btn" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : 'Marquer fait'}</button></div>`).join('') + '<div class="small">La création automatique des PDF arrive dans un prochain lot.</div>')}
-    <details class="sct hist"><summary><h3>Historique<small>${d.hist.length} ligne${d.hist.length > 1 ? 's' : ''}, non modifiable</small></h3></summary>${d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('')}</details>
+    ${d.cancelled ? `<div class="banner" style="background:var(--s2)">Dossier annulé, conservé dans l'historique</div>` : ''}
+    ${d.blocked ? `<div class="banner red"><span>Bloqué : ${esc(d.blocked)}</span><button class="btn" data-a="unblock" data-id="${d.id}">Débloquer</button></div>` : c && c.lv ? `<div class="banner ${c.lv}">${esc(c.s)}</div>` : ''}
+    <div class="steps" role="list" aria-label="Étapes : touchez une étape pour y passer">${fl.map((s, k) => `<button type="button" role="listitem" class="${k < i ? 'past' : k === i ? 'cur' + (s === 'Terminé' ? ' done' : '') : ''}" data-a="step" data-id="${d.id}" data-to="${esc(s)}" ${k === i || d.cancelled ? 'disabled' : ''}>${k < i ? '✓ ' : ''}${esc(s)}</button>`).join('')}</div>
+    ${nowHtml(d)}
+    ${keysHtml(d)}
+    <div class="tiles">${tilesOf(d).map(([k, s, cc]) => `<button type="button" class="tile" data-a="sub" data-v="${k}" data-id="${d.id}"><span class="ti">${SICON[k]}</span><span class="tt">${SUBS[k]}</span><span class="ts ${cc}">${esc(s)}</span></button>`).join('')}</div>
     </div>`;
   }
+  function subHtml(d, k){
+    const u = uniOf(d.type), cl = cOf(d.client);
+    return `<div class="dos u-${u} sub" data-dos="${d.id}"><div class="subh">${isPC() ? `<button class="btn" data-a="sub" data-v="" data-id="${d.id}">‹ Dossier</button>` : ''}
+      <div class="subt"><span class="ubadge sm">${TICON[d.type]}${TYPES[d.type]}</span><h2>${SUBS[k]}</h2><div class="small">${esc(cl.name)} · ${esc(d.mat)}</div></div></div>
+      <div class="subb">${subBody(d, k)}</div></div>`;
+  }
+  function subBody(d, k){
+    const id = d.id, cl = cOf(d.client), p = pOf(d.pair) || {};
+    if(k === 'money') return `<div class="bignum">${eur(paid(d))} payés sur <b>${eur(d.price)}</b>${rest(d) > 0 ? ` · reste ${eur(rest(d))}` : ''}</div>
+      ${F(fr('Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: d.offert ? 'Offert' : d.warranty ? 'Sous garantie' : 'À fixer' }))}
+      ${d.payments.map(x => `<div class="li"><div><div class="t">${eur(x.amt)}</div><div class="s">${esc(x.how)}</div></div><div class="r s">${fdl(x.at)}</div></div>`).join('') || '<div class="small">Aucun versement pour l\'instant.</div>'}
+      ${payRow(d)}<div class="small">Marge estimée : ${eur(margin(d))}. Une erreur se corrige par un montant négatif.</div>`;
+    if(k === 'parts') return `${d.lines.map(l => partRow(d, l)).join('') || '<div class="small">Aucune pièce.</div>'}
+      <div class="addrow"><input id="line-new" placeholder="Ajouter une pièce, par exemple : tube droit NNVT 1800" aria-label="Nouvelle pièce"><button class="btn" data-a="lineadd" data-id="${id}">Ajouter</button></div>`;
+    if(k === 'pair') return pairFields(p);
+    if(k === 'client') return `${F(fr('Nom', 'c|' + cl.id + '|name', esc(cl.name), { ro: cl.account }) + fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone), { ro: cl.account }) + fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account }) + fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { emptyText: 'Aucun' }))}
+      <div class="minilinks">${cl.account ? '<span class="small">Nom, téléphone et e-mail viennent de son compte appli.</span>' : `<button class="link" data-a="link" data-id="${id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${id}">Tous ses dossiers</button></div>`;
+    if(k === 'notes') return `<div class="addrow"><input id="note-new" placeholder="Ajouter une note, puis Entrée" aria-label="Nouvelle note"><button class="btn" data-a="noteadd" data-id="${id}">Ajouter</button></div>
+      ${d.hist.filter(h => /^(Appel|Message|Note|Relance)/.test(h.t)).slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('') || '<div class="small">Aucun échange noté.</div>'}`;
+    if(k === 'docs') return docsOf(d).map(([kk, l]) => docToggle(d, kk, l)).join('') + '<div class="small">Les PDF signés arrivent dans un prochain lot.</div>';
+    if(k === 'hist') return `<div class="small">Non modifiable : chaque action est notée avec son auteur.</div>` + d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(h.t)}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('');
+    if(k === 'info') return `${F(fr('Type', 'd|' + id + '|type', esc(TYPES[d.type]))
+        + (uniOf(d.type) === 'occasion' ? '' : fr('Date promise', 'd|' + id + '|promised', d.promised ? fdl(d.promised) + (d.promHist.length ? ` <small class="hintv">reportée ${d.promHist.length} fois</small>` : '') : '', { emptyText: 'À fixer' }))
+        + (d.type === 'depot' ? '' : fr(d.type === 'reprise' ? 'Montant de l\'offre' : 'Prix total', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }))
+        + fr('Prochaine relance', 'd|' + id + '|next', d.next ? fdl(d.next.at) : '', { emptyText: 'Aucune' }) + (d.next ? fr('Motif de la relance', 'd|' + id + '|nextwhy', esc(d.next.why)) : '')
+        + fr('Suivi par', 'd|' + id + '|assignee', esc(d.assignee || ''), { emptyText: 'Personne' })
+        + (uniOf(d.type) !== 'occasion' ? fr('Numéro de suivi du colis', 'd|' + id + '|track', esc(d.track), { emptyText: 'Aucun' }) : '')
+        + frRo('Dernier contact', esc(ago(d.lastContact))) + frRo('Créé le', fdl(d.created)))}
+      <div class="minilinks">${d.cancelled ? `<button class="link" data-a="uncancel" data-id="${id}">Réactiver le dossier</button>` : `${d.blocked ? '' : U.edit === 'd|' + id + '|blocked' ? `<span class="fl">Raison du blocage</span>${ef('d|' + id + '|blocked', '', { ph: 'Par exemple : en attente du fournisseur' })}` : `<button class="link" data-edit="d|${id}|blocked">Bloquer le dossier</button>`}<button class="link red" data-a="cancel" data-id="${id}">Annuler le dossier</button>`}</div>`;
+    return typeBody(d);
+  }
+  function typeBody(d){
+    const id = d.id;
+    if(d.type === 'depot' && d.depot){ const x = d.depot;
+      return `${F(fr('Prix souhaité', 'dep|' + id + '|wish', eur(x.wish)) + fr('Prix plancher', 'dep|' + id + '|floor', eur(x.floor)) + fr('Commission', 'dep|' + id + '|comm', x.comm + ' %') + fr('Prix de vente', 'dep|' + id + '|sold', eur(x.sold), { emptyText: 'Pas encore vendue' })
+        + frRo('Net vendeur', eur(netSeller(d)), d.stage === 'Vendu' ? 'red' : '') + frRo('En vente depuis', x.since ? days(TODAY, x.since) + ' jours' : '—') + (x.buyer ? frRo('Acheteur', esc(cOf(x.buyer).name)) : '') + fr('Fin du dépôt', 'dep|' + id + '|end', x.end ? fdl(x.end) : ''))}`; }
+    if(d.type === 'entretien') return checks(d) + `<div class="minilinks"><span class="small">${d.offert ? 'Entretien offert (première année).' : ''}</span></div>`;
+    if(d.type === 'sav') return `${F(fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' }) + frRo('Garantie', d.warranty ? 'Oui, sous garantie' : 'Non') + (d.warranty && !d.devis ? frRo('Devis', 'Inutile, sous garantie') : fr('Montant du devis', 'd|' + id + '|devisamt', d.devis ? eur(d.devis.amt) + ' · envoyé le ' + fd(d.devis.sent) : '', { emptyText: 'Pas de devis' })) + (d.devis ? frRo('Accord du client', d.devis.ok ? 'Reçu le ' + fd(d.devis.ok) : 'En attente', d.devis.ok ? 'grn' : 'org') : ''))}
+      <div class="minilinks">${d.devis && !d.devis.ok ? `<button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button>` : ''}<button class="link" data-a="warranty" data-id="${id}">${d.warranty ? 'Retirer la garantie' : 'C\'est sous garantie'}</button></div>`;
+    if(d.type === 'upgrade' && d.upgrade) return `${F(fr('Pièce retirée', 'up|' + id + '|removed', esc(d.upgrade.removed)) + fr('Pièce ajoutée', 'up|' + id + '|added', esc(d.upgrade.added)) + fr('Valeur de reprise', 'up|' + id + '|reprise', eur(d.upgrade.reprise)) + frRo('Différence à payer', eur(d.price)) + fr('Devenir de la pièce reprise', 'up|' + id + '|fate', esc(d.upgrade.fate)))}
+      ${d.devis && !d.devis.ok ? `<div class="minilinks"><button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button></div>` : ''}`;
+    if(d.type === 'reprise') return F(fr('Montant de l\'offre', 'd|' + id + '|price', eur(d.price), { emptyText: 'À fixer' }) + frRo('Étape', esc(d.stage)));
+    return '';
+  }
+
   function partRow(d, l){
     const st = l.stock ? { t: 'Stock', c: 'grn', a: false } : l.recv ? { t: 'Reçue le ' + fd(l.recv), c: 'grn', a: false } : l.ordered ? (l.eta && l.eta < TODAY ? { t: 'En retard', c: 'red', a: 'Marquer reçue' } : { t: 'Commandée', c: '', a: 'Marquer reçue' }) : { t: 'À commander', c: 'org', a: 'Marquer commandée' };
     const k = 'l|' + d.id + '|' + l.id + '|';
@@ -16038,20 +16357,6 @@ function viewNumbers(){
       ${l.stock || l.recv ? '' : fr('Réception prévue', k + 'eta', l.eta ? `<span class="${l.eta < TODAY ? 'red' : ''}">${fdl(l.eta)}</span>` : '', { emptyText: l.ordered ? 'À saisir' : 'Pas commandée' })}
       ${l.stock ? '' : fr('Suivi du colis', k + 'track', esc(l.track), { emptyText: 'Aucun' })}</div>
       ${st.a ? `<div class="minilinks"><button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>${!l.ordered ? `<button class="link" data-a="stock" data-id="${d.id}" data-l="${l.id}">Prendre dans le stock</button>` : ''}</div>` : ''}</div>`;
-  }
-  function typeSect(d){
-    const id = d.id;
-    if(d.type === 'depot' && d.depot){ const x = d.depot;
-      return sect('sc-type', 'Dépôt-vente', `net vendeur ${eur(netSeller(d))}`, `<div class="fields">${fr('Prix souhaité', 'dep|' + id + '|wish', eur(x.wish))}${fr('Prix plancher', 'dep|' + id + '|floor', eur(x.floor))}${fr('Commission', 'dep|' + id + '|comm', x.comm + ' %')}${fr('Prix de vente', 'dep|' + id + '|sold', eur(x.sold), { emptyText: 'Pas encore vendue' })}
-        ${frRo('Net vendeur', eur(netSeller(d)), d.stage === 'Vendu' ? 'red' : '')}${frRo('En vente depuis', x.since ? days(TODAY, x.since) + ' jours' : '—')}${x.buyer ? frRo('Acheteur', esc(cOf(x.buyer).name)) : ''}${fr('Fin du dépôt', 'dep|' + id + '|end', x.end ? fdl(x.end) : '')}</div>
-        ${x.since && !x.sold && days(TODAY, x.since) >= 30 ? `<div class="warnbox">En vente depuis ${days(TODAY, x.since)} jours : proposer au vendeur une baisse vers ${eur(Math.max(x.floor, x.wish * .93))}.</div>` : ''}`); }
-    if(d.type === 'entretien' && d.checklist){ const n = Object.values(d.checklist).filter(Boolean).length;
-      return sect('sc-type', 'Liste de contrôle' + (d.offert ? ' · entretien offert' : ''), `${n} sur ${Object.keys(d.checklist).length}`, Object.entries(d.checklist).map(([k, v]) => `<label class="check"><input type="checkbox" data-a="chk" data-id="${id}" data-k="${esc(k)}" ${v ? 'checked' : ''}>${esc(k)}</label>`).join('')); }
-    if(d.type === 'sav') return sect('sc-type', 'Panne et devis', d.devis ? (d.devis.ok ? 'accord reçu' : 'accord en attente') : '', `<div class="fields">${fr('Panne décrite', 'd|' + id + '|issue', esc(d.issue), { emptyText: 'À décrire' })}${frRo('Garantie', d.warranty ? 'Oui, sous garantie' : 'Non')}${fr('Montant du devis', 'd|' + id + '|devisamt', d.devis ? eur(d.devis.amt) + ' · envoyé le ' + fd(d.devis.sent) : '', { emptyText: 'Pas de devis' })}${frRo('Accord du client', d.devis ? (d.devis.ok ? 'Reçu le ' + fd(d.devis.ok) : '<span class="org">En attente</span>') : '—')}</div>
-      <div class="minilinks">${d.devis && !d.devis.ok ? `<button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button>` : ''}<button class="link" data-a="warranty" data-id="${id}">${d.warranty ? 'Retirer la garantie' : 'Sous garantie'}</button></div>`);
-    if(d.type === 'upgrade' && d.upgrade) return sect('sc-type', 'Upgrade', '', `<div class="fields">${fr('Pièce retirée', 'up|' + id + '|removed', esc(d.upgrade.removed))}${fr('Pièce ajoutée', 'up|' + id + '|added', esc(d.upgrade.added))}${fr('Valeur de reprise', 'up|' + id + '|reprise', eur(d.upgrade.reprise))}${frRo('Différence à payer', eur(d.price))}${fr('Devenir de la pièce reprise', 'up|' + id + '|fate', esc(d.upgrade.fate))}${d.devis ? fr('Montant du devis', 'd|' + id + '|devisamt', eur(d.devis.amt)) : ''}</div>
-      ${d.devis && !d.devis.ok ? `<div class="minilinks"><button class="btn pri" data-a="devisok" data-id="${id}">Accord du client reçu</button></div>` : ''}`);
-    return '';
   }
   function pairFields(p){
     if(!p || !p.id) return '<div class="small">Aucune paire liée.</div>';
@@ -16075,12 +16380,11 @@ function viewNumbers(){
 function openSheet(title, html, ctx){ U.form = ctx || {}; $('#toast').classList.remove('show'); $('#sh-t').innerHTML = title; $('#sh-b').innerHTML = html; $('#veil').classList.add('show'); $('#sheet').classList.add('show'); $('#sheet').scrollTop = 0; }
 function closeSheet(){ U.form = null; $('#veil').classList.remove('show'); $('#sheet').classList.remove('show'); if(pendingReload) scheduleReload(); }
 function openDossier(id, jump){
-  U.sel = id; U.edit = null;
+  U.sel = id; U.edit = null; U.sub = SUBS[jump] ? jump : null; U.subFor = id;
   if(isPC()){ render(); $('#pane').scrollTop = 0; }
-  else { const fl = $('#full'); fl.dataset.kind = 'dos'; fl.dataset.id = id; $('#full-b').innerHTML = dossierHtml(byId(id)); fl.classList.add('show'); fl.scrollTop = 0; }
-  if(jump) scrollToSec(jump);
+  else { const fl = $('#full'); fl.dataset.kind = 'dos'; fl.dataset.id = id; fl.classList.add('show'); render(); fl.scrollTop = 0; }
 }
-function scrollToSec(id){ setTimeout(() => { const el = $((isPC() ? '#pane ' : '#full-b ') + '#' + id); if(el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80); }
+function openSub(d, k){ U.sel = d.id; U.subFor = d.id; U.sub = k || null; U.edit = null; render(); const sc = isPC() ? $('#pane') : $('#full'); if(sc) sc.scrollTop = 0; if(isPC()) scrollTo(0, Math.min(scrollY, 0)); }
 function openPair(id){
   U.pair = id;
   if(isPC() && U.tab === 'paires' && !U.q.trim()){ render(); return; }
@@ -16115,7 +16419,7 @@ function syncMsg(){ const d = byId(U.form.id), cl = cOf(d.client), t = $('#mt').
 function newForm(){
   openSheet('Nouveau dossier', `<div class="f"><label for="nc">Client</label><input id="nc" placeholder="Nom ou téléphone" autocomplete="off"><input type="hidden" id="ncid"><div class="sugg" id="ns"></div>
       <div class="f" id="nphw" style="display:none"><label for="nph">Téléphone (facultatif)</label><input id="nph" inputmode="tel" placeholder="06 ..."><div class="hint" id="ndup"></div></div></div>
-    <div class="f"><label>Type</label>${pick('nt', Object.entries(TYPES), 'achat', 'three')}</div>
+    <div class="f"><label>Type de dossier</label><div class="pick tpick" id="nt">${UNIK.map(u => `<div class="tgrp u-${u}"><span class="tgl">${UICON[u]}${UNI[u].label}</span>${UNI[u].types.map(t => `<button type="button" data-v="${t}" class="${t === (UNI[U.tab] ? UNI[U.tab].types[0] : 'achat') ? 'on' : ''}">${TICON[t]}${TYPES[t]}</button>`).join('')}</div>`).join('')}</div></div>
     <div class="f"><label for="nm">Matériel</label><input id="nm" placeholder="Par exemple : PVS-14 MILSPEC · NNVT 1800"><div class="chips" id="ntpl">${TEMPLATES.map((t, k) => `<button type="button" data-tpl="${k}">${esc(t.mat.replace(' · ', ' '))}</button>`).join('')}</div><div class="hint">Un modèle remplit aussi le prix et les pièces à commander.</div></div>
     <div class="f"><label for="nd">Date promise</label><input type="date" id="nd" value="${D(14)}">${pick('ndq', [['7', 'Dans 1 semaine'], ['14', 'Dans 2 semaines'], ['30', 'Dans 1 mois'], ['0', 'Pas encore']], '14')}</div>
     <button class="btn pri big" data-a="create">Créer le dossier</button><p class="small" style="margin:0">Tout le reste (pièces, prix, numéros de série…) se complète directement dans le dossier, en touchant chaque ligne.</p>`);
@@ -16130,11 +16434,12 @@ function download(name, rows){
   function bind(){
 sroot.addEventListener('click', e => {
   const t = e.target;
-  const nb = t.closest('[data-tab]'); if(nb){ const v = nb.dataset.tab; if(v === 'more'){ openSheet('Plus', `<div class="menu"><button data-a="goto" data-v="fournisseurs">Fournisseurs <small>pièces et délais</small></button><button data-a="goto" data-v="chiffres">Chiffres <small>encaissé, dû, marges</small></button><button data-a="settings">Réglages <small>vous êtes ${esc(SET.me)}</small></button></div>`); return; }
+  const nb = t.closest('[data-tab]'); if(nb){ const v = nb.dataset.tab; if(v === 'more'){ openSheet('Plus', `<div class="menu"><button data-a="goto" data-v="paires">Paires <small>numéros de série, garanties</small></button><button data-a="goto" data-v="fournisseurs">Fournisseurs <small>pièces et délais</small></button><button data-a="goto" data-v="chiffres">Chiffres <small>encaissé, dû, marges</small></button><button data-a="settings">Réglages <small>vous êtes ${esc(SET.me)}</small></button></div>`); return; }
+    if(UNI[v]){ U.stage = 'all'; U.utype = 'all'; U.state = 'actifs'; }
     U.tab = v; U.q = ''; $('#q').value = ''; closeFull(); render(); scrollTo(0, 0); return; }
   // puces des formulaires
-  const pb = t.closest('.pick button'); if(pb){ pb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === pb));
-    const p = pb.parentElement.id;
+  const pb = t.closest('.pick button'); if(pb){ const pk = pb.closest('.pick'); pk.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === pb));
+    const p = pk.id;
     if(p === 'ndq') $('#nd').value = +pb.dataset.v ? D(+pb.dataset.v) : '';
     if(p === 'cr' || p === 'rr') $(p === 'cr' ? '#cd' : '#rd').value = +pb.dataset.v ? D(+pb.dataset.v) : '';
     if(p === 'co'){ const def = pb.dataset.v === 'Joint' ? '0' : '1'; sroot.querySelectorAll('#cr button').forEach(b => b.classList.toggle('on', b.dataset.v === def)); $('#cd').value = +def ? D(+def) : ''; }
@@ -16151,11 +16456,14 @@ sroot.addEventListener('click', e => {
     if(a.tagName === 'INPUT') return;
     switch(act){
       case 'close': closeSheet(); return;
-      case 'back': closeFull(); return;
+      case 'back': if(U.sub && $('#full').dataset.kind !== 'pair'){ U.sub = null; U.edit = null; render(); $('#full').scrollTop = 0; } else closeFull(); return;
+      case 'sub': closeSheet(); openSub(d, a.dataset.v); return;
+      case 'utype': U.utype = a.dataset.v; U.stage = 'all'; render(); return;
+      case 'ustage': U.stage = U.stage === a.dataset.v ? 'all' : a.dataset.v; render(); return;
       case 'open': openDossier(d.id); return;
       case 'opentab': closeSheet(); openDossier(d.id, a.dataset.tab); return;
       case 'edok': saveEdit(); return;
-      case 'jump': scrollToSec(a.dataset.v); return;
+      case 'jump': openSub(byId(U.sel), a.dataset.v); return;
       case 'editdate': e.stopPropagation(); openDossier(d.id); U.edit = 'd|' + d.id + '|promised'; render(); focusEd(); return;
       case 'payadd': { const v = num($('#pay-amt').value); if(!v){ $('#pay-amt').focus(); return; } addPay(d, v, $('#pay-how').value); toast(`${eur(v)} ajoutés : ${payTag(d).t}`); render(); return; }
       case 'lineadd': { const v = $('#line-new').value.trim(); if(!v){ $('#line-new').focus(); return; } d.lines.push(L(v, '', 0)); log(d, 'Pièce ajoutée : ' + v); render(); return; }
@@ -16166,7 +16474,7 @@ sroot.addEventListener('click', e => {
         render(); return; }
       case 'offert': { const p = pOf(a.dataset.p); p.offert = p.offert === 'disponible' ? 'utilisé' : 'disponible'; p._dirty = true; const cur = U.sel && byId(U.sel); if(cur) log(cur, 'Entretien offert : ' + p.offert); render(); return; }
       case 'warranty': d.warranty = !d.warranty; log(d, d.warranty ? 'Passé sous garantie' : 'Garantie retirée'); render(); return;
-      case 'goto': closeSheet(); U.tab = a.dataset.v; U.q = ''; $('#q').value = ''; closeFull(); render(); scrollTo(0, 0); return;
+      case 'goto': closeSheet(); if(UNI[a.dataset.v]){ U.stage = 'all'; U.utype = 'all'; U.state = 'actifs'; } U.tab = a.dataset.v; U.q = ''; $('#q').value = ''; closeFull(); render(); scrollTo(0, 0); return;
       case 'call': e.stopPropagation(); setTimeout(() => callForm(d), 900); return; // le lien tel: lance l'appel, puis on note le résultat
       case 'callnote': closeSheet(); callForm(d); return;
       case 'callsave': { const out = val('co'), note = $('#cn').value.trim(), nd = $('#cd').value || null; noteCall(d, out, note, nd); closeSheet(); toast(`Appel noté${nd ? ', relance le ' + fd(nd) : ''}`); render(); return; }
@@ -16226,7 +16534,7 @@ sroot.addEventListener('click', e => {
       case 'registre': download('registre-objets-occasion.csv', [['Date', 'Vendeur', 'Description', 'N° de série', 'Prix', 'Dossier'], ...DOSSIERS.filter(x => ['depot', 'reprise', 'upgrade'].includes(x.type)).map(x => { const p = pOf(x.pair) || {}; return [x.created, cOf(x.client).name, x.mat, [p.snL, p.snR].filter(Boolean).join(' / '), x.depot ? x.depot.sold || x.depot.wish : (x.upgrade ? x.upgrade.reprise : ''), x.ref]; })]); toast('Registre téléchargé (format à faire valider)'); return;
       case 'settings': openSheet('Réglages', `<div class="f"><label>Vous êtes</label><div class="small">${esc(SET.me)} (compte connecté)</div></div><div class="f"><label>Appeler un client sans nouvelles après</label>${pick('snd', [['5', '5 jours'], ['7', '7 jours'], ['10', '10 jours'], ['14', '14 jours']], SET.newsDays)}</div><div class="f"><label>Garantie des tubes</label>${pick('sty', [['1', '1 an'], ['2', '2 ans'], ['3', '3 ans']], SET.tubeYears, 'three')}</div><p class="small">Housing et optiques : garantis à vie. Entretien offert : la première année.</p>`); return;
       case 'ftype': U.type = a.dataset.v; render(); return;
-      case 'fstate': U.state = a.dataset.v; render(); return;
+      case 'fstate': U.state = a.dataset.v; U.stage = 'all'; render(); scrollTo(0, 0); return;
       case 'dview': U.dview = a.dataset.v; render(); return;
       case 'new': newForm(); return;
       case 'create': {
@@ -16235,7 +16543,7 @@ sroot.addEventListener('click', e => {
         if(!mat){ $('#nm').focus(); $('#nm').placeholder = 'Indiquez le matériel'; return; }
         a.disabled = true;
         createDossier({ clientId: cid || null, name, phone: $('#nph').value.trim(), type: val('nt'), mat, promised: $('#nd').value || null }).then(nd => {
-          closeSheet(); U.tab = 'dossiers'; U.state = 'actifs'; U.type = 'all'; U.q = ''; $('#q').value = ''; render(); openDossier(nd.id); toast(`Dossier ${nd.ref} créé. Touchez une ligne pour la compléter.`);
+          closeSheet(); U.tab = uniOf(nd.type); U.state = 'actifs'; U.utype = 'all'; U.stage = 'all'; U.q = ''; $('#q').value = ''; render(); openDossier(nd.id); toast(`Dossier ${nd.ref} créé. Touchez une ligne pour la compléter.`);
         }, err => { a.disabled = false; toast('Création impossible : ' + (err.message || err)); });
         return; }
     }
@@ -16260,7 +16568,7 @@ sroot.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.matches('[data-pair]')) openPair(e.target.dataset.pair);
   if(e.target.id === 'ed'){ if(e.key === 'Escape'){ e.preventDefault(); U.edit = null; render(); return; } if(e.key === 'Enter' && (e.target.tagName !== 'TEXTAREA' || e.ctrlKey || e.metaKey)){ e.preventDefault(); saveEdit(); return; } }
   if(e.key === 'Enter' && ['pay-amt', 'line-new', 'note-new'].includes(e.target.id)){ e.preventDefault(); const btn = e.target.parentElement.querySelector('button'); if(btn) btn.click(); return; }
-  if(e.key === 'Escape'){ if(U.form) closeSheet(); else closeFull(); }
+  if(e.key === 'Escape'){ if(U.form) closeSheet(); else if(U.sub){ U.sub = null; render(); } else closeFull(); }
 });
 // colonnes par étape (PC) : glisser une carte sur une autre étape
 let dragId = null;
@@ -16428,7 +16736,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
       <button class="btn new" data-a="new">+ Nouveau</button>
       <button class="btn ghost who" data-a="settings" id="who">Vous</button></div>
       <div class="top-in2"><nav class="tabs" aria-label="Onglets du suivi">
-        <button data-tab="todo">À faire</button><button data-tab="dossiers">Dossiers</button><button data-tab="paires">Paires</button>
+        <button data-tab="todo">À faire</button>${UNIK.map(u => `<button data-tab="${u}" class="ut u-${u}">${UICON[u]}<span>${UNI[u].label}</span></button>`).join('')}<button data-tab="paires" class="pc-only">Paires</button>
         <button data-tab="fournisseurs" class="pc-only">Fournisseurs</button><button data-tab="chiffres" class="pc-only">Chiffres</button><button data-tab="more" class="m-only">Plus</button></nav></div>
     </header>
     <div class="wrap"><div class="cols" id="cols"><div id="left"></div><aside class="pane" id="pane" aria-label="Dossier ouvert"></aside></div></div>
