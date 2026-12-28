@@ -6918,7 +6918,7 @@ function renderSidebar(){
   <div class="sidebar ${state.sidebarOpen?'open':''}">
     <div class="side-brand">
       <img src="${LOGO}" alt="logo">
-      <div><div class="name">OWLS<span>VISION</span></div><div class="sub">OPS &amp; LOCATION · v73</div></div>
+      <div><div class="name">OWLS<span>VISION</span></div><div class="sub">OPS &amp; LOCATION · v74</div></div>
     </div>
     ${isMaster ? `<button type="button" class="side-search" onclick="ovPaletteOpen()"><span>${tacticalIconSvg('reticle',{size:15})}Rechercher</span><kbd>Ctrl K</kbd></button>` : ''}
     <div class="nav ${isMaster?'nav-draggable':''}">${items}</div>
@@ -15910,6 +15910,18 @@ h2 .edw{font-family:var(--body);font-size:16px;font-weight:400}
 .col .card .eds{margin-left:0}
 .scroot:not(.pc) .card .l4b .btn{order:2}.scroot:not(.pc) .card .l4b .eds{order:3}
 .part .pt{flex-wrap:wrap}.part .pt>.val{flex:1 1 calc(100% - 110px)}.part .pt .eds{order:1;margin:0}.part .pt .tag{order:2}.part .pt>.edw{flex:1 1 100%}
+
+/* ===== lot 74 : documents ===== */
+.li.dl{display:flex;flex-wrap:wrap;gap:10px 14px}.li.dl>div:first-child{flex:1 1 210px}
+.dbtn{display:flex;gap:6px;flex-wrap:wrap}.li .s.org{color:var(--org)}.li .s.grn,.delwho .grn{color:var(--grn)}
+.scroot:not(.pc) .dbtn{flex:1 1 100%}.scroot:not(.pc) .dbtn .btn{flex:1}
+.dacts{display:grid;gap:8px}.sgn svg{width:19px;height:19px}
+[aria-disabled=true]{opacity:.5;pointer-events:none}
+label.link{cursor:pointer}
+.f label small{color:var(--dim);font-weight:400}
+.sigw{position:relative;background:#fff;border-radius:14px;height:210px;overflow:hidden}
+.sigw canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.sigw span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7b828f;pointer-events:none}
 `;
 
 /* ===== Données fictives (les 12 dossiers d'origine) — tout reste en mémoire ===== */
@@ -16014,7 +16026,7 @@ function missingInfo(d){
   if(['achat', 'upgrade', 'sav'].includes(d.type) && !d.price && !d.warranty) m.push({ t: 'prix', tab: 'paiements' });
   if(!p.snL) m.push({ t: 'numéro de série', tab: 'paire' });
   if(['achat', 'upgrade'].includes(d.type) && !d.lines.length) m.push({ t: 'pièces', tab: 'pieces' });
-  if(['entretien', 'sav', 'depot', 'reprise'].includes(d.type) && !d.docs.prise) m.push({ t: 'bon de prise en charge', tab: 'documents' });
+  if(['entretien', 'sav', 'depot', 'reprise'].includes(d.type) && !docDone(d, 'prise')) m.push({ t: 'bon de prise en charge', tab: 'documents' });
   return m;
 }
 
@@ -16427,7 +16439,7 @@ function viewNumbers(){
     if(k[0] === 'c'){ const c = cOf(k[1]); const f = k[2], was = c[f];
       if(!v && ['name', 'prenom', 'nom'].includes(f)) return no('Le nom ne peut pas être vide.');
       if(c.account && f !== 'ig') saveProfile(c, f, v); else { c[f] = v; saveClient(c); }
-      if(cur && cur.client === c.id) log(cur, 'Client : ' + ({ prenom: 'prénom', name: 'nom', phone: 'téléphone', email: 'e-mail', ig: 'Instagram' }[f]) + (was ? ' ' + was : '') + ' → ' + (v || '—')); return true; }
+      if(cur && cur.client === c.id) log(cur, 'Client : ' + ({ prenom: 'prénom', addr: 'adresse', adresse: 'adresse', cp: 'code postal', ville: 'ville', name: 'nom', phone: 'téléphone', email: 'e-mail', ig: 'Instagram' }[f]) + (was ? ' ' + was : '') + ' → ' + (v || '—')); return true; }
     if(k[0] === 'y'){ const d = byId(k[1]), y = d.payments.find(x => x.id === k[2]); if(!v) return no('Pour l\'enlever, touchez « Supprimer ».'); if(k[3] === 'amt' && !num(v)) return no('Montant non valable.'); editPay(d, y, { [k[3]]: k[3] === 'amt' ? num(v) : v }); return true; }
     if(k[0] === 'h'){ const d = byId(k[1]), h = d.hist.find(x => x.id === k[2]), pre = (h.t.match(EXCH) || ['Note : '])[0]; voidExch(d, h); if(v){ log(d, (/ : $/.test(pre) ? pre : pre + ' : ') + v); d.hist[d.hist.length - 1].at = h.at; } return true; }
     if(k[0] === 'doc'){ const d = byId(k[1]); if(v) d.docs[k[2]] = v; else delete d.docs[k[2]]; log(d, `Document « ${(docsOf(d).find(x => x[0] === k[2]) || [0, k[2]])[1]} » : ${v ? fd(v) : 'pas fait'}`); return true; }
@@ -16467,7 +16479,7 @@ function viewNumbers(){
   }
   function focusEd(){ setTimeout(() => { const el = $('#ed'); if(el){ el.focus(); if(el.select && el.type !== 'date') try { el.select(); } catch(x){} } }, 30); }
   async function saveClient(c){
-    const { error } = await sb.from('sc_clients').update({ name: c.name || null, phone: c.phone || null, email: c.email || null, instagram: c.ig || null }).eq('id', c.id);
+    const { error } = await sb.from('sc_clients').update({ name: c.name || null, phone: c.phone || null, email: c.email || null, instagram: c.ig || null, address: c.addr || null }).eq('id', c.id);
     if(error) toast('Client non enregistré : ' + error.message);
   }
 
@@ -16485,11 +16497,9 @@ function viewNumbers(){
     hist: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     sav: TICON.sav, check: ico('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'), vente: TICON.depot, upgrade: TICON.upgrade, offre: TICON.reprise,
   };
-  function docsOf(d){
-    const u = uniOf(d.type);
-    if(u === 'ventes') return (d.type === 'upgrade' ? [['prise', 'Bon de prise en charge'], ['devis', 'Devis']] : []).concat([['contrat', 'Contrat de vente'], ['facture', 'Facture'], ['restitution', 'Bon de livraison']]);
-    if(u === 'atelier') return [['prise', 'Bon de prise en charge']].concat(d.type === 'sav' ? [['devis', 'Devis']] : []).concat([['restitution', 'Bon de restitution'], ['facture', 'Facture']]);
-    return [['prise', 'Bon de prise en charge'], ['contrat', d.type === 'depot' ? 'Contrat de dépôt-vente' : 'Contrat de rachat'], ['facture', d.type === 'depot' ? 'Facture de vente' : 'Reçu de paiement']];
+  function docsOf(d){ // les seuls documents utiles à ce type de dossier
+    const u = uniOf(d.type), ks = u === 'ventes' ? (d.type === 'upgrade' ? ['prise', 'devis'] : []).concat(['contrat', 'facture', 'restitution']) : u === 'atelier' ? ['prise'].concat(d.type === 'sav' ? ['devis'] : [], ['restitution', 'facture']) : d.type === 'depot' ? ['prise', 'contrat', 'releve'] : ['prise', 'contrat', 'recu'];
+    return ks.map(k => [k, docTitle(k, d.type)]);
   }
   const noteCount = d => exchanges(d).length;
   function tilesOf(d){
@@ -16503,7 +16513,7 @@ function viewNumbers(){
     if(u !== 'occasion') x.push(['parts', d.lines.length ? `${recvCount(d)} reçue${recvCount(d) > 1 ? 's' : ''} sur ${d.lines.length}` : (u === 'ventes' ? 'À lister' : 'Aucune'), d.lines.length ? (lateLines(d).length ? 'red' : partsTag(d).c) : (u === 'ventes' ? 'org' : '')]);
     x.push(['pair', p.snL ? 'N° ' + p.snL : 'N° de série à saisir', p.snL ? '' : 'org']);
     x.push(['client', cl.phone || cl.email || 'Aucun contact', cl.phone || cl.email ? '' : 'org']);
-    const nn = noteCount(d), dl = docsOf(d), dn = dl.filter(([k]) => d.docs[k]).length;
+    const nn = noteCount(d), dl = docsOf(d), dn = dl.filter(([k]) => docDone(d, k)).length;
     x.push(['notes', nn ? nn + ' échange' + (nn > 1 ? 's' : '') : 'Aucun', '']);
     x.push(['docs', `${dn} sur ${dl.length} faits`, dn === dl.length ? 'grn' : '']);
     x.push(['info', 'Dates, colis, bloquer', '']);
@@ -16520,7 +16530,6 @@ function viewNumbers(){
       return `<div class="pm"><div><div class="t">${esc(l.label)}</div><div class="s">${l.stock ? 'Pris dans le stock' : esc(l.supplier || 'Fournisseur à choisir')}</div></div><span class="tag ${st.c}">${esc(st.t)}</span>${st.a ? `<button class="btn" data-a="lstate" data-id="${d.id}" data-l="${l.id}">${st.a}</button>` : ''}</div>`; }).join('') || '<div class="small">Aucune pièce listée.</div>'}</div>
       <div class="minilinks"><button class="link" data-a="sub" data-v="parts" data-id="${d.id}">Ajouter ou modifier une pièce</button></div>`;
   }
-  function docToggle(d, k, label){ return `<div class="li"><div><div class="t">${label}</div><div class="s">${d.docs[k] ? 'Fait le ' + ef('doc|' + d.id + '|' + k, fd(d.docs[k]), { f: 'doc' }) : 'Pas encore fait'}</div></div><button class="btn ${d.docs[k] ? '' : 'pri'}" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : 'Marquer fait'}</button></div>`; }
   const checks = d => d.checklist ? `<div class="checks">${Object.entries(d.checklist).map(([k, v]) => `<label class="check"><input type="checkbox" data-a="chk" data-id="${d.id}" data-k="${esc(k)}" ${v ? 'checked' : ''}>${esc(k)}</label>`).join('')}</div>` : '';
   const F = h => `<div class="fields">${h}</div>`;
   const msgBtn = d => `<button class="btn" data-a="msg" data-id="${d.id}">Préparer le message</button>`;
@@ -16562,7 +16571,7 @@ function viewNumbers(){
         + (x.since && days(TODAY, x.since) >= 30 ? `<div class="warnbox">En vente depuis ${days(TODAY, x.since)} jours : proposer au vendeur une baisse vers ${eur(Math.max(x.floor, x.wish * .93))}.</div>` : '')];
       if(s === 'Réservé') return ['Réservée : finaliser la vente', F(fr('Prix de vente', k + 'sold', eur(x.sold), { emptyText: 'À saisir' }) + frRo('Net vendeur', eur(netSeller(d))))];
       if(s === 'Vendu') return ['Payer le vendeur', `<div class="bignum">À verser au vendeur <b>${eur(netSeller(d))}</b></div><div class="small">Vendue ${eur(x.sold)}, commission ${x.comm} %.</div>`];
-      if(s === 'Vendeur payé') return ['Clore le dossier', '<div class="okline">Le vendeur est payé.</div>' + docToggle(d, 'facture', 'Facture de vente')];
+      if(s === 'Vendeur payé') return ['Clore le dossier', '<div class="okline">Le vendeur est payé.</div>' + docToggle(d, 'releve', 'Relevé de vente')];
     }
     if(t === 'reprise'){
       if(s === 'Reçu') return ['Prendre en charge la paire', F(snFields) + docToggle(d, 'prise', 'Bon de prise en charge')];
@@ -16618,12 +16627,12 @@ function viewNumbers(){
     if(k === 'parts') return `${d.lines.map(l => partRow(d, l)).join('') || '<div class="small">Aucune pièce.</div>'}
       <div class="addrow"><input id="line-new" placeholder="Ajouter une pièce, par exemple : tube droit NNVT 1800" aria-label="Nouvelle pièce"><button class="btn" data-a="lineadd" data-id="${id}">Ajouter</button></div>`;
     if(k === 'pair') return pairFields(p);
-    if(k === 'client') return `${F((cl.account ? fr('Prénom', 'c|' + cl.id + '|prenom', esc(cl.prenom)) + fr('Nom', 'c|' + cl.id + '|nom', esc(cl.nom)) : fr('Nom', 'c|' + cl.id + '|name', esc(cl.name))) + fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone)) + fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account }) + fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { emptyText: 'Aucun' }))}
-      ${cl.account ? '<div class="small">Relié à son compte : le prénom, le nom et le téléphone changent aussi dans Clients › Comptes. L\'e-mail est son identifiant de connexion, il reste fixe.</div>' : ''}
+    if(k === 'client') return `${F((cl.account ? fr('Prénom', 'c|' + cl.id + '|prenom', esc(cl.prenom)) + fr('Nom', 'c|' + cl.id + '|nom', esc(cl.nom)) : fr('Nom', 'c|' + cl.id + '|name', esc(cl.name))) + fr('Téléphone', 'c|' + cl.id + '|phone', esc(cl.phone)) + fr('E-mail', 'c|' + cl.id + '|email', esc(cl.email), { ro: cl.account }) + (cl.account ? fr('Adresse', 'c|' + cl.id + '|adresse', esc(cl.adresse)) + fr('Code postal', 'c|' + cl.id + '|cp', esc(cl.cp)) + fr('Ville', 'c|' + cl.id + '|ville', esc(cl.ville)) : fr('Adresse', 'c|' + cl.id + '|addr', esc(cl.addr))) + fr('Instagram', 'c|' + cl.id + '|ig', esc(cl.ig), { emptyText: 'Aucun' }))}
+      ${cl.account ? '<div class="small">Relié à son compte : le nom, le téléphone et l\'adresse changent aussi dans Clients › Comptes. L\'e-mail est son identifiant de connexion, il reste fixe.</div>' : ''}
       <div class="minilinks"><button class="link" data-a="who" data-v="client" data-k="${id}">Changer de client</button>${cl.account ? `<button class="link" data-a="unlink" data-id="${id}">Détacher du compte</button>` : `<button class="link" data-a="link" data-id="${id}">Rattacher à un compte de l'appli</button>`}<button class="link" data-a="client" data-id="${id}">Tous ses dossiers</button></div>`;
     if(k === 'notes') return `<div class="addrow"><input id="note-new" placeholder="Ajouter une note, puis Entrée" aria-label="Nouvelle note"><button class="btn" data-a="noteadd" data-id="${id}">Ajouter</button></div>
       ${exchanges(d).reverse().map(h => { const pre = (h.t.match(EXCH) || [''])[0].replace(/ : $/, '') || 'Note'; return `<div class="li nx"><div><div class="s">${esc(pre)} · ${esc(h.by)} · ${fd(h.at)}</div>${ef('h|' + id + '|' + h.id + '|text', esc(h.t.replace(EXCH, '')), { emptyText: 'Ajouter un détail' })}</div>${eds('exch', id, h.id)}</div>`; }).join('') || '<div class="small">Aucun échange noté.</div>'}`;
-    if(k === 'docs') return docsOf(d).map(([kk, l]) => docToggle(d, kk, l)).join('') + '<div class="small">Les PDF signés arrivent dans un prochain lot.</div>';
+    if(k === 'docs') return docsHtml(d);
     if(k === 'hist') return `<div class="small">Le journal garde une trace de chaque changement, avec son auteur. C'est la seule partie qui ne se modifie pas.</div>` + d.hist.slice().reverse().map(h => `<div class="li"><div><div class="t">${esc(histText(h.t))}</div><div class="s">${esc(h.by)}</div></div><div class="r s">${fd(h.at)}</div></div>`).join('');
     if(k === 'info') return `${F(fr('Type', 'd|' + id + '|type', esc(TYPES[d.type]))
         + (uniOf(d.type) === 'occasion' ? '' : fr('Date promise', 'd|' + id + '|promised', d.promised ? fdl(d.promised) + (d.promHist.length ? ` <small class="hintv">reportée ${d.promHist.length} fois</small>` : '') : '', { emptyText: 'À fixer' }))
@@ -16739,7 +16748,7 @@ function download(name, rows){
 
   function editFields(kind, id, sub){
     if(kind === 'dossier'){ const d = byId(id), c = cOf(d.client), cc = 'c|' + c.id + '|', dd = 'd|' + id + '|';
-      return ['Modifier le dossier', [...(c.account ? [[cc + 'prenom', 'Prénom'], [cc + 'nom', 'Nom']] : [[cc + 'name', 'Nom du client']]), [cc + 'phone', 'Téléphone'], ...(c.account ? [] : [[cc + 'email', 'E-mail']]),
+      return ['Modifier le dossier', [...(c.account ? [[cc + 'prenom', 'Prénom'], [cc + 'nom', 'Nom']] : [[cc + 'name', 'Nom du client']]), [cc + 'phone', 'Téléphone'], ...(c.account ? [] : [[cc + 'email', 'E-mail'], [cc + 'addr', 'Adresse']]),
         [dd + 'mat', 'Matériel'], [dd + 'type', 'Type de dossier'],
         ...(d.type === 'depot' ? [['dep|' + id + '|wish', 'Prix souhaité'], ['dep|' + id + '|floor', 'Prix plancher'], ['dep|' + id + '|comm', 'Commission (%)'], ['dep|' + id + '|end', 'Fin du dépôt']] : [[dd + 'price', d.type === 'reprise' ? "Montant de l'offre" : 'Prix total']]),
         ...(uniOf(d.type) === 'occasion' ? [] : [[dd + 'promised', 'Date promise']]), ...(d.type === 'sav' ? [[dd + 'issue', 'Panne décrite']] : []), [dd + 'assignee', 'Suivi par'], [dd + 'ref', 'Numéro de dossier']]]; }
@@ -16828,6 +16837,330 @@ function download(name, rows){
     PAIRS.push(p); d.pair = p.id; log(d, 'Paire ajoutée'); render();
   }
 
+  /* ===== Lot 74 : mise en page des documents (pdfmake). Entrée : le contenu figé s ; g = signature éventuelle ===== */
+  const docAmount = s => s.kind === 'recu' || (s.kind === 'contrat' && s.type === 'reprise') ? m2(s.net) : s.kind === 'contrat' && s.type === 'depot' ? m2(s.dep.wish) : ['prise', 'restitution', 'releve'].includes(s.kind) ? '' : m2(s.net);
+  // La police du PDF n'a ni flèches ni émojis : on les remplace pour ne jamais imprimer de carré vide
+  const pdfText = v => typeof v === 'string' ? v.replace(/\s*[→➜➔]\s*/g, ' > ').replace(/[\u202f\u2009]/g, '\u00a0').replace(/[‐‑]/g, '-').replace(/[\u2190-\u2bff\ufe0f\u{1f000}-\u{1faff}]/gu, '') : Array.isArray(v) ? v.map(pdfText) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'img' ? x : pdfText(x)])) : v;
+  function docPdf(s, g){
+    s = pdfText(s); g = g && pdfText(g);
+    const O = CONTRACT_OWNER, C = { ventes: '#2f5fd0', atelier: '#7b3fd0', occasion: '#0e8578' }[uniOf(s.type)], K = '#5b6270', x = s.x || {}, soc = 'OWLS VISION', out = [];
+    const cl = t => t == null || t === '' ? '-' : String(t).replace(/[\u202f\u2009]/g, '\u00a0');
+    const H = t => ({ text: t, bold: true, fontSize: 11.5, color: C, margin: [0, 10, 0, 4] }), P = (t, o) => ({ text: t, margin: [0, 0, 0, 6], ...o });
+    let nArt = 0; const A = t => H(`${++nArt}. ${t}`);
+    const line = { hLineWidth: () => .6, vLineWidth: () => 0, hLineColor: () => '#d9dde4', paddingTop: () => 3.6, paddingBottom: () => 3.6, paddingLeft: i => i ? 8 : 2, paddingRight: () => 2 };
+    const T = rows => ({ table: { widths: [165, '*'], body: rows.filter(r => r[1] !== '' && r[1] != null).map(([a, b]) => [{ text: a, color: K }, { text: cl(b), bold: true }]) }, layout: line, margin: [0, 0, 0, 8] });
+    const mat = extra => T([['Matériel', s.mat], ['Housing', s.pair.housing && s.pair.housing !== s.mat ? s.pair.housing : ''], ['Tubes', s.pair.tubes], ['FOM', s.pair.fom], ['Phosphore', s.pair.phos], ['N° de série', [s.pair.snL, s.pair.snR].filter(Boolean).join(' / ') || 'non relevé'], ...(extra || [])]);
+    const isSeller = uniOf(s.type) === 'occasion', role = isSeller ? 'Vendeur' : 'Client', ht = n => cents(n / 1.2);
+    // En-tête
+    out.push({ columns: [{ width: 52, image: 'logo', fit: [46, 46] }, { width: '*', stack: [{ text: soc, bold: true, fontSize: 13 }, { text: `${O.adresseSiege}\n${O.telephone} · ${INVOICE_OWNER.email}`, color: K, fontSize: 8.6 }], margin: [4, 4, 0, 0] },
+      { width: 'auto', stack: [{ text: s.title, bold: true, fontSize: 19, color: C, alignment: 'right' }, { text: `${s.number ? 'N° ' + s.number + '\n' : ''}Dossier ${s.ref}\n${s.kind === 'devis' ? 'Émis le' : 'Établi le'} ${pd(s.date)}`, alignment: 'right', color: K, fontSize: 9 }] }] });
+    out.push({ canvas: [{ type: 'line', x1: 0, y1: 0, x2: 499, y2: 0, lineWidth: 2, lineColor: C }], margin: [0, 10, 0, 12] });
+    out.push({ columns: [{ width: '*', stack: [{ text: isSeller && s.kind === 'contrat' && s.type === 'reprise' ? 'Acheteur' : 'Entreprise', color: K, fontSize: 8.6 }, { text: 'OwlsVision, SASU', bold: true }, { text: `Capital de ${O.capitalSocial} €, RCS ${O.villeRCS}\nSIREN ${O.siren}\nTVA ${O.numeroTVA}` }] },
+      { width: '*', stack: [{ text: role, color: K, fontSize: 8.6 }, { text: cl(s.client.name), bold: true }, { text: [s.client.addr, s.client.phone, s.client.email].filter(Boolean).join('\n') }] }], columnGap: 24, margin: [0, 0, 0, 8] });
+
+    // Prix : même présentation pour le devis et le contrat
+    
+    const price = label => { const h = ht(s.gross), v = cents(s.gross - h), hd = (t, a) => ({ text: t, color: K, fontSize: 8.8, alignment: a || 'right' }), ce = (t, a) => ({ text: t, alignment: a || 'right' });
+      return [{ table: { headerRows: 1, widths: ['*', 26, 74, 40, 62, 76], body: [[hd('Désignation', 'left'), hd('Qté'), hd('Prix unit. HT'), hd('TVA'), hd('Montant TVA'), hd('Total TTC')], [label, ce('1'), ce(m2(h)), ce('20 %'), ce(m2(v)), { ...ce(m2(s.gross)), bold: true }]] }, layout: line, margin: [0, 4, 0, 10] },
+        { columns: [{ width: '*', text: '' }, { width: 235, table: { widths: ['*', 'auto'], body: [['Total HT', ce(m2(h))], ['TVA 20 %', ce(m2(v))], [{ text: 'Total TTC', bold: true, fontSize: 12 }, { ...ce(m2(s.gross)), bold: true, fontSize: 12 }], ...(s.reprise ? [[`Reprise : ${cl(s.removed)}`, ce(m2(-s.reprise))], [{ text: 'À payer', bold: true }, { ...ce(m2(s.net)), bold: true }]] : [])] }, layout: line }], margin: [0, 0, 0, 10] }]; };
+    const paidSum = cents(s.pays.reduce((a, y) => a + y.amt, 0)), left = cents(Math.max(0, s.net - paidSum));
+    const pays = () => s.pays.length ? [{ table: { widths: ['*', 'auto'], body: s.pays.map(y => [`Reçu le ${pd(y.at)}, ${String(y.how).toLowerCase()}`, { text: m2(y.amt), alignment: 'right' }]) }, layout: line, margin: [0, 0, 0, 6] }] : [];
+    const label = main => ({ stack: [{ text: cl(main), bold: true }, ...([s.pair.snL, s.pair.snR].filter(Boolean).length && s.kind !== 'devis' ? [{ text: 'N° de série ' + [s.pair.snL, s.pair.snR].filter(Boolean).join(' / '), color: K, fontSize: 8.8 }] : [])] });
+    const wording = s.type === 'upgrade' ? `${cl(s.added || 'Upgrade')}, monté sur ${s.mat}${x.det ? '\n' + x.det : ''}` : x.det || s.mat;
+    const warr = `OwlsVision garantit les tubes ${s.years} an${s.years > 1 ? 's' : ''}, et le housing et les optiques à vie, à compter de la livraison.`;
+
+    if(s.kind === 'prise'){
+      out.push(P(`OwlsVision reconnaît avoir reçu le matériel ci-dessous ${isSeller ? 'pour expertise' : s.type === 'sav' ? 'pour diagnostic et réparation' : s.type === 'upgrade' ? 'pour modification' : 'pour entretien'}. Il reste la propriété du ${role.toLowerCase()}.`), H('Matériel reçu'), mat([['Accessoires', x.acc || 'aucun'], ['Aspect', x.etat], ['Fonctionnement', x.fct], ['Remarques', x.rem || 'aucune']]));
+      if(s.issue) out.push(H('Panne décrite par le client'), P(s.issue));
+      out.push(H('Suite'), P(isSeller ? 'OwlsVision expertise le matériel, puis propose un prix. Sans accord, le matériel est rendu au vendeur.' : `${s.promised ? 'Retour prévu le ' + pd(s.promised) + '. ' : ''}Aucuns travaux payants ne sont faits sans l'accord du client sur un devis.`));
+    }
+    if(s.kind === 'devis'){
+      out.push(H('Prestation'), ...price(label(wording)), T([['Matériel concerné', s.mat], ['Délai', x.delai], ['Valable jusqu\'au', pd(x.valid)], ['Devis', 'gratuit']]), P('Paiement par virement ou PayPal, avant l\'envoi ou à la remise. Le devis signé « bon pour accord » engage les deux parties sur ce prix. Tout supplément fait l\'objet d\'un nouvel accord.'));
+    }
+    if(s.kind === 'restitution'){
+      const at = uniOf(s.type) === 'atelier';
+      out.push(P(`Le client reconnaît avoir reçu le matériel ci-dessous${x.mode === 'Colis' ? ', expédié par colis' : ', remis en main propre'}.`), H('Matériel remis'), mat([['Accessoires', x.acc || 'aucun'], ['N° de suivi', x.mode === 'Colis' ? s.track || 'non communiqué' : ''], ['Remarques', x.rem || 'aucune']]));
+      if(at) out.push(H('Travaux réalisés'), P(x.trav || 'Contrôle, sans intervention.')); else out.push(H('Garantie'), P(`${warr} Elle commence le jour de la livraison et s'ajoute aux garanties légales.`));
+      out.push(P('La signature confirme la réception. Elle ne prive le client d\'aucun de ses droits, notamment en cas de défaut découvert plus tard.', { fontSize: 9, color: K }));
+    }
+    if(s.kind === 'contrat' && uniOf(s.type) === 'ventes'){
+      const dist = /distance/i.test(x.lieu), hors = /^Hors/.test(x.lieu), occ = x.etat === 'Occasion';
+      out.push(P(`Entre OwlsVision, représentée par M. Luka Zampieri, Président, ci-après « le vendeur », et ${s.client.name}, ci-après « le client », qui achète pour un usage personnel. Vente conclue ${dist ? 'à distance' : hors ? 'hors établissement' : 'dans les locaux d\'OwlsVision'}.`),
+        A('Matériel vendu'), mat([['État', x.etat], ['Pièce ajoutée', s.type === 'upgrade' ? s.added : ''], ['Pièce reprise', s.type === 'upgrade' && s.reprise ? `${s.removed} (${m2(s.reprise)})` : ''], ['Accessoires compris', x.acc || 'aucun']]),
+        A('Prix et paiement'), ...price(label(s.type === 'upgrade' ? wording : s.mat)), ...pays(), P(`${left > 0 ? `Reste à payer : ${m2(left)}, au plus tard avant l'expédition ou à la remise.` : 'Le prix est entièrement réglé.'}`, { bold: true }),
+        ...(s.type === 'upgrade' && s.reprise ? [P('Le client déclare être le seul propriétaire de la pièce reprise, en avoir acquis la propriété légalement, et la céder à OwlsVision.')] : []),
+        A('Livraison'), P(`Livraison au plus tard le ${pd(s.promised)}. En cas de retard, le client peut suspendre le paiement du solde ou mettre le vendeur en demeure de livrer dans un délai raisonnable, puis annuler la vente et être remboursé s'il n'est toujours pas livré (articles L. 216-6 et suivants du Code de la consommation). Le risque de perte ou de casse passe au client quand il prend physiquement possession du matériel.`),
+        A('Propriété'), P('Le matériel reste la propriété d\'OwlsVision jusqu\'au paiement complet du prix.'),
+        A('Réglementation de la vision nocturne'), P('Le client est informé que le montage d\'un dispositif de vision nocturne sur casque ou sur tout support permettant un usage mains libres est assimilé, en droit français, à la détention d\'un matériel de catégorie A2 (article R. 311-2 du Code de la sécurité intérieure et arrêté du 4 janvier 2019), soumise à autorisation préalable. Il s\'interdit ce montage sans l\'autorisation correspondante et reste seul responsable de l\'usage qu\'il fait du matériel, en France comme à l\'étranger.'),
+        A('Garantie OwlsVision'), P(`${warr} Elle est gratuite et couvre la réparation ou le remplacement de l'élément défectueux, pièces et main-d'œuvre, en France. Pour la faire jouer, le client écrit à ${INVOICE_OWNER.email} avec son numéro de dossier. Elle ne couvre pas : ${cl(x.excl || 'aucune exclusion')}. Un entretien est offert la première année. Cette garantie s'ajoute aux garanties légales ci-dessous, qui s'appliquent dans tous les cas.`),
+        A('Droit de rétractation'), P(dist || hors ? `Le client peut se rétracter sans motif pendant 14 jours à compter de la réception du matériel (articles L. 221-18 et suivants du Code de la consommation), avec le formulaire joint ou par toute déclaration claire envoyée à ${INVOICE_OWNER.email}. Il renvoie le matériel dans les 14 jours suivants, à ses frais. OwlsVision rembourse toutes les sommes versées, frais de livraison standard compris, au plus tard 14 jours après avoir été informée de la rétractation ; elle peut attendre le retour du matériel ou la preuve de son envoi. Le client ne répond que de la dépréciation due à des manipulations autres que celles nécessaires pour vérifier le bon fonctionnement du matériel.${hors ? ' Aucun paiement n\'est demandé avant 7 jours à compter de la signature (article L. 221-10).' : ''}` : 'La vente est conclue dans les locaux du vendeur : le client ne dispose pas du droit de rétractation prévu pour les ventes à distance ou hors établissement.'),
+        A('Données et litiges'), P(`Les données du client servent à la vente, à la garantie et aux obligations comptables. Il peut y accéder, les corriger ou demander leur effacement à ${O.emailRGPD}, et saisir la CNIL. En cas de litige, il écrit d'abord à OwlsVision, puis peut saisir gratuitement le médiateur de la consommation : ${O.mediateurNom}. Le droit français s'applique.`),
+        { unbreakable: false, table: { widths: ['*'], body: [[{ stack: [{ text: 'Garanties légales', bold: true, fontSize: 10.5, margin: [0, 0, 0, 4] }, ...LEGAL(occ).map(t => ({ text: t, fontSize: 8.4, margin: [0, 0, 0, 3] }))], margin: [6, 6, 6, 4] }]] }, layout: { hLineWidth: () => 1, vLineWidth: () => 1, hLineColor: () => '#111', vLineColor: () => '#111' }, margin: [0, 10, 0, 6] });
+    }
+    if(s.kind === 'contrat' && s.type === 'depot'){
+      const D1 = s.dep, net = p => cents(p * (1 - D1.comm / 100));
+      out.push(P(`Entre ${s.client.name}, ci-après « le vendeur », et OwlsVision, représentée par M. Luka Zampieri, Président. Le vendeur confie le matériel à OwlsVision, avec mandat de le vendre.`),
+        A('Matériel confié'), mat([['État', x.etat], ['Accessoires', x.acc || 'aucun']]),
+        A('Déclarations du vendeur'), P(`Pièce d'identité : ${x.piece}. Le vendeur certifie être majeur, seul propriétaire du matériel, l'avoir acquis légalement, et qu'il n'est ni volé, ni gagé, ni modifié sans que cela ait été signalé.`),
+        A('Prix et commission'), T([['Prix de vente souhaité', m2(D1.wish)], ['Prix plancher', m2(D1.floor)], ['Commission OwlsVision', `${D1.comm} % du prix de vente, TVA comprise`], ['Net vendeur au prix souhaité', m2(net(D1.wish))], ['Net vendeur au prix plancher', m2(net(D1.floor))]]), P('OwlsVision ne vend jamais sous le prix plancher sans l\'accord écrit du vendeur.'),
+        A('Durée et invendus'), P(`Le dépôt prend fin le ${pd(D1.end)}. Le vendeur peut reprendre son matériel avant cette date, tant qu'il n'est ni vendu ni réservé. À la fin du dépôt, le matériel invendu lui est rendu sous ${x.retour}, sans frais de dépôt.`),
+        A('Paiement du vendeur'), P(`Une fois la vente payée par l'acheteur, OwlsVision verse le net vendeur sous ${x.delai}, avec un relevé de vente. Si l'acheteur se rétracte, la vente est annulée et le matériel est remis en dépôt.`),
+        A('Garde du matériel'), P('Le matériel reste la propriété du vendeur jusqu\'à la vente. OwlsVision en prend soin comme d\'un bien confié et répond de sa perte, de son vol ou de sa casse pendant le dépôt, à hauteur du net vendeur au prix plancher.'),
+        A('Registre et données'), P(`Le matériel et l'identité du vendeur sont inscrits au registre des objets mobiliers (article 321-7 du Code pénal). Les données servent à la vente et aux obligations légales. Contact : ${O.emailRGPD}. Le vendeur particulier peut saisir gratuitement le médiateur de la consommation : ${O.mediateurNom}. Le droit français s'applique.`));
+    }
+    if(s.kind === 'contrat' && s.type === 'reprise') out.push(P(`Entre ${s.client.name}, ci-après « le vendeur », et OwlsVision, représentée par M. Luka Zampieri, Président, ci-après « l'acheteur ».`), A('Matériel vendu'), mat([['État', x.etat], ['Accessoires compris', x.acc || 'aucun']]),
+      A('Prix'), T([['Prix de rachat', m2(s.net)], ['Payé par', x.how]]), P('La propriété passe à OwlsVision au paiement complet du prix.'),
+      A('Déclarations du vendeur'), P(`Pièce d'identité : ${x.piece}. Le vendeur certifie être majeur, vendre à titre particulier, être seul propriétaire du matériel, l'avoir acquis légalement, et qu'il n'est ni volé, ni gagé. Il a signalé les défauts dont il a connaissance.`),
+      A('Registre et données'), P(`Le matériel et l'identité du vendeur sont inscrits au registre des objets mobiliers (article 321-7 du Code pénal). Contact pour les données : ${O.emailRGPD}. Le droit français s'applique.`));
+    if(s.kind === 'releve'){ const com = cents(s.dep.sold * s.dep.comm / 100), n = cents(s.dep.sold - com);
+      out.push(P('OwlsVision rend compte au vendeur de la vente du matériel confié en dépôt.'), H('Matériel vendu'), mat(), H('Décompte'), T([['Vendu le', pd(x.dvente)], ['Prix de vente', m2(s.dep.sold)], [`Commission OwlsVision (${s.dep.comm} %)`, `${m2(-com)} (dont TVA 20 % : ${m2(com - ht(com))})`], ['Versé au vendeur', m2(n)], ['Payé par', x.how]]), P('Ce relevé n\'est pas une facture.', { fontSize: 8.8, color: K })); }
+    if(s.kind === 'recu') out.push(P(`Le vendeur reconnaît avoir reçu d'OwlsVision la somme de ${m2(s.net)}, en paiement complet du matériel ci-dessous.`), H('Matériel cédé'), mat(), H('Paiement'), T([['Montant', m2(s.net)], ['Payé par', x.how], ['Le', pd(x.dvente)]]));
+
+    // Signatures
+    if(DOCT[s.kind].sign) out.push({ unbreakable: true, stack: [{ columns: [
+      { width: '*', stack: [{ text: 'Pour OwlsVision', bold: true }, { text: s.kind === 'contrat' ? 'M. Luka Zampieri, Président' : s.by, color: K }] },
+      { width: 235, table: { widths: ['*'], heights: [96], body: [[{ stack: [{ text: `${role}${s.kind === 'devis' ? ' : bon pour accord' : s.kind === 'contrat' ? ' : lu et approuvé' : ''}`, bold: true }, ...(g ? [{ image: g.img, fit: [205, 58], margin: [0, 4, 0, 2] }, { text: g.name, fontSize: 9 }] : [{ text: s.client.name, color: K, fontSize: 9 }])], margin: [6, 4, 6, 4] }]] }, layout: { hLineWidth: () => .8, vLineWidth: () => .8, hLineColor: () => '#9aa1ad', vLineColor: () => '#9aa1ad' } }], columnGap: 20 },
+      ...(g ? [{ text: `Signé électroniquement par ${g.name} le ${g.at}, sur l'écran d'OwlsVision, en présence de ${g.by}.${g.sha ? ` Empreinte SHA-256 du document présenté : ${g.sha}` : ''}`, fontSize: 7.2, color: K, margin: [0, 6, 0, 0] }] : [])], margin: [0, 12, 0, 0] });
+    if(s.kind === 'contrat' && uniOf(s.type) === 'ventes' && !/^Au local/.test(x.lieu)) out.push({ pageBreak: 'before', stack: [{ text: 'Formulaire de rétractation', bold: true, fontSize: 14, color: C, margin: [0, 0, 0, 8] }, P('Complétez et renvoyez ce formulaire uniquement si vous souhaitez vous rétracter du contrat.', { italics: true }),
+      P(`À l'attention d'OwlsVision, ${O.adresseSiege}, ${INVOICE_OWNER.email} :`), P('Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous :'), P(`${s.mat}, dossier ${s.ref}`, { bold: true }), ...['Commandé le / reçu le :', 'Nom du client :', 'Adresse du client :', 'Date :', 'Signature (seulement si le formulaire est envoyé sur papier) :'].map(t => P(t, { margin: [0, 10, 0, 10] }))] });
+    return { pageSize: 'A4', pageMargins: [48, 42, 48, 52], defaultStyle: { fontSize: 9.8, lineHeight: 1.22, color: '#171a21' }, info: { title: `${s.title}${s.number ? ' ' + s.number : ''} - ${s.client.name}`, author: 'OwlsVision' }, images: { logo: LOGO }, content: out,
+      footer: (n, tot) => ({ columns: [{ width: '*', text: `OwlsVision, SASU au capital de ${O.capitalSocial} €, ${O.adresseSiege}, SIREN ${O.siren}, TVA ${O.numeroTVA}` }, { width: 'auto', text: `${n} / ${tot}` }], fontSize: 7.4, color: K, margin: [48, 18, 48, 0] }) };
+  }
+  // Encadré réglementaire (annexe de l'article D. 211-2 du Code de la consommation)
+  const LEGAL = occ => [
+    `Le consommateur dispose d'un délai de deux ans à compter de la délivrance du bien pour obtenir la mise en œuvre de la garantie légale de conformité en cas d'apparition d'un défaut de conformité. Durant ${occ ? 'les douze premiers mois' : 'ce délai'}, le consommateur n'est tenu d'établir que l'existence du défaut de conformité et non la date d'apparition de celui-ci.`,
+    'La garantie légale de conformité donne au consommateur droit à la réparation ou au remplacement du bien dans un délai de trente jours suivant sa demande, sans frais et sans inconvénient majeur pour lui.',
+    'Si le bien est réparé dans le cadre de la garantie légale de conformité, le consommateur bénéficie d\'une extension de six mois de la garantie initiale. Si le consommateur demande la réparation du bien, mais que le vendeur impose le remplacement, la garantie légale de conformité est renouvelée pour une période de deux ans à compter de la date de remplacement du bien.',
+    'Le consommateur peut obtenir une réduction du prix d\'achat en conservant le bien ou mettre fin au contrat en se faisant rembourser intégralement contre restitution du bien, si : 1° le professionnel refuse de réparer ou de remplacer le bien ; 2° la réparation ou le remplacement du bien intervient après un délai de trente jours ; 3° la réparation ou le remplacement du bien occasionne un inconvénient majeur pour le consommateur, notamment lorsque le consommateur supporte définitivement les frais de reprise ou d\'enlèvement du bien non conforme, ou s\'il supporte les frais d\'installation du bien réparé ou de remplacement ; 4° la non-conformité du bien persiste en dépit de la tentative de mise en conformité du vendeur restée infructueuse.',
+    'Le consommateur a également droit à une réduction du prix du bien ou à la résolution du contrat lorsque le défaut de conformité est si grave qu\'il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n\'est alors pas tenu de demander la réparation ou le remplacement du bien au préalable. Le consommateur n\'a pas droit à la résolution de la vente si le défaut de conformité est mineur.',
+    'Toute période d\'immobilisation du bien en vue de sa réparation ou de son remplacement suspend la garantie qui restait à courir jusqu\'à la délivrance du bien remis en état. Les droits mentionnés ci-dessus résultent de l\'application des articles L. 217-1 à L. 217-32 du Code de la consommation.',
+    'Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d\'un montant maximal de 300 000 euros, qui peut être porté jusqu\'à 10 % du chiffre d\'affaires moyen annuel (article L. 241-5 du Code de la consommation).',
+    'Le consommateur bénéficie également de la garantie légale des vices cachés en application des articles 1641 à 1649 du Code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le bien est conservé ou à un remboursement intégral contre restitution du bien.',
+  ];
+
+  /* ===== Lot 74 : documents PDF (bons, devis, contrats, factures) et signature au doigt =====
+     Le contenu est figé dans sc_documents.data à la création ; le PDF signé est refait à partir de ce
+     même contenu, avec la signature et l'empreinte du PDF d'origine. Rien n'est jamais remplacé. */
+  let DOCS = [], docsReady = false;
+  const DOCT = {
+    prise: { t: 'Bon de prise en charge', sign: true }, devis: { t: 'Devis', sign: true }, facture: { t: 'Facture' },
+    restitution: { t: 'Bon de livraison', sign: true }, contrat: { t: 'Contrat de vente', sign: true }, releve: { t: 'Relevé de vente' }, recu: { t: 'Reçu de paiement', sign: true },
+  };
+  const docTitle = (kind, type) => kind === 'contrat' ? (type === 'depot' ? 'Contrat de dépôt-vente' : type === 'reprise' ? 'Contrat de rachat' : 'Contrat de vente') : kind === 'restitution' && uniOf(type) === 'atelier' ? 'Bon de restitution' : DOCT[kind].t;
+  const mapDoc = r => ({ id: r.id, dossier: r.dossier_id, kind: r.kind, number: r.number || '', data: r.data || {}, path: r.pdf_path, sha: r.pdf_sha256 || '', at: r.created_at || (r.data || {}).date || '', by: r.created_by || '', spath: r.signed_path || null, sat: r.signed_at || null, signer: r.signer || '', how: r.signed_how || '', off: r.cancelled_at || null });
+  const docOf = (d, kind) => DOCS.filter(x => x.dossier === d.id && x.kind === kind && !x.off).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0] || null;
+  const docById = id => DOCS.find(x => x.id === id);
+  const docDone = (d, k) => !!(docOf(d, k) || d.docs[k]);
+  async function loadDocs(){
+    try { DOCS = (await fetchAllRows('sc_documents', q => q.order('created_at', { ascending: true }))).map(mapDoc); docsReady = true; }
+    catch(e){ DOCS = []; docsReady = false; }
+  }
+
+  /* --- montants : même règle partout, TVA 20 % comprise dans le prix --- */
+  const cents = n => Math.round((Number(n) || 0) * 100) / 100;
+  const m2 = n => (n < 0 ? '- ' : '') + Math.abs(cents(n)).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0€';
+  const pd = s => { if(!s) return ''; const d = new Date(String(s).length > 10 ? s : s + 'T12:00'); return d.toLocaleDateString('fr-FR'); };
+  const reprise = d => d.type === 'upgrade' && d.upgrade ? cents(d.upgrade.reprise) : 0;
+  // Upgrade : la vente vaut la différence payée PLUS la valeur de la pièce reprise (BOI-TVA-BASE-10-20-30)
+  const grossOf = (d, kind) => cents((kind === 'devis' && d.type === 'sav' && d.devis ? d.devis.amt : d.price) + reprise(d));
+
+  /* --- formulaire de création : ce qui manque se complète ici --- */
+  function docForm(d, kind){
+    const c = cOf(d.client), p = pOf(d.pair) || {}, cc = 'c|' + c.id + '|', pp = 'p|' + p.id + '|', u = uniOf(d.type), F1 = [], X = [];
+    const f = (k, l, req) => F1.push({ k, l, req }), x = (k, l, v, o = {}) => X.push({ k, l, v, ...o });
+    const who = kind === 'recu' || kind === 'releve' || u === 'occasion' ? 'du vendeur' : 'du client';
+    if(c.account){ f(cc + 'prenom', 'Prénom', 1); f(cc + 'nom', 'Nom', 1); f(cc + 'adresse', 'Adresse ' + who, 1); f(cc + 'cp', 'Code postal', 1); f(cc + 'ville', 'Ville', 1); }
+    else { f(cc + 'name', 'Nom ' + who, 1); f(cc + 'addr', 'Adresse ' + who + ' (rue, code postal, ville)', kind !== 'prise' && kind !== 'restitution'); }
+    if(['contrat', 'prise', 'devis'].includes(kind)) f(cc + 'phone', 'Téléphone');
+    if(kind !== 'releve' && kind !== 'recu') f('d|' + d.id + '|mat', 'Matériel', 1);
+    if(p.id && kind !== 'devis') { f(pp + 'snL', 'N° de série gauche (ou unique)', kind === 'contrat' || kind === 'facture'); if(p.kind !== 'Mono') f(pp + 'snR', 'N° de série droit'); }
+    const sel = o => ({ opts: o }), ETAT = ['Neuf', 'Très bon état', 'Bon état', "État d'usage", 'Abîmé'], FCT = ['Fonctionne', 'Fonctionne avec un défaut', 'Ne fonctionne pas', 'Non testé'];
+    if(kind === 'prise'){ if(d.type === 'sav') f('d|' + d.id + '|issue', 'Panne décrite par le client', 1); x('acc', 'Accessoires remis avec', p.acc || ''); x('etat', 'Aspect', 'Bon état', sel(ETAT)); x('fct', 'Fonctionnement', d.type === 'sav' ? 'Fonctionne avec un défaut' : 'Fonctionne', sel(FCT)); x('rem', 'Remarques (rayures, points noirs…)', '', { area: 1 });
+      if(u !== 'occasion') f('d|' + d.id + '|promised', 'Retour prévu le'); }
+    if(kind === 'devis'){ f(d.type === 'sav' ? 'd|' + d.id + '|devisamt' : 'd|' + d.id + '|price', d.type === 'upgrade' ? 'Différence à payer (TTC)' : 'Montant TTC', 1); if(d.type === 'upgrade'){ f('up|' + d.id + '|added', 'Pièce ajoutée', 1); f('up|' + d.id + '|removed', 'Pièce reprise'); f('up|' + d.id + '|reprise', 'Valeur de reprise'); }
+      x('det', 'Travaux prévus', d.type === 'sav' ? 'Diagnostic et réparation' + (d.issue ? ' : ' + d.issue : '') : d.type === 'upgrade' ? 'Montage, réglage et contrôle' : '', { area: 1, req: 1 }); x('valid', 'Valable jusqu\'au', D(30), { date: 1, req: 1 }); x('delai', 'Délai annoncé', d.promised ? 'Prêt pour le ' + fdl(d.promised) : 'À confirmer à la commande'); }
+    if(kind === 'contrat' && u === 'ventes'){ f('d|' + d.id + '|price', d.type === 'upgrade' ? 'Différence à payer (TTC)' : 'Prix TTC', 1); if(d.type === 'upgrade'){ f('up|' + d.id + '|added', 'Pièce ajoutée', 1); f('up|' + d.id + '|removed', 'Pièce reprise'); f('up|' + d.id + '|reprise', 'Valeur de reprise'); } f('d|' + d.id + '|promised', 'Livraison au plus tard le', 1);
+      x('etat', 'État du matériel vendu', 'Neuf', sel(['Neuf', 'Occasion'])); x('acc', 'Accessoires compris', p.acc || ''); x('lieu', 'Où la vente est-elle conclue ?', '', { req: 1, opts: ['', 'Au local OwlsVision', 'À distance (message, téléphone, internet)', 'Hors du local (opération, salon, domicile)'] });
+      x('excl', 'Ce que la garantie OwlsVision ne couvre pas', 'choc ou chute, immersion, ouverture de l\'appareil par une autre personne qu\'OwlsVision, exposition des tubes à une forte lumière', { area: 1 }); }
+    if(kind === 'contrat' && d.type === 'depot'){ const k = 'dep|' + d.id + '|'; f(k + 'wish', 'Prix de vente souhaité', 1); f(k + 'floor', 'Prix plancher', 1); f(k + 'comm', 'Commission (%)', 1); f(k + 'end', 'Fin du dépôt', 1); x('piece', 'Pièce d\'identité du vendeur (type et numéro)', '', { req: 1 }); x('etat', 'État', 'Bon état', sel(ETAT)); x('acc', 'Accessoires confiés', p.acc || ''); x('delai', 'Vendeur payé sous', '48 heures', { req: 1 }); x('retour', 'Reprise des invendus sous', '15 jours', { req: 1 }); }
+    if(kind === 'contrat' && d.type === 'reprise'){ f('d|' + d.id + '|price', 'Prix de rachat', 1); x('piece', 'Pièce d\'identité du vendeur (type et numéro)', '', { req: 1 }); x('etat', 'État', 'Bon état', sel(ETAT)); x('acc', 'Accessoires compris', p.acc || ''); x('how', 'Payé par', 'Virement', sel(METHODS.filter(m => !/24/.test(m)))); }
+    if(kind === 'restitution'){ x('mode', 'Remise', d.track ? 'Colis' : 'En main propre', sel(['En main propre', 'Colis'])); if(u === 'atelier') x('trav', 'Travaux réalisés', d.checklist ? Object.keys(d.checklist).filter(k => d.checklist[k]).join(', ') : '', { area: 1 }); f('d|' + d.id + '|track', 'N° de suivi du colis'); x('acc', 'Accessoires remis', p.acc || ''); x('rem', 'Remarques', '', { area: 1 }); }
+    if(kind === 'releve'){ const k = 'dep|' + d.id + '|'; f(k + 'sold', 'Prix de vente', 1); f(k + 'comm', 'Commission (%)', 1); x('dvente', 'Vendue le', d.stageAt || TODAY, { date: 1, req: 1 }); x('how', 'Vendeur payé par', 'Virement', sel(METHODS.filter(m => !/24/.test(m)))); }
+    if(kind === 'recu'){ f('d|' + d.id + '|price', 'Montant versé', 1); x('how', 'Payé par', 'Virement', sel(METHODS.filter(m => !/24/.test(m)))); x('dvente', 'Le', TODAY, { date: 1, req: 1 }); }
+    return { F1, X };
+  }
+  function docNew(d, kind){
+    if(!docsReady){ openSheet('Documents', docsOff()); return; }
+    if(kind === 'facture'){ factForm(d); return; }
+    const { F1, X } = docForm(d, kind), t = docTitle(kind, d.type);
+    const inp = (id, at, l, req, type, v, opts) => `<div class="f"><label for="${id}">${esc(l)}${req ? '' : ' <small>facultatif</small>'}</label>${opts ? `<select id="${id}" ${at}>${opts.map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(o || 'Choisir')}</option>`).join('')}</select>` : type === 'textarea' ? `<textarea id="${id}" ${at}>${esc(v)}</textarea>` : `<input id="${id}" ${at} type="${type === 'date' ? 'date' : 'text'}" ${type === 'number' ? 'inputmode="decimal"' : ''} value="${esc(v)}">`}</div>`;
+    openSheet(esc(t), F1.map((f, i) => inp('df' + i, `data-key="${esc(f.k)}" data-req="${f.req ? 1 : ''}"`, f.l, f.req, KIND[f.k.split('|').pop()] || 'text', String(rawOf(f.k) || ''))).join('')
+      + X.map((f, i) => inp('dx' + i, `data-x="${f.k}" data-req="${f.req ? 1 : ''}"`, f.l, f.req || f.opts, f.date ? 'date' : f.area ? 'textarea' : 'text', f.v, f.opts)).join('')
+      + '<div id="dhint"></div>' + `<div class="row2 stick"><button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="docmake">Créer le PDF</button></div>`, { doc: kind, id: d.id });
+  }
+  const docsOff = () => '<div class="empty"><b>Les documents ne sont pas encore activés</b>Dans Supabase, exécutez migration_lot74_documents.sql, puis rechargez l\'appli.</div>';
+
+  async function sha(blob){ try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch(e){ return ''; } }
+  async function pdfBlob(dd){ if(!window.pdfMake || !window.pdfMake.createPdf) throw new Error('le module PDF n\'est pas chargé, rechargez la page'); return window.pdfMake.createPdf(dd).getBlob(); }
+  async function putFile(path, blob, type){ const { error } = await sb.storage.from('sc-docs').upload(path, blob, { upsert: false, contentType: type || 'application/pdf' }); if(error) throw error; }
+
+  function docSnap(d, kind, x){
+    const c = cOf(d.client), p = pOf(d.pair) || {}, me = currentProfile() || {}, g = grossOf(d, kind);
+    return { v: 1, kind, type: d.type, title: docTitle(kind, d.type), ref: d.ref, date: TODAY, by: [me.prenom, me.nom].filter(Boolean).join(' ') || SET.me,
+      client: { name: c.name, addr: addrOf(c), phone: c.phone || '', email: c.email || '' }, mat: d.mat, issue: d.issue || '', promised: d.promised || '', track: d.track || '',
+      pair: { model: p.model || '', housing: p.housing || '', tubes: p.tubes || '', fom: p.fom || '', phos: p.phos || '', snL: p.snL || '', snR: p.snR || '' },
+      gross: g, reprise: reprise(d), net: cents(g - reprise(d)), added: d.upgrade ? d.upgrade.added || '' : '', removed: d.upgrade ? d.upgrade.removed || '' : '',
+      pays: d.payments.map(y => ({ at: y.at, amt: cents(y.amt), how: y.how })), dep: d.depot ? { wish: d.depot.wish, floor: d.depot.floor, comm: d.depot.comm, sold: d.depot.sold, end: d.depot.end } : null, warranty: !!d.warranty, offert: !!d.offert, years: SET.tubeYears, x };
+  }
+  async function docInsert(d, kind, snap, file){
+    const id = uuid(), blob = file || await pdfBlob(docPdf(snap)), h = await sha(blob), path = `${d.id}/${id}.${file ? DOCEXT[file.type] : 'pdf'}`;
+    await putFile(path, blob, blob.type);
+    const { data, error } = await sb.from('sc_documents').insert({ id, dossier_id: d.id, kind, number: snap.number || null, data: snap, pdf_path: path, pdf_sha256: h || null, created_by: SET.me }).select().single();
+    if(error) throw error;
+    const m = mapDoc(data); if(!docById(m.id)) DOCS.push(m); return docById(m.id);
+  }
+  const DOCEXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+
+  /* --- Facture : faite dans LegalPlace, rangée ici. L'appli ne crée ni facture ni numéro. --- */
+  function factText(d){
+    const c = cOf(d.client), p = pOf(d.pair) || {}, g = grossOf(d, 'facture'), r = reprise(d), sn = [p.snL, p.snR].filter(Boolean).join(' / ');
+    const what = d.type === 'sav' ? 'Réparation : ' + d.mat : d.type === 'entretien' ? 'Entretien : ' + d.mat : d.type === 'upgrade' ? `${(d.upgrade || {}).added || 'Upgrade'}, monté sur ${d.mat}` : d.mat;
+    return [`Client : ${c.name}`, addrOf(c) && `Adresse : ${addrOf(c).replace(/\n/g, ', ')}`, c.email && `E-mail : ${c.email}`, c.phone && `Téléphone : ${c.phone}`, '', `Désignation : ${what}`, sn && `N° de série : ${sn}`,
+      `Total HT : ${m2(g / 1.2)}`, `TVA 20 % : ${m2(g - cents(g / 1.2))}`, `Total TTC : ${m2(g)}`, r && `Reprise ${d.upgrade.removed || ''} : ${m2(-r)}`, r && `À payer : ${m2(g - r)}`,
+      ...d.payments.map(y => `Déjà payé le ${pd(y.at)} : ${m2(y.amt)} (${y.how.toLowerCase()})`), `Reste à payer : ${m2(rest(d))}`, `Référence : ${d.ref}`].filter(x => x || x === '').join('\n');
+  }
+  function factForm(d){
+    if(!d.price && (d.warranty || d.offert)){ openSheet('Pas de facture', `<div class="empty">${d.warranty ? 'Ce dossier est sous garantie' : 'Cet entretien est offert'} : il n'y a rien à facturer.</div>`); return; }
+    openSheet('Facture LegalPlace', `<div class="f"><label for="fc-t">1. Créez la facture dans LegalPlace avec ces informations</label><textarea id="fc-t" readonly>${esc(factText(d))}</textarea><button class="btn" data-a="factcopy">Copier les informations</button></div>
+      <div class="f"><label for="fc-f">2. Ajoutez ici le PDF de LegalPlace</label><input type="file" id="fc-f" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
+      <div class="f"><label for="fc-n">Numéro de la facture</label><input id="fc-n" placeholder="Celui écrit sur la facture"></div>
+      <div class="row2 stick"><button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="factsave">Ranger la facture</button></div>`, { fact: d.id });
+  }
+  async function factSave(btn){
+    const d = byId(U.form.fact), file = $('#fc-f').files[0], n = $('#fc-n').value.trim();
+    if(!file){ toast('Choisissez le PDF de la facture.'); return; } if(!DOCEXT[file.type]){ toast('Choisissez un PDF ou une photo (JPG, PNG).'); return; } if(file.size > 15e6){ toast('Fichier trop lourd : 15 Mo au maximum.'); return; }
+    if(!n){ $('#fc-n').focus(); toast('Indiquez le numéro de la facture.'); return; }
+    const dup = DOCS.find(x => x.number === n && !x.off); if(dup){ toast(`Le numéro ${n} est déjà rangé dans le dossier ${dup.data.ref}.`); return; }
+    btn.disabled = true; btn.textContent = 'Enregistrement…'; savingCount++;
+    try{ const doc = await docInsert(d, 'facture', { ...docSnap(d, 'facture', {}), number: n }, file); d.docs.facture = TODAY; log(d, `Facture LegalPlace ${n} rangée`); closeSheet(); render(); docOpen(doc.id); }
+    catch(err){ btn.disabled = false; btn.textContent = 'Ranger la facture'; toast('Facture non enregistrée : ' + ((err && err.message) || err)); }
+    finally{ savingCount--; }
+  }
+  async function docMake(btn){
+    const { doc: kind, id } = U.form, d = byId(id), all = [...sroot.querySelectorAll('#sh-b [data-key],#sh-b [data-x]')];
+    for(const el of all) if(el.dataset.req && (!el.value.trim() || (KIND[(el.dataset.key || '').split('|').pop()] === 'number' && !(num(el.value) > 0) && !/comm$/.test(el.dataset.key)))){ el.focus(); toast('À remplir : ' + el.closest('.f').querySelector('label').firstChild.textContent); return; }
+    U.sel = id;
+    all.filter(e => e.dataset.key).forEach(el => { const raw = rawOf(el.dataset.key), f = el.dataset.key.split('|').pop(); if(KIND[f] === 'number' ? num(el.value) !== num(raw) : el.value.trim() !== String(raw || '')) applyEdit(el.dataset.key, el.value); });
+    const x = Object.fromEntries(all.filter(e => e.dataset.x).map(e => [e.dataset.x, e.value.trim()]));
+    btn.disabled = true; btn.textContent = 'Création…'; savingCount++;
+    try{
+      const old = docOf(d, kind);
+      const doc = await docInsert(d, kind, docSnap(d, kind, x));
+      if(old) await docOff(old);
+      d.docs[kind] = TODAY; if(kind === 'devis'){ d.devis = { amt: doc.data.net, sent: TODAY, ok: null }; if(!d.price) d.price = doc.data.net; }
+      log(d, `Document créé : ${doc.data.title}${doc.number ? ' ' + doc.number : ''}`);
+      closeSheet(); render(); docOpen(doc.id);
+    }catch(err){ btn.disabled = false; btn.textContent = 'Créer le PDF'; toast('PDF non créé : ' + ((err && err.message) || err)); }
+    finally{ savingCount--; }
+  }
+  async function docOff(doc){ const at = new Date().toISOString(), { error } = await sb.from('sc_documents').update({ cancelled_at: at }).eq('id', doc.id).select(); if(error) throw error; doc.off = at; }
+
+  /* --- fiche d'un document : ouvrir, faire signer, envoyer --- */
+  function docState(x){ return x.off ? 'Annulé' : x.sat ? `Signé le ${pd(x.sat)}${x.signer ? ' par ' + x.signer : ''}` : `${x.kind === 'facture' ? 'Rangée' : 'Créé'} le ${pd(x.at)}${DOCT[x.kind].sign ? ', pas encore signé' : ''}`; }
+  const docFile = x => `${(x.number || x.data.title).replace(/[^\wÀ-ÿ -]/g, '')} ${(x.data.client || {}).name || ''}${x.spath ? ' signe' : ''}`.trim().replace(/\s+/g, '-');
+  async function docOpen(id){
+    const x = docById(id); if(!x) return; const path = x.spath || x.path, ext = path.split('.').pop();
+    openSheet(esc(x.data.title), `<div class="delwho"><b>${esc(x.data.client.name)}${x.number ? ' · ' + esc(x.number) : ''}</b><span class="${x.sat ? 'grn' : ''}">${esc(docState(x))}</span></div>
+      <div class="dacts"><a class="btn pri big" id="do-open" target="_blank" rel="noopener" aria-disabled="true">Préparation…</a>
+      ${DOCT[x.kind].sign && !x.sat && !x.off ? `<button class="btn big sgn" data-a="docsign" data-id="${x.id}">${IPEN}Faire signer sur cet écran</button>` : ''}
+      <div class="row2"><button class="btn" data-a="docshare" id="do-share" disabled>Envoyer</button><button class="btn" data-a="docdl" id="do-dl" disabled>Télécharger</button></div></div>
+      <div class="minilinks">${DOCT[x.kind].sign && !x.sat && !x.off ? `<label class="link">Importer la version signée<input type="file" id="do-file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden></label>` : ''}${x.sat && x.path !== x.spath ? `<button class="link" data-a="docorig" data-id="${x.id}">Voir l'original</button>` : ''}
+      ${x.off ? '' : `<button class="link red" data-a="docdel" data-id="${x.id}">${x.kind === 'facture' ? 'Retirer cette facture' : 'Annuler ce document'}</button>`}</div>`, { view: id });
+    try{
+      const [u, f] = await Promise.all([sb.storage.from('sc-docs').createSignedUrl(path, 600), sb.storage.from('sc-docs').download(path)]);
+      if(!U.form || U.form.view !== id) return; if(u.error) throw u.error; if(f.error) throw f.error;
+      U.form.file = new File([f.data], docFile(x) + '.' + ext, { type: ext === 'pdf' ? 'application/pdf' : f.data.type });
+      const a = $('#do-open'); a.href = u.data.signedUrl; a.textContent = ext === 'pdf' ? 'Ouvrir le PDF' : 'Ouvrir la photo'; a.removeAttribute('aria-disabled'); $('#do-share').disabled = $('#do-dl').disabled = false;
+    }catch(err){ if(U.form && U.form.view === id) $('#do-open').textContent = 'Fichier introuvable : ' + ((err && err.message) || err); }
+  }
+  function docDl(){ const f = U.form.file, a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+  function docShare(){
+    const x = docById(U.form.view), d = byId(x.dossier), file = U.form.file, txt = `Bonjour ${first(x.data.client.name)}, voici votre document : ${x.data.title.toLowerCase()}${x.number ? ' ' + x.number : ''}.\nOwlsVision`;
+    const done = () => { if(d){ log(d, `Document envoyé : ${x.data.title}${x.number ? ' ' + x.number : ''}`); render(); } };
+    if(navigator.canShare && navigator.canShare({ files: [file] })){ navigator.share({ files: [file], text: txt }).then(done, () => {}); return; }
+    docDl(); const c = d && cOf(d.client);
+    openSheet('Envoyer au client', `<p style="margin:0">Le PDF vient d'être téléchargé. Ouvrez la conversation et joignez-le.</p><div class="row2">${c && c.phone ? `<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${intl(c.phone).slice(1)}?text=${encodeURIComponent(txt)}">WhatsApp</a>` : ''}<a class="btn" href="mailto:${esc((c && c.email) || '')}?subject=${encodeURIComponent(x.data.title + ' OwlsVision')}&body=${encodeURIComponent(txt)}">E-mail</a></div>`); done();
+  }
+  function docCancel(id){
+    const x = docById(id); const fa = x.kind === 'facture'; openSheet(fa ? 'Retirer cette facture ?' : 'Annuler ce document ?', `<p style="margin:0">${fa ? `La facture ${esc(x.number)} n'est plus rattachée au dossier. Rien ne change dans LegalPlace : si elle est fausse, faites l'avoir là-bas.` : `« ${esc(x.data.title)} »${x.sat ? ' est signé.' : '.'} Il reste consultable dans les documents annulés, et vous pourrez en créer un nouveau.`}</p><div class="row2"><button class="btn" data-a="close">Garder</button><button class="btn dang" data-a="docdelok" data-id="${id}">${fa ? 'Retirer' : 'Annuler le document'}</button></div>`); }
+  async function docCancelOk(id, btn){
+    const x = docById(id), d = byId(x.dossier); btn.disabled = true;
+    try{ await docOff(x); if(d){ delete d.docs[x.kind]; log(d, 'Document annulé : ' + x.data.title); } closeSheet(); toast('Document annulé'); render(); }
+    catch(err){ btn.disabled = false; toast('Impossible : ' + ((err && err.message) || err)); }
+  }
+  /* --- signature --- */
+  function docSign(id){
+    const x = docById(id);
+    openSheet('Signature', `<div class="delwho"><b>${esc(x.data.title)}</b><span>${esc(x.data.client.name)} · ${esc(x.data.mat)}${docAmount(x.data) ? ' · ' + docAmount(x.data) : ''}</span></div>
+      <a class="btn big" id="ds-open" target="_blank" rel="noopener">Lire le document</a>
+      <div class="f"><label for="ds-name">Nom de la personne qui signe</label><input id="ds-name" value="${esc(x.data.client.name)}"></div>
+      <div class="f"><label>Signature</label><div class="sigw"><canvas id="ds-cv" aria-label="Zone de signature"></canvas><span id="ds-ph">Signez ici avec le doigt</span></div><div class="minilinks"><button class="link" data-a="sigclear">Effacer</button></div></div>
+      <label class="check"><input type="checkbox" id="ds-ok">J'ai lu ce document et je l'accepte${x.kind === 'devis' ? ', bon pour accord' : ''}.</label>
+      <button class="btn pri big" data-a="docsignok" data-id="${id}">Valider la signature</button>`, { sig: id, ink: 0 });
+    sb.storage.from('sc-docs').createSignedUrl(x.path, 600).then(r => { const a = $('#ds-open'); if(a && r.data) a.href = r.data.signedUrl; });
+    setTimeout(sigInit, 260);
+  }
+  function sigInit(){
+    const cv = $('#ds-cv'); if(!cv) return; const r = cv.getBoundingClientRect(), k = Math.max(2, window.devicePixelRatio || 1); cv.width = r.width * k; cv.height = r.height * k;
+    const g = cv.getContext('2d'); g.scale(k, k); g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#10131a'; let last = null;
+    const at = e => { const q = cv.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
+    cv.onpointerdown = e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch(_){} last = at(e); $('#ds-ph').style.display = 'none'; };
+    cv.onpointermove = e => { if(!last || !U.form) return; e.preventDefault(); const p = at(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); U.form.ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; };
+    cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  }
+  function sigClear(){ const cv = $('#ds-cv'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); U.form.ink = 0; $('#ds-ph').style.display = ''; }
+  // Recadre sur le trait : la signature garde la même taille dans le PDF, sur téléphone comme sur PC
+  function sigPng(){
+    const cv = $('#ds-cv'), { width: w, height: h } = cv, px = cv.getContext('2d').getImageData(0, 0, w, h).data; let a = w, b = h, c = 0, e = 0;
+    for(let y = 0; y < h; y += 2) for(let x = 0; x < w; x += 2) if(px[(y * w + x) * 4 + 3] > 20){ if(x < a) a = x; if(x > c) c = x; if(y < b) b = y; if(y > e) e = y; }
+    const m = 12, o = document.createElement('canvas'); a = Math.max(0, a - m); b = Math.max(0, b - m); o.width = Math.min(w, c + m) - a; o.height = Math.min(h, e + m) - b; o.getContext('2d').drawImage(cv, -a, -b); return o.toDataURL('image/png');
+  }
+  async function docSignOk(id, btn){
+    const x = docById(id), d = byId(x.dossier), name = $('#ds-name').value.trim();
+    if(!name){ $('#ds-name').focus(); toast('Indiquez le nom de la personne qui signe.'); return; }
+    if(U.form.ink < 40){ toast('La signature est vide.'); return; }
+    if(!$('#ds-ok').checked){ toast('Cochez la case d\'acceptation.'); return; }
+    btn.disabled = true; btn.textContent = 'Enregistrement…';
+    try{
+      const now = new Date(), blob = await pdfBlob(docPdf(x.data, { img: sigPng(), name, at: now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), by: SET.me, sha: x.sha }));
+      await docSigned(x, d, blob, 'pdf', name, 'ecran', now); closeSheet(); toast(`Signé par ${name}`); render(); docOpen(id);
+    }catch(err){ btn.disabled = false; btn.textContent = 'Valider la signature'; toast('Signature non enregistrée : ' + ((err && err.message) || err)); }
+  }
+  async function docSigned(x, d, blob, ext, name, how, now){
+    const path = `${x.dossier}/${x.id}-signe-${uuid().slice(0, 6)}.${ext}`; await putFile(path, blob, blob.type);
+    const row = { signed_path: path, signed_at: now.toISOString(), signer: name, signed_how: how }, { data, error } = await sb.from('sc_documents').update(row).eq('id', x.id).select().single(); if(error) throw error;
+    Object.assign(x, mapDoc(data)); if(!d) return;
+    if(x.kind === 'devis' && d.devis){ d.devis.ok = TODAY; } log(d, `${x.data.title} signé par ${name}${how === 'import' ? ' (version importée)' : ''}`);
+  }
+  async function docImport(file){
+    const x = docById(U.form.view), d = byId(x.dossier), ext = DOCEXT[file.type];
+    if(!ext){ toast('Choisissez un PDF ou une photo (JPG, PNG).'); return; } if(file.size > 15e6){ toast('Fichier trop lourd : 15 Mo au maximum.'); return; }
+    try{ await docSigned(x, d, file, ext, x.data.client.name, 'import', new Date()); toast('Version signée enregistrée'); render(); docOpen(x.id); }catch(err){ toast('Import impossible : ' + ((err && err.message) || err)); }
+  }
+
+  /* --- ligne d'un document dans le dossier --- */
+  function docToggle(d, k, label){
+    const x = docOf(d, k);
+    if(x){ const chg = !x.sat && ['devis', 'contrat'].includes(k) && uniOf(d.type) !== 'occasion' && cents(x.data.net) !== cents(k === 'devis' && d.type === 'sav' && d.devis ? d.devis.amt : d.price);
+      return `<div class="li dl"><div><div class="t">${label}${x.number ? ' ' + esc(x.number) : ''}</div><div class="s ${x.sat ? 'grn' : DOCT[k].sign ? 'org' : ''}">${chg ? 'Le prix a changé : refaites-le' : esc(docState(x))}</div></div><div class="dbtn">${chg ? `<button class="btn pri" data-a="docnew" data-id="${d.id}" data-k="${k}">Refaire</button>` : DOCT[k].sign && !x.sat ? `<button class="btn pri" data-a="docsign" data-id="${x.id}">Faire signer</button>` : ''}<button class="btn" data-a="docopen" data-id="${x.id}">Ouvrir</button></div></div>`; }
+    return `<div class="li dl"><div><div class="t">${label}</div><div class="s">${d.docs[k] ? (k === 'facture' ? 'Faite le ' : 'Fait sur papier le ') + ef('doc|' + d.id + '|' + k, fd(d.docs[k]), { f: 'doc' }) : 'Pas encore fait'} <button class="link" data-a="doc" data-id="${d.id}" data-k="${k}">${d.docs[k] ? 'Défaire' : k === 'facture' ? 'Déjà faite, sans PDF' : 'Déjà fait sur papier'}</button></div></div><div class="dbtn"><button class="btn ${d.docs[k] ? '' : 'pri'}" data-a="docnew" data-id="${d.id}" data-k="${k}">${k === 'facture' ? 'Ajouter la facture' : 'Créer le PDF'}</button></div></div>`;
+  }
+  function docsHtml(d){
+    if(!docsReady) return docsOff();
+    const live = docsOf(d).map(x => x[0]), old = DOCS.filter(x => x.dossier === d.id && (x.off || !live.includes(x.kind)));
+    return docsOf(d).map(([k, l]) => docToggle(d, k, l)).join('') + (old.length ? `<details class="done"><summary>Documents annulés (${old.length})</summary>${old.map(x => `<div class="li dl"><div><div class="t">${esc(x.data.title)}${x.number ? ' ' + esc(x.number) : ''}</div><div class="s">${esc(docState(x))}</div></div><div class="dbtn"><button class="btn" data-a="docopen" data-id="${x.id}">Ouvrir</button></div></div>`).join('')}</details>` : '');
+  }
+
   function bind(){
 sroot.addEventListener('click', e => {
   const t = e.target;
@@ -16874,6 +17207,19 @@ sroot.addEventListener('click', e => {
       case 'whoset': whoSave(a.dataset.c); return;
       case 'whonew': whoSave(null, $('#wq').value.trim()); return;
       case 'unlink': unlink(d); return;
+      case 'docnew': docNew(d, a.dataset.k); return;
+      case 'docmake': docMake(a); return;
+      case 'docopen': docOpen(a.dataset.id); return;
+      case 'docsign': docSign(a.dataset.id); return;
+      case 'docsignok': docSignOk(a.dataset.id, a); return;
+      case 'sigclear': sigClear(); return;
+      case 'docshare': docShare(); return;
+      case 'docdl': docDl(); return;
+      case 'docorig': { const w = window.open('', '_blank'); sb.storage.from('sc-docs').createSignedUrl(docById(a.dataset.id).path, 600).then(r => { if(r.data && w) w.location = r.data.signedUrl; else if(w) w.close(); }); return; }
+      case 'docdel': docCancel(a.dataset.id); return;
+      case 'docdelok': docCancelOk(a.dataset.id, a); return;
+      case 'factcopy': { const t = $('#fc-t'); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast('Informations copiées'), () => { t.select(); document.execCommand('copy'); toast('Informations copiées'); }); return; }
+      case 'factsave': factSave(a); return;
       case 'medit': e.stopPropagation(); if(U.edit) saveEdit(); editForm(a.dataset.k, a.dataset.id, a.dataset.l); return;
       case 'msave': editSave(); return;
       case 'mdel': e.stopPropagation(); U.edit = null; delAsk(a.dataset.k, a.dataset.id, a.dataset.l); return;
@@ -16962,7 +17308,7 @@ sroot.addEventListener('click', e => {
   const op = t.closest('[data-open]'); if(op){ closeSheet(); openDossier(op.dataset.open); return; }
   const pr = t.closest('[data-pair]'); if(pr){ closeSheet(); openPair(pr.dataset.pair); return; }
 });
-sroot.addEventListener('change', e => { if(e.target.id === 'ed' && e.target.tagName === 'SELECT'){ saveEdit(); return; } if(e.target.matches('input[data-a="chk"]')){ const d = byId(e.target.dataset.id); d.checklist[e.target.dataset.k] = e.target.checked; log(d, `Contrôle « ${e.target.dataset.k} » ${e.target.checked ? 'fait' : 'à refaire'}`); render(); } });
+sroot.addEventListener('change', e => { if(e.target.id === 'ed' && e.target.tagName === 'SELECT'){ saveEdit(); return; } if(e.target.id === 'do-file'){ if(e.target.files[0]) docImport(e.target.files[0]); return; } if((e.target.dataset || {}).x === 'lieu'){ $('#dhint').innerHTML = /^Hors/.test(e.target.value) ? '<div class="warnbox">Vente hors du local : la loi interdit d\'encaisser avant 7 jours (article L. 221-10). Le client a 14 jours pour se rétracter.' + (byId(U.form.id).payments.length ? ' <b>Un paiement est déjà enregistré sur ce dossier.</b>' : '') + '</div>' : /distance/.test(e.target.value) ? '<div class="small">Vente à distance : le client a 14 jours pour se rétracter. Le formulaire est ajouté au contrat.</div>' : ''; return; } if(e.target.matches('input[data-a="chk"]')){ const d = byId(e.target.dataset.id); d.checklist[e.target.dataset.k] = e.target.checked; log(d, `Contrôle « ${e.target.dataset.k} » ${e.target.checked ? 'fait' : 'à refaire'}`); render(); } });
 sroot.addEventListener('input', e => {
   const id = e.target.id;
   if(id === 'q'){ U.q = e.target.value; closeFull(); render(); }
@@ -17019,10 +17365,11 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
   function mapClient(r){
     if(r.profile_username){
       const p = (state.profiles || []).find(x => (x.username || '').toLowerCase() === r.profile_username.toLowerCase());
-      return { id: r.id, profile: r.profile_username, prenom: (p && p.prenom) || '', nom: (p && p.nom) || '', name: p ? clientDisplayName(p) : (r.name || r.profile_username), phone: (p && p.telephone) || r.phone || '', email: r.profile_username, ig: r.instagram || '', account: true };
+      return { id: r.id, profile: r.profile_username, adresse: (p && p.adresse) || '', cp: (p && p.code_postal) || '', ville: (p && p.ville) || '', prenom: (p && p.prenom) || '', nom: (p && p.nom) || '', name: p ? clientDisplayName(p) : (r.name || r.profile_username), phone: (p && p.telephone) || r.phone || '', email: r.profile_username, ig: r.instagram || '', account: true };
     }
-    return { id: r.id, profile: null, name: r.name || 'Client sans nom', phone: r.phone || '', email: r.email || '', ig: r.instagram || '', account: false };
+    return { id: r.id, profile: null, name: r.name || 'Client sans nom', phone: r.phone || '', email: r.email || '', addr: r.address || '', ig: r.instagram || '', account: false };
   }
+  const addrOf = c => c.account ? [c.adresse, [c.cp, c.ville].filter(Boolean).join(' ')].filter(Boolean).join('\n') : (c.addr || '');
   const mapPair = r => ({ id: r.id, kind: r.kind || '', model: r.model || '', housing: r.housing || '', tubes: r.tubes || '', fom: r.fom || '', phos: r.phosphor || '', snL: r.sn_left || '', snR: r.sn_right || '', acc: r.accessories || '', owners: (r.owners && r.owners.length) ? r.owners : (r.owner_id ? [r.owner_id] : []), delivered: r.delivered_on || null, offert: r.offert_status || 'disponible' });
   const mapDossier = r => ({ id: r.id, ref: r.ref || '(nouveau)', type: r.type, client: r.client_id, pair: r.pair_id, mat: r.material, stage: r.stage, stageAt: r.stage_at || r.created_on, blocked: r.blocked_reason || null, cancelled: !!r.cancelled,
     price: +r.price || 0, offert: !!r.offert, warranty: !!r.warranty, promised: r.promised_on || null, promHist: r.prom_hist || [], created: r.created_on || localDate(r.created_at), lastContact: r.last_contact || null,
@@ -17055,6 +17402,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
       const masters = (state.profiles || []).filter(p => p.is_master);
       if(masters.length) ADMINS = masters.map(adminName);
       const me = currentProfile(); if(me) SET.me = adminName(me);
+      await loadDocs();
       setupError = '';
     }catch(err){
       const msg = (err && err.message) || String(err);
@@ -17064,7 +17412,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
     if(sroot && !U.form) render(); else notifyBadge();
     if(!chan && !setupError){
       chan = sb.channel('ov-sc');
-      SC_TABLES.forEach(t => chan.on('postgres_changes', { event: '*', schema: 'public', table: t }, scheduleReload));
+      SC_TABLES.concat(docsReady ? ['sc_documents'] : []).forEach(t => chan.on('postgres_changes', { event: '*', schema: 'public', table: t }, scheduleReload));
       chan.subscribe();
     }
   }
@@ -17132,7 +17480,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
   }
   // Client relié à un compte : on corrige la fiche du compte elle-même, pour ne jamais avoir deux versions
   async function saveProfile(c, f, v){
-    const col = { prenom: 'prenom', nom: 'nom', phone: 'telephone' }[f], prof = (state.profiles || []).find(p => (p.username || '').toLowerCase() === c.profile.toLowerCase());
+    const col = { prenom: 'prenom', nom: 'nom', phone: 'telephone', adresse: 'adresse', cp: 'code_postal', ville: 'ville' }[f], prof = (state.profiles || []).find(p => (p.username || '').toLowerCase() === c.profile.toLowerCase());
     const old = c[f];
     c[f] = v; c.name = [c.prenom, c.nom].filter(Boolean).join(' ') || c.profile;
     savingCount++;
@@ -17224,7 +17572,7 @@ new MutationObserver(() => sroot.querySelectorAll('.col .card').forEach(c => c.s
     preload(){ if(!loaded && !loading) load(); },
     busy(){ return !!(U.form || U.edit); },
     badge,
-    reset(){ DOSSIERS = []; CLIENTS = []; PAIRS = []; APPCLIENTS = []; loaded = false; setupError = ''; lastBadge = -1; if(chan){ try { sb.removeChannel(chan); } catch(e){} chan = null; } host = null; sroot = null; wrap = null; },
+    reset(){ DOSSIERS = []; DOCS = []; CLIENTS = []; PAIRS = []; APPCLIENTS = []; loaded = false; setupError = ''; lastBadge = -1; if(chan){ try { sb.removeChannel(chan); } catch(e){} chan = null; } host = null; sroot = null; wrap = null; },
   };
 })();
 
