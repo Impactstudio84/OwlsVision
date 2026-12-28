@@ -990,6 +990,10 @@
 
 
 
+
+
+
+
   /* ---------- Lot 63 : Calendrier (façon Outlook / Exchange, thème de l'appli) ---------- */
   .ovcal-slot{height:calc(100dvh - 44px);min-height:560px;margin:-4px 0 0}
   @media(max-width:899.98px){.ovcal-slot{height:calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:440px;margin:-8px -16px 0}}
@@ -1313,6 +1317,30 @@
   #ov-cal .oc-seg button{flex:1;border:0;border-left:1px solid var(--border);background:transparent;padding:9px 4px;font-size:13px;font-weight:700;color:var(--text-dim);min-height:40px}
   #ov-cal .oc-seg button:first-child{border-left:0}
   #ov-cal .oc-seg button.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+
+  /* ---------- Lot 67 : créneaux privés et couleurs (légende) ---------- */
+  #ov-cal .oc-lock{display:inline-block;vertical-align:-1px;margin-right:3px;flex:none}
+  #ov-cal .oc-ev.masked,#ov-cal .oc-pitem.masked{background:repeating-linear-gradient(135deg,rgba(139,144,135,.16) 0 6px,rgba(139,144,135,.07) 6px 12px);color:var(--text-dim)}
+  #ov-cal .oc-legrow{display:flex;align-items:center;gap:8px;padding:4px 4px;font-size:13px;font-weight:600}
+  #ov-cal .oc-legrow b{width:12px;height:12px;border-radius:4px;flex:none}
+  #ov-cal .oc-linkbtn{border:0;background:none;color:var(--accent);font-size:12px;font-weight:700;margin-left:10px;padding:0}
+  #ov-cal .oc-colors{display:flex;flex-wrap:wrap;gap:6px}
+  #ov-cal .oc-colbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 11px 6px 7px;font-size:13px;font-weight:600;min-height:34px}
+  #ov-cal .oc-colbtn b{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+  #ov-cal .oc-colbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text);box-shadow:0 0 0 1px var(--accent)}
+  #ov-cal .oc-colbtn:disabled{cursor:default}
+  #ov-cal .oc-colbtn:disabled:not(.on){display:none}
+  #ov-cal .oc-form .oc-privchk{align-items:flex-start}
+  #ov-cal .oc-form .oc-privchk input{margin-top:2px}
+  #ov-cal .oc-form .oc-privchk small{display:block;font-weight:500;margin-top:2px;line-height:1.4}
+  #ov-cal #oc-f-privnote{display:none}
+  #ov-cal #oc-form.masked #oc-f-privnote{display:block}
+  #ov-cal #oc-form.masked>:not(.keep){display:none!important}
+  #ov-cal .oc-catrow{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:center}
+  #ov-cal .oc-catrow input[type=color]{width:44px;height:40px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface);min-height:0}
+  #ov-cal .oc-catdel{border:1px solid var(--border);background:var(--surface);border-radius:10px;height:40px;font-size:18px;color:var(--text-dim)}
+  #ov-cal .oc-catdel:hover{color:var(--danger);border-color:var(--danger)}
+  #ov-cal .oc-catadd{justify-self:start}
 </style>
 <style id="lot40-css">
 /* ===== Lot 40 : fiche membre, écran bloquant, Utilisateurs, paniers ===== */
@@ -2210,7 +2238,8 @@ button.gb-own:focus-visible{outline:2px solid var(--accent);outline-offset:2px;b
 .adv-cp .l{display:flex;gap:12px;align-items:center;min-width:0;flex:1 1 240px}
 .adv-cp .d{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:var(--font-disp);font-weight:700;font-size:19px;display:grid;place-items:center}
 .adv-cp .t b{display:block;font-size:14.5px}.adv-cp .t small{color:var(--text-faint);font-size:12.5px}
-.adv-cp.used,.adv-cp.expired{opacity:.62}.adv-cp.used .d,.adv-cp.expired .d{background:rgba(255,255,255,.06);color:var(--text-faint)}
+.adv-cp.used,.adv-cp.expired{opacity:.62}
+.red-cp .d svg{width:22px;height:22px}.red-cp .t b{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.adv-cp.used .d,.adv-cp.expired .d{background:rgba(255,255,255,.06);color:var(--text-faint)}
 .adv-fine{color:var(--text-faint);font-size:12.5px;line-height:1.6;margin-top:22px}
 .adv-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-dim);white-space:nowrap}
 .adv-chip.ok{background:var(--accent-soft);color:var(--accent)}.adv-chip.warn{background:var(--amber-soft);color:var(--amber)}.adv-chip.bad{background:var(--danger-soft);color:#FFB3A6}
@@ -6247,6 +6276,7 @@ function iconFor(name){
   const icons = {
     agenda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 13h3M14 13h3M7 17h3"/></svg>',
     avent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.500"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m12 11.800 1.100 2.300 2.500.4-1.800 1.700.4 2.500-2.200-1.200-2.200 1.200.4-2.500-1.800-1.700 2.500-.4Z"/></svg>',
+    reductions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.6"/><path d="m10 15 5-5"/></svg>',
     'mon-parc': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
     accueil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>',
     catalogue: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
@@ -6535,12 +6565,8 @@ function masterNavDef(){
         { id: "utilisateurs-suivi", label: "Suivi réservation", badge: () => funnelUnseenAbandonedCount() },
       ] },
     { id: "finances", label: "Finances", icon: "finances" },
-    { id: "commercial-group", label: "Commercial", icon: "commercial",
-      badge: () => crmOpenTasksDueCount(),
-      sub: [
-        { id: "commercial", label: "Entreprises" },
-        { id: "commercial-taches", label: "Tâches", badge: () => crmOpenTasksDueCount() },
-      ] },
+    // Lot 67 : groupe « Commercial » (Entreprises, Tâches) retiré du menu à la demande de l'équipe ;
+    // les pages et les données restent en place (aucune suppression).
     // Lot 39 : "Messages" devient un groupe avec deux sous-onglets — "Conversations" (fils privés
     // 1-à-1, inchangé) et "Canaux" (nouveau : fils de groupe pour donner les mêmes directives à
     // plusieurs clients concernés par une même opération). La pastille du groupe additionne les deux.
@@ -6573,6 +6599,8 @@ function clientNavDef(){
   const items = [
     { id: "accueil", label: t('nav.accueil') },
     ...(advClientTabVisible() ? [{ id: "avent", label: tx("Calendrier de l'Avent", 'Advent calendar'), shortLabel: tx('Avent', 'Advent'), icon: "avent", badge: () => advBadge() }] : []),
+    // Lot 67 : calendrier de l'Avent désactivé -> les coupons gagnés restent dans « Mes réductions ».
+    ...(redTabVisible() ? [{ id: "reductions", label: tx('Mes réductions', 'My discounts'), shortLabel: tx('Réductions', 'Discounts'), icon: "reductions", badge: () => redBadge() }] : []),
     { id: "catalogue", label: t('nav.catalogue'), shortLabel: t('nav.catalogue.short') },
     { id: "planning", label: t('nav.planning'), shortLabel: t('nav.planning.short') },
     { id: "messages", label: t('nav.messages'), icon: "messages",
@@ -14018,29 +14046,42 @@ window.ovCal = (function(){
   // Lot 64 : invitations. « Mes » calendriers pour les réponses : ceux liés à mon e-mail (pour un
   // compte équipe, plus ceux qui ne sont liés à aucun compte, qu'il gère).
   const myInviteCals = () => { const u = (me()?.username || '').toLowerCase(); return cals.filter(c => (c.owner_username || '').toLowerCase() === u || (isMaster() && !c.owner_username)); };
-  const canEditEv = ev => !!ev && (isMaster() || myCals().some(c => c.id === ev.calendar_id));
+  const canEditEv = ev => !!ev && !ev.masked && (isMaster() || myCals().some(c => c.id === ev.calendar_id));
+  // Lot 67 : légende des couleurs (partagée par l'équipe) et événements privés.
+  let cats = [], catsReady = false, privCols = true;
+  const catOf = id => cats.find(c => c.id === id);
+  const evColor = o => o.ev.masked ? '#8b9087' : ((o.ev.cat && catOf(o.ev.cat)) ? catOf(o.ev.cat).color : calOf(o.cal).color);
+  const LOCK = '<svg class="oc-lock" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const evTitleHtml = ev => (ev.priv || ev.masked ? LOCK : '') + (ev.masked ? 'Privé' : esc(ev.title));
   const ST_LABEL = { pending: 'En attente', accepted: 'Accepté', tentative: 'Provisoire', declined: 'Refusé' };
   const ST_ICON = { pending: '…', accepted: '✓', tentative: '?', declined: '✕' };
+  let badgeShown = null; // pastille d'invitations affichée dans le menu de l'appli au dernier rendu
   function syncInviteState(){
-    const before = typeof calPendingInvitesCount === 'function' ? calPendingInvitesCount() : 0;
     state.calendarInvites = [...invites.values()].map(i => ({ id: i.id, event_id: i.event_id, calendar_id: i.calendar_id, status: i.status }));
     const after = typeof calPendingInvitesCount === 'function' ? calPendingInvitesCount() : 0;
-    if(before !== after && typeof render === 'function' && !(root && root.querySelector('#oc-dlg.show'))) render();
+    if(badgeShown === null){ badgeShown = after; return; }
+    if(badgeShown !== after && typeof render === 'function' && !(root && root.querySelector('#oc-dlg.show'))){ badgeShown = after; render(); }
   }
   const q = sel => root.querySelector(sel);
   const E = id => root.querySelector('#oc-' + id);
 
-  function rowToEv(r){ return { id: r.id, calendar_id: r.calendar_id, title: r.title || '', start: String(r.start_at).slice(0, 16), end: String(r.end_at).slice(0, 16), allDay: !!r.all_day, rep: r.rep || 'none', until: r.until || '', exdates: [...(r.exdates || [])], loc: r.location || '', notes: r.notes || '' }; }
-  function evToRow(e){ return { id: e.id, calendar_id: e.calendar_id, title: e.title, start_at: e.start, end_at: e.end, all_day: !!e.allDay, rep: e.rep || 'none', until: e.until || null, exdates: e.exdates || [], location: e.loc || null, notes: e.notes || null, updated_at: new Date().toISOString(), created_by: me()?.username || null }; }
+  function rowToEv(r){ return { id: r.id, calendar_id: r.calendar_id, title: r.title || '', start: String(r.start_at).slice(0, 16), end: String(r.end_at).slice(0, 16), allDay: !!r.all_day, rep: r.rep || 'none', until: r.until || '', exdates: [...(r.exdates || [])], loc: r.location || '', notes: r.notes || '', priv: !!r.is_private, cat: r.category_id || null, createdBy: r.created_by || null }; }
+  // créneau privé d'un autre : seules les heures arrivent du serveur (fonction calendar_private_busy)
+  function busyToEv(r){ return { ...rowToEv({ ...r, title: 'Privé', location: null, notes: null, category_id: null }), priv: true, masked: true }; }
+  function evToRow(e){ return { id: e.id, calendar_id: e.calendar_id, title: e.title, start_at: e.start, end_at: e.end, all_day: !!e.allDay, rep: e.rep || 'none', until: e.until || null, exdates: e.exdates || [], location: e.loc || null, notes: e.notes || null, updated_at: new Date().toISOString(), created_by: e.createdBy || me()?.username || null, ...(privCols ? { is_private: !!e.priv, category_id: e.cat || null } : {}) }; }
 
   async function load(){
     if(loading) return; loading = true;
     try{
-      const [c, e, iv] = await Promise.all([
+      const [c, e, iv, ct, bz] = await Promise.all([
         sb.from('calendars').select('*').order('sort', { ascending: true }).order('created_at', { ascending: true }),
         sb.from('calendar_events').select('*'),
         sb.from('calendar_invites').select('*'),
+        sb.from('calendar_categories').select('*').order('sort', { ascending: true }),
+        sb.rpc('calendar_private_busy'),
       ]);
+      catsReady = !(ct && ct.error); cats = (catsReady && ct.data) || [];
+      privCols = catsReady;
       invitesReady = !(iv && iv.error);
       invites = new Map(((iv && !iv.error && iv.data) || []).map(r => [r.id, r]));
       if(c.error || e.error){
@@ -14050,6 +14091,7 @@ window.ovCal = (function(){
         setupError = '';
         cals = c.data || []; state.calendars = cals.map(x => ({ ...x }));
         events = new Map((e.data || []).map(r => [r.id, rowToEv(r)]));
+        ((bz && !bz.error && bz.data) || []).forEach(r => { if(!events.has(r.id)) events.set(r.id, busyToEv(r)); });
         syncInviteState();
       }
     } catch(err){ setupError = 'Erreur de chargement : ' + (err.message || err); }
@@ -14062,6 +14104,7 @@ window.ovCal = (function(){
           if(!drag && !pinch) draw();
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendars' }, () => { reloadCals(); })
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'calendar_categories' }, () => { reloadCats(); })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'calendar_invites' }, p => {
           if(p.eventType === 'DELETE'){ if(p.old && p.old.id) invites.delete(p.old.id); }
           else if(p.new && p.new.id){
@@ -14074,6 +14117,20 @@ window.ovCal = (function(){
         .subscribe();
     }
   }
+  async function reloadCats(){
+    const { data, error } = await sb.from('calendar_categories').select('*').order('sort', { ascending: true });
+    if(!error){ cats = data || []; if(!drag && !pinch) draw(); if(root && E('setdlg').classList.contains('show') && !root.querySelector('#oc-setform input:focus')) drawSet(); if(editing) drawColors(); }
+  }
+  // Un créneau passé en privé n'est plus envoyé en temps réel aux autres : on resynchronise régulièrement.
+  async function resync(){
+    if(loading || !loaded || setupError) return;
+    const [e, bz] = await Promise.all([sb.from('calendar_events').select('*'), sb.rpc('calendar_private_busy')]);
+    if(e.error) return;
+    const m = new Map((e.data || []).map(r => [r.id, rowToEv(r)]));
+    ((bz && !bz.error && bz.data) || []).forEach(r => { if(!m.has(r.id)) m.set(r.id, busyToEv(r)); });
+    events = m;
+    if(!drag && !pinch && root && !E('dlg').classList.contains('show')) draw();
+  }
   async function reloadCals(){
     const { data, error } = await sb.from('calendars').select('*').order('sort', { ascending: true }).order('created_at', { ascending: true });
     if(!error){ cals = data || []; state.calendars = cals.map(x => ({ ...x })); if(!drag && !pinch) draw(); }
@@ -14085,7 +14142,11 @@ window.ovCal = (function(){
     events.set(ev.id, ev);
     if(record){ hist.push({ before, id: ev.id }); if(hist.length > 50) hist.shift(); }
     draw();
-    const { error } = await sb.from('calendar_events').upsert(evToRow(ev));
+    let { error } = await sb.from('calendar_events').upsert(evToRow(ev));
+    if(error && /is_private|category_id/.test(error.message || '')){
+      privCols = false; ({ error } = await sb.from('calendar_events').upsert(evToRow(ev)));
+      if(!error) toast('Couleur et « Privé » pas encore actifs : exécute migration_lot67_calendrier_prive_couleurs.sql.', false, 7000);
+    }
     if(error){ toast("Échec de l'enregistrement : " + error.message, false); if(before) events.set(before.id, before); else events.delete(ev.id); draw(); }
   }
   async function delEv(id, record = true){
@@ -14203,6 +14264,7 @@ window.ovCal = (function(){
           <div id="oc-invwrap"><div class="oc-h4">Invitations reçues</div><div id="oc-invs"></div></div>
           <div class="oc-h4">Mes calendriers</div>
           <div id="oc-cals"></div>
+          <div id="oc-legend"></div>
           <button class="oc-btn oc-setlink" id="oc-setlink" type="button">⚙ Plages horaires et affichage</button>
           <div class="oc-add" id="oc-addwrap">
             <div class="oc-h4">Ajouter un calendrier</div>
@@ -14222,11 +14284,14 @@ window.ovCal = (function(){
           <div class="oc-grab m-only" id="oc-grab"><i></i></div>
           <div class="oc-boxh" id="oc-boxh"><button class="oc-hbtn m-only" id="oc-dcancel" type="button">Annuler</button><span id="oc-dlgt">Nouvel événement</span><button class="oc-x d-only" id="oc-dx" aria-label="Fermer">×</button><button class="oc-hbtn oc-hsave m-only" id="oc-dsave" type="button">Enregistrer</button></div>
           <form class="oc-form" id="oc-form">
-            <input class="oc-title" id="oc-f-title" placeholder="Ajouter un titre" maxlength="200" enterkeyhint="done">
-            <label class="oc-check"><input type="checkbox" id="oc-f-allday">Journée entière</label>
-            <div class="oc-row2"><label>Début<input type="date" id="oc-f-sd"></label><label id="oc-l-st">Heure<input type="time" id="oc-f-st" step="900"></label></div>
-            <div class="oc-row2"><label>Fin<input type="date" id="oc-f-ed"></label><label id="oc-l-et">Heure<input type="time" id="oc-f-et" step="900"></label></div>
-            <div class="oc-row2">
+            <input class="oc-title keep" id="oc-f-title" placeholder="Ajouter un titre" maxlength="200" enterkeyhint="done">
+            <div class="oc-note keep" id="oc-f-privnote">Créneau privé : seules l'heure de début et l'heure de fin sont visibles.</div>
+            <div id="oc-f-colwrap"><div class="oc-lab">Couleur<button type="button" class="oc-linkbtn" id="oc-f-legend">Modifier la légende</button></div><div class="oc-colors" id="oc-f-colors"></div></div>
+            <label class="oc-check oc-privchk" id="oc-l-priv"><input type="checkbox" id="oc-f-priv"><span>${LOCK} Privé<small>Les autres voient « Privé » et l'heure, sans le titre, le lieu, les notes ni la couleur.</small></span></label>
+            <label class="oc-check keep"><input type="checkbox" id="oc-f-allday">Journée entière</label>
+            <div class="oc-row2 keep"><label>Début<input type="date" id="oc-f-sd"></label><label id="oc-l-st">Heure<input type="time" id="oc-f-st" step="900"></label></div>
+            <div class="oc-row2 keep"><label>Fin<input type="date" id="oc-f-ed"></label><label id="oc-l-et">Heure<input type="time" id="oc-f-et" step="900"></label></div>
+            <div class="oc-row2 keep">
               <label>Calendrier<select id="oc-f-cal"></select></label>
               <label>Répétition<select id="oc-f-rep"><option value="none">Ne se répète pas</option><option value="daily">Tous les jours</option><option value="weekdays">Jours ouvrés (lun.–ven.)</option><option value="weekly">Toutes les semaines</option><option value="monthly">Tous les mois</option></select></label>
             </div>
@@ -14310,7 +14375,7 @@ window.ovCal = (function(){
     E('addwrap').style.display = isMaster() ? '' : 'none';
     const days = visibleDays();
     E('range').innerHTML = esc(rangeLabel(days)) + (m ? ' <i>▾</i>' : '');
-    drawMini(days); drawPick(days); drawCals(); drawInvites(); drawNotif();
+    drawMini(days); drawPick(days); drawCals(); drawLegend(); drawInvites(); drawNotif();
     const cal = E('cal');
     cal.className = 'oc-cal v-' + v + (m ? ' mob' : '');
     E('fab').style.display = loaded && !setupError && myCals().length ? '' : 'none';
@@ -14329,7 +14394,7 @@ window.ovCal = (function(){
     const occ = occurrences(ws, addDays(ws, 7));
     return `<div class="oc-strip"><div class="oc-strack${enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : ''}">` + wk.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
-      const colors = [...new Set(occ.filter(o => o.s < de && o.e > ds).map(o => calOf(o.cal).color))].slice(0, 3);
+      const colors = [...new Set(occ.filter(o => o.s < de && o.e > ds).map(o => evColor(o)))].slice(0, 3);
       return `<button type="button" class="oc-sday${sel.has(ymd(d)) ? ' sel' : ''}${sameDay(d, today) ? ' today' : ''}" data-sday="${ymd(d)}"><span class="dn">${DN[d.getDay()].slice(0, 1).toUpperCase()}</span><span class="dd">${d.getDate()}</span><span class="dots">${colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span></button>`;
     }).join('') + `</div></div>`;
   }
@@ -14352,7 +14417,7 @@ window.ovCal = (function(){
     const anyAllDay = allday.length > 0;
     h += `<div class="oc-allday${m && !anyAllDay ? ' slim' : ''}" style="--gut:${gut}px"><div class="lab">Journée</div>` + trk(all.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1);
-      return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}</button>`).join('')}</div>`;
+      return `<div class="oc-adcell" data-day="${ymd(d)}">${allday.filter(o => o.s < de && o.e > ds).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(evColor(o))}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${evTitleHtml(o.ev)}</button>`).join('')}</div>`;
     }).join('')) + `</div>`;
     const HH = H(), P = PX(), C = cfg(), F = RF(), TO = RT(), span = (TO - F) / 60;
     const bgs = `100% ${HH}px,100% ${HH * C.scale / 60}px`;
@@ -14376,8 +14441,8 @@ window.ovCal = (function(){
         const o = sg.o, cal = calOf(o.cal), att = o.inv ? [] : attendeesOf(o.ev.id);
         const top = (sg.a - F) * P, ht = Math.max(20, (sg.b - sg.a) * P - 2), w = 100 / sg.n, left = sg.i * w;
         const ro = o.inv || !canEditEv(o.ev), isSel = !ro && selEv && selEv.id === o.ev.id && selEv.occ === (o.occ || '');
-        return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}${isSel ? ' sel' : ''}" style="--c:${esc(cal.color)};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-a="${sg.a}" data-b="${sg.b}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
-          <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}${ro ? '' : '<div class="rz"></div>'}</div>`;
+        return `<div class="oc-ev${o.inv ? ' inv ' + o.inv.status : ''}${ro ? ' ro' : ''}${isSel ? ' sel' : ''}${o.ev.masked ? ' masked' : ''}" style="--c:${esc(evColor(o))};top:${top}px;height:${ht}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)" data-a="${sg.a}" data-b="${sg.b}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" title="${esc(o.ev.masked ? 'Privé' : o.ev.title)}${multi ? ' — ' + esc(cal.name) : ''}${o.inv ? ' — invitation de ' + esc(calOf(o.ev.calendar_id).name) + ' (' + ST_LABEL[o.inv.status] + ')' : ''}${att.length ? ' — ' + att.length + ' participant(s)' : ''}">
+          <b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${evTitleHtml(o.ev)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}${att.length ? ` <i class="oc-att-n">${att.filter(x => x.status === 'accepted').length}/${att.length}</i>` : ''}</b>${ht > 34 ? `<span>${fmtH(o.s)} – ${fmtH(o.e)}${o.ev.loc ? ' · ' + esc(o.ev.loc) : ''}</span>` : ''}${ht > 52 && multi ? `<span class="who">${esc(cal.name)}</span>` : ''}${ro ? '' : '<div class="rz"></div>'}</div>`;
       }).join('');
       if(tapSlot && tapSlot.day === ymd(d) && tapSlot.m >= F && tapSlot.m < TO) c += tapGhostHtml(d);
       const nm = today.getHours() * 60 + today.getMinutes();
@@ -14431,7 +14496,7 @@ window.ovCal = (function(){
       const ds = dayStart(d), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
       return `<div class="oc-mcell${d.getMonth() !== cursor.getMonth() ? ' out' : ''}${sameDay(d, today) ? ' today' : ''}" data-day="${ymd(d)}">
         <button class="num" data-goto="${ymd(d)}">${d.getDate()}</button>
-        ${items.slice(0, 3).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(calOf(o.cal).color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.ev.allDay ? '' : fmtH(o.s) + ' '}${esc(o.ev.title)}</button>`).join('')}
+        ${items.slice(0, 3).map(o => `<button class="oc-chip${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(evColor(o))}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}">${o.ev.allDay ? '' : fmtH(o.s) + ' '}${evTitleHtml(o.ev)}</button>`).join('')}
         ${items.length > 3 ? `<button class="more" data-goto="${ymd(d)}">+${items.length - 3} autre${items.length - 3 > 1 ? 's' : ''}</button>` : ''}</div>`;
     }).join('') + `</div>`;
     E('cal').innerHTML = h;
@@ -14442,7 +14507,7 @@ window.ovCal = (function(){
     const cal = calOf(o.cal), ds = dayStart(day), multiDay = o.s < ds || o.e > addDays(ds, 1);
     const t = o.ev.allDay ? '<b>Journée</b>' : multiDay ? `<b>${o.s < ds ? '…' : fmtH(o.s)}</b><small>${o.e > addDays(ds, 1) ? '…' : fmtH(o.e)}</small>` : `<b>${fmtH(o.s)}</b><small>${fmtH(o.e)}</small>`;
     const sub = [o.ev.loc, myCals().length > 1 ? cal.name : '', o.inv ? 'invitation de ' + calOf(o.ev.calendar_id).name + ' · ' + ST_LABEL[o.inv.status] : ''].filter(Boolean).map(esc).join(' · ');
-    return `<button type="button" class="oc-pitem${o.inv ? ' inv ' + o.inv.status : ''}" style="--c:${esc(cal.color)}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}"><span class="t">${t}</span><span class="x"><b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${esc(o.ev.title)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+    return `<button type="button" class="oc-pitem${o.inv ? ' inv ' + o.inv.status : ''}${o.ev.masked ? ' masked' : ''}" style="--c:${esc(evColor(o))}" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}"><span class="t">${t}</span><span class="x"><b>${o.inv && o.inv.status === 'pending' ? 'Invitation : ' : ''}${evTitleHtml(o.ev)}${o.ev.rep && o.ev.rep !== 'none' ? ' ↻' : ''}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
   }
   // Vue Planning : liste continue par jour (façon « Planning » de Google Agenda).
   function drawPlanning(){
@@ -14483,7 +14548,7 @@ window.ovCal = (function(){
     let h = `<div class="oc-mm${enterDir ? (enterDir > 0 ? ' in-r' : ' in-l') : ''}"><div class="oc-mwh2">${['L','M','M','J','V','S','D'].map(d => `<span>${d}</span>`).join('')}</div><div class="oc-mgrid2">`;
     h += days.map(d => {
       const ds = dayStart(d), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
-      const colors = [...new Set(items.map(o => calOf(o.cal).color))].slice(0, 3);
+      const colors = [...new Set(items.map(o => evColor(o)))].slice(0, 3);
       return `<button type="button" class="oc-mc2${d.getMonth() !== cursor.getMonth() ? ' out' : ''}${sameDay(d, today) ? ' today' : ''}${sameDay(d, cursor) ? ' sel' : ''}" data-mday="${ymd(d)}"><span class="n">${d.getDate()}</span><span class="dots">${colors.map(c => `<i style="background:${esc(c)}"></i>`).join('')}${items.length > 3 ? '<em>+</em>' : ''}</span></button>`;
     }).join('') + `</div></div>`;
     const ds = dayStart(cursor), de = addDays(ds, 1), items = occ.filter(o => o.s < de && o.e > ds);
@@ -14503,6 +14568,9 @@ window.ovCal = (function(){
   }
   function drawMini(days){ E('mtitle').textContent = MN[miniMonth.getMonth()] + ' ' + miniMonth.getFullYear(); E('mini').innerHTML = miniHtml(miniMonth, days); }
   function drawPick(days){ E('ptitle').textContent = cap(MN[miniMonth.getMonth()]) + ' ' + miniMonth.getFullYear(); E('pgrid').innerHTML = miniHtml(miniMonth, days); }
+  function drawLegend(){
+    E('legend').innerHTML = cats.length ? `<div class="oc-h4">Légende</div>` + cats.map(c => `<div class="oc-legrow"><b style="background:${esc(c.color)}"></b><span>${esc(c.name)}</span></div>`).join('') : '';
+  }
   function drawCals(){
     const list = myCals();
     E('cals').innerHTML = list.map(c => `<div class="oc-calrow">
@@ -14520,7 +14588,12 @@ window.ovCal = (function(){
     const hours = n => Array.from({ length: n }, (_, i) => i);
     const halves = Array.from({ length: 49 }, (_, i) => i * 30);
     const zoomOn = z => z === 'c' ? (hourPx && hourPx <= 40) : z === 'g' ? hourPx >= 70 : !hourPx;
-    E('setform').innerHTML = `
+    const legend = !catsReady ? `<div class="oc-sec"><div class="oc-lab">Légende des couleurs</div><div class="oc-note" style="display:block">Exécute migration_lot67_calendrier_prive_couleurs.sql dans Supabase pour activer les couleurs.</div></div>`
+      : `<div class="oc-sec" id="oc-legsec"><div class="oc-lab">Légende des couleurs</div>
+        ${cats.map(c => `<div class="oc-catrow" data-cat="${esc(c.id)}"><input type="color" value="${esc(c.color)}" data-catcolor aria-label="Couleur"><input type="text" value="${esc(c.name)}" data-catname maxlength="40" placeholder="Nom (ex. Rendez-vous client)" enterkeyhint="done"><button type="button" class="oc-catdel" data-catdel aria-label="Supprimer ${esc(c.name)}">×</button></div>`).join('')}
+        <button type="button" class="oc-btn oc-catadd" data-catadd>+ Ajouter une couleur</button>
+        <div class="oc-note" style="display:block">Légende partagée avec toute l'équipe. Chaque créneau peut recevoir une de ces couleurs ; sans couleur, il prend celle de son calendrier.</div></div>`;
+    E('setform').innerHTML = legend + `
       <div class="oc-sec"><div class="oc-lab">Plage horaire affichée</div>
         <div class="oc-row2"><label>De<select data-k="from">${opt(hours(24), C.from, x => x + ':00')}</select></label><label>À<select data-k="to">${opt(hours(25).slice(1), C.to, x => x + ':00')}</select></label></div>
         <div class="oc-chips">${[['0-24', 'Toute la journée'], ['6-22', '6 h – 22 h'], ['work', 'Heures de travail']].map(([k, l]) => `<button type="button" data-preset="${k}" class="${(k === '0-24' && C.from === 0 && C.to === 24) || (k === '6-22' && C.from === 6 && C.to === 22) || (k === 'work' && C.from === Math.floor(C.wFrom / 60) && C.to === Math.ceil(C.wTo / 60)) ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -14537,7 +14610,32 @@ window.ovCal = (function(){
         <div class="oc-note m-only" style="display:block">Vous pouvez aussi pincer la grille avec deux doigts.</div></div>`;
   }
   function openSet(){ closePops(); draw(); drawSet(); E('setbox').style.transform = ''; E('setdlg').classList.add('show'); }
-  function closeSet(){ E('setdlg').classList.remove('show'); }
+  function closeSet(){ E('setdlg').classList.remove('show'); if(editing) drawColors(); }
+  // légende des couleurs (table calendar_categories, partagée)
+  const CAT_PAL = ['#5FDE8A', '#FFD166', '#FF8A5B', '#B7A0FF', '#6BA8FF', '#FF6B9A', '#4FD1C5', '#C9E265', '#E5E7EB', '#F87171'];
+  async function saveCat(id, patch){
+    const c = catOf(id); if(!c) return;
+    const before = { ...c }; Object.assign(c, patch); draw(); if(editing) drawColors();
+    const { error } = await sb.from('calendar_categories').update(patch).eq('id', id);
+    if(error){ Object.assign(c, before); toast('Légende non enregistrée : ' + error.message, false); draw(); drawSet(); }
+  }
+  async function addCat(){
+    const used = new Set(cats.map(c => c.color.toLowerCase()));
+    const row = { id: uuid(), name: 'Nouvelle couleur', color: CAT_PAL.find(c => !used.has(c.toLowerCase())) || CAT_PAL[cats.length % CAT_PAL.length], sort: cats.length ? Math.max(...cats.map(c => c.sort || 0)) + 1 : 0 };
+    cats.push(row); drawSet(); draw();
+    const inp = root.querySelector(`[data-cat="${row.id}"] [data-catname]`); if(inp){ inp.focus(); inp.select(); }
+    const { error } = await sb.from('calendar_categories').insert(row);
+    if(error){ cats = cats.filter(c => c.id !== row.id); toast('Couleur non ajoutée : ' + error.message, false); drawSet(); draw(); }
+  }
+  async function delCat(id){
+    const c = catOf(id); if(!c) return;
+    const n = [...events.values()].filter(e => e.cat === id).length;
+    if(!confirm(`Supprimer « ${c.name} » de la légende ?` + (n ? `\n\n${n} créneau(x) reprendront la couleur de leur calendrier.` : ''))) return;
+    cats = cats.filter(x => x.id !== id); [...events.values()].forEach(e => { if(e.cat === id) e.cat = null; });
+    drawSet(); draw();
+    const { error } = await sb.from('calendar_categories').delete().eq('id', id);
+    if(error){ toast('Suppression impossible : ' + error.message, false); reloadCats(); }
+  }
   function applySet(patch){
     const C = cfg(), n = { ...C, ...patch };
     if(patch.from != null && n.to <= n.from) n.to = Math.min(24, n.from + 1);
@@ -14636,7 +14734,8 @@ window.ovCal = (function(){
     const inv = invId ? invites.get(invId) : null;
     const ro = !!(ev && (inv || !canEditEv(ev)));
     editing = { id: ev ? ev.id : null, occ: occ || null, ro, inv: inv ? inv.id : null,
-      att: ev && !ro ? attendeesOf(ev.id).map(i => ({ calendar_id: i.calendar_id, status: i.status, invite_id: i.id })) : [], removed: [] };
+      att: ev && !ro ? attendeesOf(ev.id).map(i => ({ calendar_id: i.calendar_id, status: i.status, invite_id: i.id })) : [], removed: [],
+      cat: ev ? (ev.cat || null) : null, masked: !!(ev && ev.masked) };
     E('dlgt').textContent = ev ? "Modifier l'événement" : 'Nouvel événement';
     const s = ev ? parse(ev.start) : preset.start, en = ev ? parse(ev.end) : preset.end;
     const opts = ev && ro ? [calOf(ev.calendar_id)] : list;
@@ -14645,7 +14744,11 @@ window.ovCal = (function(){
     const mineLinked = list.find(c => (c.owner_username || '').toLowerCase() === (me()?.username || '').toLowerCase());
     const last = lsGet('ovcal-lastcal', null);
     F('cal').value = ev ? ev.calendar_id : (last && list.some(c => c.id === last) ? last : (mineLinked || visibleFirst).id);
-    F('title').value = ev ? ev.title : '';
+    F('title').value = ev ? (ev.masked ? 'Privé' : ev.title) : '';
+    F('priv').checked = !!(ev && ev.priv);
+    E('form').classList.toggle('masked', !!(ev && ev.masked));
+    E('f-colwrap').style.display = catsReady && !(ev && ev.masked) ? '' : 'none';
+    E('l-priv').style.display = privCols && !(ev && ev.masked) ? '' : 'none';
     F('allday').checked = ev ? !!ev.allDay : !!(preset && preset.allDay);
     F('sd').value = ymd(s); F('st').value = hm(s);
     const shownEnd = ev && ev.allDay ? addDays(en, -1) : (preset && preset.allDay ? s : en);
@@ -14666,7 +14769,8 @@ window.ovCal = (function(){
     if(ro){ E('fdel').style.display = 'none'; E('fdelocc').style.display = 'none'; E('f-recnote').style.display = 'none'; }
     E('att-wrap').style.display = ro || !invitesReady ? 'none' : '';
     E('attq').value = ''; E('attres').innerHTML = '';
-    E('dlgt').textContent = ro ? (inv ? 'Invitation' : 'Événement') : E('dlgt').textContent;
+    E('dlgt').textContent = ro ? (inv ? 'Invitation' : ev && ev.masked ? 'Créneau privé' : 'Événement') : E('dlgt').textContent;
+    drawColors();
     drawOrg(ev, inv, ro);
     drawAtt();
     syncAllDay(); syncRep();
@@ -14678,7 +14782,17 @@ window.ovCal = (function(){
     E('dlg').classList.add('show');
     if(!ro && !ev) setTimeout(() => F('title').focus(), mob() ? 280 : 30);
   }
-  function closeEditor(){ E('dlg').classList.remove('show'); editing = null; }
+  function closeEditor(){ E('dlg').classList.remove('show'); editing = null; syncInviteState(); }
+  // Pastilles de couleur de l'éditeur (légende partagée) ; « Aucune » = couleur du calendrier.
+  function drawColors(){
+    if(!editing || !root) return;
+    const base = calOf(F('cal').value || (editing.id && events.get(editing.id)?.calendar_id)).color;
+    const opts = [{ id: '', name: 'Calendrier', color: base }, ...cats];
+    if(editing.cat && !catOf(editing.cat)) editing.cat = null;
+    E('f-colors').innerHTML = opts.map(o => `<button type="button" class="oc-colbtn${(editing.cat || '') === o.id ? ' on' : ''}" data-col="${esc(o.id)}" ${editing.ro ? 'disabled' : ''} aria-pressed="${(editing.cat || '') === o.id}"><b style="background:${esc(o.color)}"></b>${esc(o.name)}</button>`).join('')
+      + (cats.length ? '' : `<span class="oc-note" style="display:inline">Aucune couleur dans la légende : ajoutez-en avec « Modifier la légende ».</span>`);
+    E('f-legend').style.display = editing.ro ? 'none' : '';
+  }
   function drawOrg(ev, inv, ro){
     const box = E('org');
     if(!ev || !ro){ box.innerHTML = ''; box.style.display = 'none'; return; }
@@ -14721,7 +14835,7 @@ window.ovCal = (function(){
     if(all) en = addDays(dayStart(en), 1);
     if(en <= s) en = all ? addDays(s, 1) : addMin(s, 30);
     const old = editing.id ? events.get(editing.id) : null;
-    const ev = { ...(old ? structuredClone(old) : { exdates: [] }), id: editing.id || uuid(), calendar_id: F('cal').value, title, allDay: all, start: toLocal(s), end: toLocal(en), rep: F('rep').value, until: F('rep').value === 'none' ? '' : F('until').value, loc: F('loc').value.trim(), notes: F('notes').value.trim() };
+    const ev = { ...(old ? structuredClone(old) : { exdates: [] }), id: editing.id || uuid(), calendar_id: F('cal').value, title, allDay: all, start: toLocal(s), end: toLocal(en), rep: F('rep').value, until: F('rep').value === 'none' ? '' : F('until').value, loc: F('loc').value.trim(), notes: F('notes').value.trim(), priv: F('priv').checked, cat: editing.cat || null };
     lsSet('ovcal-lastcal', ev.calendar_id);
     const timeChanged = !!old && (old.start !== ev.start || old.end !== ev.end || old.rep !== ev.rep);
     const ed = editing; const nInv = ed.att.filter(a => !a.invite_id && a.calendar_id !== ev.calendar_id).length;
@@ -14747,13 +14861,23 @@ window.ovCal = (function(){
     on('sclose', 'click', () => { searchOpen = false; E('q').value = ''; E('results').classList.remove('show'); draw(); });
     on('fab', 'click', newEvent);
     on('setbtn', 'click', openSet); on('setlink', 'click', () => { sideOpen = false; openSet(); });
-    on('setx', 'click', closeSet); on('setok', 'click', closeSet);
+    on('setx', 'click', closeSet); on('setok', 'click', () => { const f = root.querySelector('#oc-setform input:focus'); if(f) f.blur(); closeSet(); });
     on('setdlg', 'click', e => { if(e.target === E('setdlg')) closeSet(); });
     on('setreset', 'click', () => { hourPx = 0; lsSet('ovcal-hour', 0); applySet({ ...CFG0, wDays: [...CFG0.wDays] }); });
-    on('setform', 'change', e => { const k = e.target.dataset.k; if(k) applySet({ [k]: +e.target.value }); });
+    on('setform', 'change', e => {
+      const row = e.target.closest('[data-cat]');
+      if(row){ const id = row.dataset.cat;
+        if(e.target.matches('[data-catcolor]')) saveCat(id, { color: e.target.value });
+        else if(e.target.matches('[data-catname]')){ const n = e.target.value.trim(); if(n) saveCat(id, { name: n }); else e.target.value = catOf(id)?.name || ''; }
+        return; }
+      const k = e.target.dataset.k; if(k) applySet({ [k]: +e.target.value });
+    });
+    on('setform', 'keydown', e => { if(e.key === 'Enter' && e.target.matches('[data-catname]')){ e.preventDefault(); e.target.blur(); } });
     on('setform', 'click', e => {
       const b = e.target.closest('button'); if(!b) return;
       const C = cfg();
+      if(b.matches('[data-catadd]')){ addCat(); return; }
+      if(b.matches('[data-catdel]')){ delCat(b.closest('[data-cat]').dataset.cat); return; }
       if(b.dataset.preset){ const p = b.dataset.preset; applySet(p === 'work' ? { from: Math.floor(C.wFrom / 60), to: Math.ceil(C.wTo / 60) } : { from: +p.split('-')[0], to: +p.split('-')[1] }); }
       else if(b.dataset.wd != null){ const i = +b.dataset.wd, s = new Set(C.wDays); s.has(i) ? s.delete(i) : s.add(i); applySet({ wDays: [...s] }); }
       else if(b.dataset.scale){ applySet({ scale: +b.dataset.scale }); }
@@ -14806,6 +14930,9 @@ window.ovCal = (function(){
       const o = e.target.closest('[data-open-inv]'); if(o){ const iv = invites.get(o.dataset.openInv); const ev = iv && events.get(iv.event_id); if(ev){ sideOpen = false; goDay(ev.start.slice(0, 10), cv() === 'month' && !mob() ? 'day' : null); openEditor(ev.id, null, null, iv.id); } }
     });
     on('fsave', 'click', saveEditor); on('dsave', 'click', saveEditor);
+    on('f-colors', 'click', e => { const b = e.target.closest('[data-col]'); if(!b || !editing || editing.ro) return; editing.cat = b.dataset.col || null; drawColors(); });
+    F('cal').addEventListener('change', drawColors);
+    on('f-legend', 'click', () => { openSet(); setTimeout(() => { const s = E('legsec'); if(s) s.scrollIntoView({ block: 'start' }); }, 60); });
     on('form', 'submit', e => { e.preventDefault(); saveEditor(); });
     on('fcancel', 'click', closeEditor); on('dx', 'click', closeEditor); on('dcancel', 'click', closeEditor);
     on('dlg', 'click', e => { if(e.target === E('dlg')) closeEditor(); });
@@ -14823,7 +14950,7 @@ window.ovCal = (function(){
       const v = E('q').value.trim().toLowerCase(), r = E('results');
       if(!v){ r.classList.remove('show'); return; }
       const now = dayStart(new Date());
-      const list = occurrences(addDays(now, -60), addDays(now, 365)).filter(o => (o.ev.title + ' ' + o.ev.loc + ' ' + o.ev.notes).toLowerCase().includes(v)).slice(0, 40);
+      const list = occurrences(addDays(now, -60), addDays(now, 365)).filter(o => !o.ev.masked && (o.ev.title + ' ' + o.ev.loc + ' ' + o.ev.notes).toLowerCase().includes(v)).slice(0, 40);
       r.innerHTML = list.length ? list.map(o => `<button type="button" data-id="${esc(o.ev.id)}" data-occ="${o.occ || ''}" data-inv="${o.inv ? esc(o.inv.id) : ''}" data-day="${ymd(o.s)}"><b>${esc(o.ev.title)}</b><small>${DNL[o.s.getDay()]} ${o.s.getDate()} ${MN[o.s.getMonth()]}${o.ev.allDay ? '' : ' · ' + fmtH(o.s)} · ${esc(calOf(o.cal).name)}</small></button>`).join('') : '<div class="oc-nores">Aucun résultat</div>';
       r.classList.add('show');
     });
@@ -15112,7 +15239,8 @@ window.ovCal = (function(){
     });
     let rzT = 0;
     addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if(!root.isConnected || drag || pinch) return; if(mob() !== lastMob){ lastMob = mob(); closePops(); searchOpen = false; tapSlot = null; keepScroll = null; lastScroll = null; draw(); } }, 150); });
-    setInterval(() => { if(!root.isConnected) return; const n = root.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes()) * PX() + 'px'; } }, 60000);
+    setInterval(() => { if(!root.isConnected) return; const n = root.querySelector('.oc-now'); if(n){ const t = new Date(); n.style.top = (t.getHours() * 60 + t.getMinutes() - RF()) * PX() + 'px'; } if(!document.hidden) resync(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if(!document.hidden && root.isConnected) resync(); });
   }
 
   return {
@@ -15146,6 +15274,7 @@ function render(){
   // Lot 40 : fiche membre obligatoire — tant qu'elle est incomplète (nouveau compte OU compte existant),
   // le client ne voit que l'écran de complétion, aucun autre onglet.
   if(!u.is_master && !isProfileComplete(u)){ app.innerHTML = renderProfileGate(u); return; }
+  if(!u.is_master && state.view === 'avent' && !advClientTabVisible() && redTabVisible()) state.view = 'reductions';
   const allowed = navFor(u.is_master).flatMap(item => item.sub ? item.sub.map(s => s.id) : [item.id]);
   if(u.is_master && state.parcPreview) allowed.push('mon-parc'); // aperçu « Mon parc » d'un propriétaire (master)
   if(!allowed.includes(state.view)) state.view = allowed[0];
@@ -15173,6 +15302,7 @@ function render(){
   else if(state.view === "gestion-proprietaires") content = renderGestionProprietaires();
   else if(state.view === "mon-parc") content = renderMonParc();
   else if(state.view === "avent") content = advRenderClient();
+  else if(state.view === "reductions") content = redRender();
   else if(state.view === "avent-master") content = advRenderMaster();
   else if(state.view === "profil") content = renderProfilClient();
   else if(state.view === "agenda") content = `<div id="ov-cal-slot" class="ovcal-slot"></div>`;
@@ -15941,6 +16071,7 @@ async function advLoad(force){
       if(error) throw error;
       ADV.st = data; ADV.missing = false;
       ADV.offset = data && data.server_now ? Date.parse(data.server_now) - Date.now() : 0;
+      if(!data || !data.deployed) await redLoad(); else RED.list = null;
     }
   }catch(e){ ADV.st = null; ADV.missing = true; }
   ADV.loadedOnce = true;
@@ -15960,7 +16091,7 @@ async function advLoadMaster(){
 function advSig(){
   const u = currentProfile(); if(!u) return '';
   if(u.is_master) return 'm';
-  const st = ADV.st; if(!st || !st.deployed) return 'off';
+  const st = ADV.st; if(!st || !st.deployed) return 'off|' + (RED.list ? RED.list.length + '|' + RED.list.filter(c => c.used_at).length : '-');
   let s = 'on|' + (st.openings || []).length + '|' + st.winner_label + '|' + st.draw_published;
   for(let d = 1; d <= 24; d++) s += advDoorState(d).s[0];
   return s;
@@ -16225,6 +16356,51 @@ function advShowReward(o, fresh, preview){
 }
 window.advClose = () => { const e = document.getElementById('adv-layer-box'); if(e) e.remove(); };
 document.addEventListener('keydown', e => { if(e.key === 'Escape') advClose(); });
+
+/* ============================================================================
+   Lot 67 : « Mes réductions ». Quand l'équipe désactive le calendrier de l'Avent, l'onglet du calendrier
+   disparaît chez les clients et les coupons déjà gagnés restent consultables ici (fonction SQL
+   my_reductions, voir migration_lot67). Le serveur ne renvoie que les coupons du compte connecté.
+   ============================================================================ */
+const RED = { list: null, use_before: null, rules: '', seenKey: '' };
+async function redLoad(){
+  try{
+    const { data, error } = await sb.rpc('my_reductions');
+    if(error) throw error;
+    RED.list = (data && data.coupons) || []; RED.use_before = data && data.use_before; RED.rules = (data && data.rules) || '';
+  }catch(e){ RED.list = null; }
+}
+function redTabVisible(){ const u = currentProfile(); return !!(u && !u.is_master && !(ADV.st && ADV.st.deployed) && RED.list && RED.list.length); }
+function redStatus(c){
+  if(c.used_at) return { k: 'used', label: tx('Utilisé le ', 'Used on ') + advFmt(c.used_at) };
+  if(RED.use_before && advNow() >= Date.parse(RED.use_before + 'T00:00:00+01:00')) return { k: 'expired', label: tx('Expiré', 'Expired') };
+  return { k: 'ok', label: tx('Disponible', 'Available') };
+}
+function redBadge(){
+  const u = currentProfile(); if(!u || !RED.list) return 0;
+  let seen = 0; try{ seen = +localStorage.getItem('ov_red_seen_' + u.username) || 0; }catch(e){}
+  const n = RED.list.filter(c => redStatus(c).k === 'ok').length;
+  return state.view === 'reductions' ? 0 : (n > seen ? n - seen : 0);
+}
+function redRender(){
+  const u = currentProfile();
+  const list = (RED.list || []).slice().sort((a, b) => { const ka = redStatus(a).k === 'ok' ? 0 : 1, kb = redStatus(b).k === 'ok' ? 0 : 1; return ka - kb || b.day - a.day; });
+  try{ localStorage.setItem('ov_red_seen_' + u.username, String(list.filter(c => redStatus(c).k === 'ok').length)); }catch(e){}
+  const ok = list.filter(c => redStatus(c).k === 'ok').length;
+  const head = `<div class="topbar"><div><h1>${esc(tx('Mes réductions', 'My discounts'))}</h1><div class="desc">${esc(ok ? tx(ok + ' code' + (ok > 1 ? 's' : '') + ' disponible' + (ok > 1 ? 's' : '') + '. Donnez votre code sur Instagram (@owlsvision) au moment de votre commande ou de votre location : il est lié à votre compte.', ok + ' code(s) available. Send your code on Instagram (@owlsvision) when you order or rent: it is tied to your account.') : tx('Aucun code disponible pour le moment.', 'No code available right now.'))}</div></div></div>`;
+  if(!list.length) return head + `<div class="panel">${esc(tx('Vous n\'avez pas encore de réduction.', 'You have no discount yet.'))}</div>`;
+  const cards = list.map(c => {
+    const g = c.gift || {}, cs = redStatus(c), dead = cs.k !== 'ok', val = advGiftValue(g);
+    return `<div class="adv-cp red-cp ${dead ? cs.k : ''}"><div class="l"><div class="d">${ADV_ICONS[(ADV_TYPES[g.type] || ADV_TYPES.msg).icon] || ''}</div><div class="t"><b>${esc(g.title || tx('Réduction', 'Discount'))}${val ? ` <span class="adv-chip ok" style="margin-left:6px">${esc(val)}</span>` : ''}</b><small>${esc(dead ? cs.label : (RED.use_before ? tx('À utiliser avant le ', 'Use before ') + advFmt(RED.use_before + 'T12:00:00Z') : ''))}${g.desc ? ' · ' + esc(g.desc) : ''}</small></div></div>
+      <div class="adv-code ${dead ? 'used' : ''}" style="min-width:min(100%,300px)"><code>${esc(c.code)}</code><button type="button" ${dead ? 'disabled' : ''} onclick="redCopy(this,'${esc(c.code)}')">${esc(tx('Copier', 'Copy'))}</button></div>
+      <span class="adv-chip ${cs.k === 'ok' ? 'ok' : 'bad'}">${esc(cs.label)}</span></div>`;
+  }).join('');
+  return head + `<div class="adv"><div class="adv-cps">${cards}</div>${RED.rules ? `<div class="adv-rules" style="margin-top:14px"><b>${esc(tx('Conditions :', 'Terms:'))}</b> ${esc(RED.rules)}</div>` : ''}</div>`;
+}
+window.redCopy = (btn, code) => {
+  const ok = () => { btn.textContent = tx('Copié ✓', 'Copied ✓'); setTimeout(() => { btn.textContent = tx('Copier', 'Copy'); }, 1800); };
+  try{ navigator.clipboard.writeText(code).then(ok, () => advToast(tx('Sélectionnez le code et copiez-le à la main', 'Select the code and copy it by hand'))); }catch(e){ advToast(tx('Sélectionnez le code et copiez-le à la main', 'Select the code and copy it by hand')); }
+};
 
 /* ============================ CÔTÉ ÉQUIPE ============================ */
 const ADV_EVT = {
